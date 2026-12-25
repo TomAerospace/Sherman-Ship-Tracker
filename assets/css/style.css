@@ -205,3 +205,6 @@ body.pv .stats,body.pv .meter,body.pv .bar,body.pv .mfrs,body.pv .legend,body.pv
 .small{font-size:14.5px;color:var(--mute)}
 @media(max-width:600px){.year{grid-template-columns:1fr;gap:10px}.yh{display:flex;align-items:baseline;gap:12px}.yh .meter{display:none}.grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.spr{transform:scale(.85)}.row2{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
+.vdesc{white-space:pre-line;line-height:1.6;margin:0 0 6px;color:var(--tx,#e6edf6)}
+html:has(dialog[open]),html:has(dialog[open]) body{overflow:hidden}
+dialog{overscroll-behavior:contain}dialog *{overscroll-behavior:contain}

@@ -248,6 +248,7 @@ function renderView(){
   const spv=Object.assign({},w.role?{role:w.role}:{},w.length?{length:w.length}:{},sp);
   const SP=SPK.filter(([k])=>spv[k]);
   h+='<section class="vsec"><h3>'+esc(vt('vspecs'))+'</h3>'+(SP.length?'<div class="vspecs">'+SP.map(([k,l])=>'<div class="sp"><small>'+esc(vt(l))+'</small><b>'+esc(['type','career','role','size'].includes(k)?frv(spv[k]):spv[k])+'</b></div>').join('')+'</div>':'<p class="small">'+esc(vt('vnospecs'))+'</p>')+'</section>';
+  if(s.desc&&s.desc.text)h+='<section class="vsec"><h3>'+esc(lang==='fr'?'Description en jeu':'In-game description')+'</h3><p class="vdesc">'+esc(s.desc.text)+'</p>'+(s.desc.focus?'<p class="small">'+esc((lang==='fr'?'Rôle : ':'Focus: ')+s.desc.focus)+'</p>':'')+'</section>';
   const SH=Array.isArray(ig.shops)?ig.shops:[];
   let cu=(ig.buy||ig.rent?'<table class="kv"><tbody>'+(ig.buy?'<tr><th>'+esc(vt('buy'))+'</th><td>'+esc(ig.buy)+'</td></tr>':'')+(ig.rent?'<tr><th>'+esc(vt('rentl'))+'</th><td>'+esc(frv(ig.rent))+'</td></tr>':'')+'</tbody></table>':'')+
     (SH.length?'<h4>'+esc(vt('shops'))+'</h4><div class="scroll"><table class="kv"><thead><tr><th>'+esc(vt('shloc'))+'</th><th>'+esc(vt('shprice'))+'</th><th>'+esc(vt('shkind'))+'</th></tr></thead><tbody>'+SH.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.price)+'</td><td>'+esc(x.kind==='rent'?vt('rentl'):vt('buy'))+'</td></tr>').join('')+'</tbody></table></div>':'')+
@@ -354,15 +355,18 @@ function pAutoTitle(){const n=new Date();return PT('Star Citizen Ship List – '
 const MERGEABLE=['indev','anticipated','paused','v10','sq42'];
 function pSt(s){const st=stOf(s);return MERGEABLE.includes(st)&&PO.cats[st]?.merge?'unreleased':st}
 function pList(){return allShips().filter(s=>!s.pipeOnly&&!pEx.has(s.id)&&((PO.cats[stOf(s)]?.on&&(!PO.cats[stOf(s)]?.merge||PO.cats.unreleased.on))||pInc.has(s.id)))}
-function pAutoSub(n){return PT('Listed by year of first announcement or sale · '+n+' ships & vehicles','Classés par année de première annonce ou vente · '+n+' vaisseaux et véhicules')}
+function pAutoSub(n){if(PO&&PO.sort==='rel')return PT('Listed by year of in-game release · '+n+' ships & vehicles','Classés par année de sortie en jeu · '+n+' vaisseaux et véhicules');return PT('Listed by year of first announcement or sale · '+n+' ships & vehicles','Classés par année de première annonce ou vente · '+n+' vaisseaux et véhicules')}
 async function drawPoster(SC){
   await (document.fonts?.ready||Promise.resolve());
   const L=pList();await pImgs(L);
-  const by={};L.forEach(s=>{const y=Number(s.year)||0;(by[y]=by[y]||[]).push(s)});
+  const REL=PO.sort==='rel';const by={},nr=[];L.forEach(s=>{const y=REL?(stOf(s)==='released'?(Number(ryOf(s))||Number(s.year)||0):-1):(Number(s.year)||0);if(y<0){nr.push(s);return}(by[y]=by[y]||[]).push(s)});
   const now=new Date(),cy=now.getFullYear();
   const years=Object.keys(by).map(Number).filter(y=>y>0).sort((a,b)=>a-b);
   if(PO.future&&!years.includes(cy+1))years.push(cy+1);
-  for(const y of years){(by[y]=by[y]||[]).sort((a,b)=>PORD.indexOf(pSt(a))-PORD.indexOf(pSt(b))||String(a.name).localeCompare(String(b.name)))}
+  const srt=(a,b)=>PORD.indexOf(pSt(a))-PORD.indexOf(pSt(b))||String(a.name).localeCompare(String(b.name));
+  for(const y of years){(by[y]=by[y]||[]).sort(srt)}
+  const lab={};years.forEach(y=>lab[y]=String(y));
+  if(nr.length){nr.sort(srt);const per=Math.max(20,...years.map(y=>by[y].length));for(let i=0,k=0;i<nr.length;i+=per,k++){const key='nr'+k;years.push(key);by[key]=nr.slice(i,i+per);lab[key]=k?'':'TBA'}}
   const TW=108,TH=PO.names?Math.max(90,66+PO.tx.names.size*1.8):72,G=2,LX=100,TY=18+PO.tx.title.size*.92,SY=TY+PO.tx.sub.size+14,TOP=Math.max(150,SY+30);const FOOT=(PO.mbtc||PO.credit)?Math.max(130,PO.tx.foot.size*5+40):0;
   const maxN=Math.max(...years.map(y=>by[y].length),10);
   const W=Math.max(2560,LX+maxN*(TW+G)+20),H=TOP+years.length*(TH+G)+30+FOOT;
@@ -386,7 +390,7 @@ async function drawPoster(SC){
   x.shadowBlur=0;
   years.forEach((y,ri)=>{
     const ty=TOP+ri*(TH+G);
-    x.save();x.translate(52,ty+TH/2);x.rotate(-Math.PI/5);x.fillStyle='#fff';x.font='700 44px "Saira Condensed",Saira,sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='#0008';x.shadowBlur=6;x.fillText(String(y),0,0);x.restore();
+    x.save();x.translate(52,ty+TH/2);x.rotate(-Math.PI/5);x.fillStyle='#fff';x.font='700 44px "Saira Condensed",Saira,sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='#0008';x.shadowBlur=6;x.fillText(lab[y],0,0);x.restore();
     by[y].forEach((s,i)=>{
       const tx0=LX+i*(TW+G);const st=pSt(s);
       const col=PO.cats[st]?.color||'#5b84b5',op=(PO.op??88)/100,ts=PO.ts||'glass';
@@ -417,6 +421,7 @@ function pUI(){
   const d=$('pstd'),cats=PKEYS.map(k=>'<div class="pcat"><label class="pchk"><input type="checkbox" data-pc="'+k+'" '+(PO.cats[k].on?'checked':'')+'><span>'+esc(PDEF[k][lang==='fr'?2:1])+'</span></label>'+(MERGEABLE.includes(k)?'<label class="pmrg" title="'+esc(PT('Show these ships as In Concept','Afficher ces vaisseaux comme En concept'))+'"><input type="checkbox" data-pmrg="'+k+'" '+(PO.cats[k].merge?'checked':'')+'>'+esc(PT('→ In Concept','→ En concept'))+'</label>':'<span></span>')+'<input type="color" data-pcol="'+k+'" value="'+esc(PO.cats[k].color)+'" aria-label="'+esc(PT('Colour','Couleur'))+'"><input type="text" data-plab="'+k+'" value="'+esc(PO.cats[k].label)+'" placeholder="'+esc(PDEF[k][lang==='fr'?2:1])+'" aria-label="'+esc(PT('Legend text','Texte de légende'))+'"></div>').join('');
   const BG=[['sherman','Sherman'],['blue',PT('Blue','Bleu')],['dark',PT('Dark','Sombre')],['steel',PT('Steel','Acier')],['red',PT('Crimson','Pourpre')],['custom',PT('My picture','Mon image')]];
   $('pstbody').innerHTML=
+  '<section><h4>'+esc(PT('Sort by','Trier par'))+'</h4><div class="seg pq">'+[['rel',PT('Year released','Année de sortie')],['ann',PT('Year announced','Année d’annonce')]].map(([k,l])=>'<button type="button" data-psort="'+k+'" aria-pressed="'+((PO.sort||'ann')===k)+'">'+esc(l)+'</button>').join('')+'</div><p class="small">'+esc(PT('Year released puts ships not in the game yet on the last rows (TBA).','Année de sortie met les vaisseaux pas encore en jeu sur les dernières lignes (TBA).'))+'</p></section>'+
   '<section><h4>'+esc(PT('Background','Fond'))+'</h4><div class="pbgs">'+BG.map(([k,l])=>'<button type="button" class="pbg pbg-'+k+'" data-pbg="'+k+'" aria-pressed="'+(PO.bg===k)+'"'+(k==='custom'&&pBg?' style="background-image:url('+pBg+')"':'')+'><span>'+esc(l)+'</span></button>').join('')+'</div>'+
   '<label class="btn pup">'+esc(PT('Upload a background…','Importer un fond…'))+'<input type="file" accept="image/*" id="pbgf" hidden></label>'+
   ((PO.bg==='custom'||PO.bg==='sherman')?'<label class="prow">'+esc(PT('Darken','Assombrir'))+' <input type="range" id="pdim" min="0" max="85" value="'+PO.dim+'"><b id="pdimv">'+PO.dim+'%</b></label>':'<label class="prow"><input type="checkbox" id="pmark" '+(PO.mark?'checked':'')+'> '+esc(PT('Big logo watermark','Grand logo en filigrane'))+'</label>')+'</section>'+
@@ -448,7 +453,7 @@ function pSugI(){const q=($('pincq').value||'').trim().toLowerCase();const box=$
   box.innerHTML=L.length?L.map(s=>'<button type="button" data-pinca="'+esc(s.id)+'">'+esc(s.name)+'<small>'+esc(mfrOf(s))+' · '+esc(PO.cats[stOf(s)]?pLabel(stOf(s)):'')+'</small></button>').join(''):'<button type="button" disabled>'+esc(PT('Already on the sheet or not found','Déjà sur la fiche ou introuvable'))+'</button>'}
 function pIncAdd(id){if(!id)return;pEx.delete(id);{const sh=allShips().find(x=>x.id===id);if(sh&&!PO.cats[stOf(sh)]?.on)pInc.add(id)}$('pincq').value='';$('psugi').innerHTML='';$('pinc').innerHTML=pIncHTML();$('pex').innerHTML=pExHTML();$('pincq').focus();pPreview()}
 function pExAdd(id){if(!id)return;pEx.add(id);$('pexq').value='';$('psug').innerHTML='';$('pex').innerHTML=pExHTML();$('pexq').focus();pPreview()}
-function openPoster(){if(!PO)poLoad();pUI();const d=$('pstd');if(!d.open)d.showModal()}
+function openPoster(){if(!PO){poLoad();if(!PO.sort)PO.sort=sortMode}pUI();const d=$('pstd');if(!d.open)d.showModal()}
 $('poster').addEventListener('click',openPoster);
 $('pstx').addEventListener('click',()=>$('pstd').close());
 document.querySelectorAll('[data-pz]').forEach(b=>b.addEventListener('click',()=>{pvZ=b.dataset.pz;document.querySelectorAll('[data-pz]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('pvsc').classList.toggle('z100',pvZ==='100');pPreview()}));
@@ -466,6 +471,7 @@ $('pstbody').addEventListener('change',async e=>{const t=e.target;
 $('pstbody').addEventListener('keydown',e=>{if(e.target.id==='pincq'&&e.key==='Enter'){e.preventDefault();const f=$('psugi').querySelector('[data-pinca]');if(f)pIncAdd(f.dataset.pinca);return}if(e.target.id!=='pexq')return;if(e.key==='Enter'){e.preventDefault();const f=$('psug').querySelector('[data-pexa]');if(f)pExAdd(f.dataset.pexa)}else if(e.key==='ArrowDown'){const f=$('psug').querySelector('button');if(f){e.preventDefault();f.focus()}}});
 $('pstbody').addEventListener('click',e=>{const ia=e.target.closest('[data-pinca]');if(ia){pIncAdd(ia.dataset.pinca);return}const ir=e.target.closest('[data-pincr]');if(ir){pInc.delete(ir.dataset.pincr);$('pinc').innerHTML=pIncHTML();pPreview();return}
   const tb=e.target.closest('[data-ptxb]');if(tb){const k=tb.dataset.ptxb;PO.tx[k].b=!PO.tx[k].b;tb.setAttribute('aria-pressed',PO.tx[k].b);poSave();pPreview();return}const ti=e.target.closest('[data-ptxi]');if(ti){const k=ti.dataset.ptxi;PO.tx[k].i=!PO.tx[k].i;ti.setAttribute('aria-pressed',PO.tx[k].i);poSave();pPreview();return}
+  const ps=e.target.closest('[data-psort]');if(ps){PO.sort=ps.dataset.psort;poSave();pUI();pPreview();return}
   const ck=e.target.closest('[data-clk]');if(ck){if(ck.dataset.clk==='custom'&&!pCl){$('pclf').click();return}PO.clk=ck.dataset.clk;poSave();pUI();return}
   if(e.target.closest('#pclrm')){pCl=null;if(PO.clk==='custom')PO.clk='mark';try{localStorage.removeItem('sct-poster-cl')}catch{};poSave();pUI();pPreview();return}
   const pa=e.target.closest('[data-pexa]');if(pa){pExAdd(pa.dataset.pexa);return}const pr=e.target.closest('[data-pexr]');if(pr){pEx.delete(pr.dataset.pexr);$('pex').innerHTML=pExHTML();pPreview();return}if(e.target.closest('[data-pexall]')){pEx.clear();$('pex').innerHTML=pExHTML();pPreview();return}const b=e.target.closest('[data-pbg]');if(b){if(b.dataset.pbg==='custom'&&!pBg){$('pbgf').click();return}PO.bg=b.dataset.pbg;poSave();pUI();return}
@@ -737,7 +743,7 @@ $('pub').addEventListener('click',async()=>{
     const art=await claude.use('artifact');
     if(!art){$('wmsg').textContent='Updating the public copy is not available in this view.';return}
     const src=await (await fetch('index.html',{cache:'no-store'})).text();
-    const keep=['name','mfr','year','status','eta','ry','patch','notes','img','imgHi','order','wiki','specs','ingame','insurance','paints','gallery','stage','prevStage','pipeNote','nextLabel','stageOut','stageNew','mia','pipeOnly','gate','pipeAt'];
+    const keep=['name','mfr','year','status','eta','ry','patch','notes','img','imgHi','order','wiki','specs','ingame','insurance','paints','gallery','stage','prevStage','pipeNote','nextLabel','stageOut','stageNew','mia','pipeOnly','gate','pipeAt','desc'];
     const data=ships.map(s=>{const o={id:s.id};keep.forEach(k=>{if(s[k]!==undefined&&s[k]!==null&&s[k]!=='')o[k]=s[k]});return o});
     const json=JSON.stringify({at:new Date().toISOString().slice(0,10),ships:data}).replace(/</g,'\\u003c');
     const re=/(<script id="snap" type="application\/json">)[\s\S]*?(<\/script>)/;
@@ -770,7 +776,7 @@ $('expweb').addEventListener('click',async()=>{
     const man=await (await fetch('web/manifest.json',{cache:'no-store'})).json();
     const out=[];
     const ver=Date.now();for(const rel of man){const r=await fetch('web/'+rel,{cache:'no-store'});if(!r.ok)throw new Error('missing '+rel);let data=new Uint8Array(await r.arrayBuffer());if(rel==='index.html'){data=new TextEncoder().encode(new TextDecoder().decode(data).replace('src="data/ships.js"','src="data/ships.js?v='+ver+'"').replace('src="assets/js/app.js"','src="assets/js/app.js?v='+ver+'"').replace('href="assets/css/style.css"','href="assets/css/style.css?v='+ver+'"'))}out.push({name:rel,data})}
-    const keep=['name','mfr','year','status','eta','ry','patch','notes','img','order','wiki','specs','ingame','paints','gallery','stage','prevStage','pipeNote','nextLabel','stageOut','stageNew','mia','pipeOnly','gate','pipeAt'];
+    const keep=['name','mfr','year','status','eta','ry','patch','notes','img','order','wiki','specs','ingame','paints','gallery','stage','prevStage','pipeNote','nextLabel','stageOut','stageNew','mia','pipeOnly','gate','pipeAt','desc'];
     const want=new Map();const used=new Set();
     const plan=(id,dir,base)=>{if(!id||want.has(id))return;const nm=fsafe(base);let c=nm,n=2;while(used.has((dir+'/'+c).toLowerCase())){c=nm+' ('+n+')';n++}used.add((dir+'/'+c).toLowerCase());want.set(id,dir+'/'+c)};
     const data=ships.map(s=>{const o={id:s.id};keep.forEach(k=>{if(s[k]!==undefined&&s[k]!==null&&s[k]!=='')o[k]=s[k]});
