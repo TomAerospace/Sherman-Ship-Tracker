@@ -85,23 +85,24 @@ document.querySelector('.views').addEventListener('click',e=>{const b=e.target.c
 setView(view);
 function pbx(s,r,c,cls){
   const m=mfrOf(s),note=s.pipeNote||(stOf(s)==='anticipated'&&s.eta?'('+s.eta+')':''),i=SI(s.stage),g=i>=0?STG[i][3]:'';
-  const gate=!cls.includes('old')&&s.gate?'<b class="gt gt-'+(s.gate==='passed'?'ok':'wait')+'">'+(s.gate==='passed'?'✓ '+(lang==='fr'?'Validé':'Gate passed'):'◆ '+(lang==='fr'?'En revue':'Gate review'))+'</b>':'';
-  return '<div class="bx '+cls+(g?' g-'+g:'')+'" tabindex="0" role="button" data-id="'+esc(s.id)+'"'+(r?' style="grid-row:'+r+';grid-column:'+c+'"':'')+'>'+(s.stageNew&&!cls.includes('old')?'<b class="nw">'+(lang==='fr'?'NOUVEAU':'NEW')+'</b>':'')+(m?'<small>'+esc(m)+'</small>':'')+'<span>'+esc(s.name)+'</span>'+(note&&!cls.includes('old')?'<em>'+esc(note)+'</em>':'')+gate+(s.pipeAt&&!cls.includes('old')?'<i class="pat">'+esc((lang==='fr'?'Dernières nouvelles : ':'Last news: ')+s.pipeAt)+'</i>':'')+'</div>';
+  const hold=s.mia&&!cls.includes('old')&&r?'<b class="gt gt-hold">⏸ '+(lang==='fr'?'En pause':'On hold')+'</b>':'';
+  const gate=!cls.includes('old')&&s.gate&&!s.mia?'<b class="gt gt-'+(s.gate==='passed'?'ok':'wait')+'">'+(s.gate==='passed'?'✓ '+(lang==='fr'?'Validé':'Gate passed'):'◆ '+(lang==='fr'?'En revue':'Gate review'))+'</b>':'';
+  return '<div class="bx '+cls+(g?' g-'+g:'')+'" tabindex="0" role="button" data-id="'+esc(s.id)+'"'+(r?' style="grid-row:'+r+';grid-column:'+c+'"':'')+'>'+(s.stageNew&&!cls.includes('old')?'<b class="nw">'+(lang==='fr'?'NOUVEAU':'NEW')+'</b>':'')+(m?'<small>'+esc(m)+'</small>':'')+'<span>'+esc(s.name)+'</span>'+(note&&!cls.includes('old')?'<em>'+esc(note)+'</em>':'')+hold+gate+(s.pipeAt&&!cls.includes('old')?'<i class="pat">'+esc((lang==='fr'?'Dernières nouvelles : ':'Last news: ')+s.pipeAt)+'</i>':'')+'</div>';
 }
 function renderPipe(){
-  const A=allShips(),live=A.filter(s=>SI(s.stage)>=0&&!s.mia).sort((a,b)=>SI(b.stage)-SI(a.stage)||String(a.name).localeCompare(b.name));
-  const mia=A.filter(s=>s.mia),nost=A.filter(s=>!s.mia&&SI(s.stage)<0&&stOf(s)!=='released'&&stOf(s)!=='sq42');
+  const A=allShips(),srt=(a,b)=>SI(b.stage)-SI(a.stage)||String(a.name).localeCompare(b.name),live=[...A.filter(s=>SI(s.stage)>=0&&!s.mia).sort(srt),...A.filter(s=>SI(s.stage)>=0&&s.mia).sort(srt)];
+  const mia=A.filter(s=>s.mia&&SI(s.stage)<0),nost=A.filter(s=>!s.mia&&SI(s.stage)<0&&stOf(s)!=='released'&&stOf(s)!=='sq42');
   let h='<div class="pwrap"><h2>'+esc(tr('ptitle'))+'</h2><p class="small">'+esc(tr('psub',live.filter(s=>SI(s.stage)!==LASTST).length+mia.length+nost.length))+'</p><div class="pscroll"><div class="pl">';
   let col=1;for(const [g,en,fr] of PGRP){const n=STG.filter(x=>x[3]===g).length;h+='<div class="pg g-'+g+'" style="grid-row:1;grid-column:'+col+'/span '+n+'">'+esc(lang==='fr'?fr:en)+'</div>';col+=n}
   h+=STG.map((x,i)=>'<div class="sh g-'+x[3]+'" style="grid-row:2;grid-column:'+(i+1)+'"><span>'+esc(stgL(i))+'</span>'+(GATEAT[x[0]]?'<i class="gd" title="'+esc(lang==='fr'?'Revue de validation':'Gate review')+'">◆</i>':'')+'</div>').join('');
   live.forEach((s,k)=>{
-    const r=k+3,c=SI(s.stage),p=SI(s.prevStage);let cls=c===LASTST?'ok':'';if(s.stageNew)cls+=' new';
+    const r=k+3,c=SI(s.stage),p=SI(s.prevStage);let cls=c===LASTST?'ok':'';if(s.stageNew)cls+=' new';if(s.mia)cls+=' psd';
     if(p>=0&&p!==c){const lo=Math.min(p,c),hi=Math.max(p,c);h+='<div class="ln" style="grid-row:'+r+';grid-column:'+(lo+1)+'/'+(hi+2)+'"></div>'+pbx(s,r,p+1,'old');cls+=p<c?' ar':' al'}
     h+=pbx(s,r,c+1,cls);
     if(c<LASTST&&(s.stageOut||s.nextLabel))h+='<div class="out" style="grid-row:'+r+';grid-column:'+(c+2)+'"><i></i><span>'+esc(s.nextLabel||'')+'</span></div>';
   });
   h+='</div>'+(live.length?'':'<p class="note">'+esc(tr('pempty'))+'</p>')+'</div>';
-  h+='<p class="plegend"><b class="gt gt-wait">◆ '+(lang==='fr'?'En revue':'Gate review')+'</b> '+esc(lang==='fr'?'en attente de la revue de validation de l’étape':'waiting for the stage’s gate review')+' &nbsp; <b class="gt gt-ok">✓ '+(lang==='fr'?'Validé':'Gate passed')+'</b> '+esc(lang==='fr'?'revue réussie, passe à l’étape suivante':'review passed, moving to the next stage')+'</p>';
+  h+='<p class="plegend"><b class="gt gt-wait">◆ '+(lang==='fr'?'En revue':'Gate review')+'</b> '+esc(lang==='fr'?'en attente de la revue de validation de l’étape':'waiting for the stage’s gate review')+' &nbsp; <b class="gt gt-hold">⏸ '+(lang==='fr'?'En pause':'On hold')+'</b> '+esc(lang==='fr'?'développement en pause à cette étape':'development paused at this stage')+' &nbsp; <b class="gt gt-ok">✓ '+(lang==='fr'?'Validé':'Gate passed')+'</b> '+esc(lang==='fr'?'revue réussie, passe à l’étape suivante':'review passed, moving to the next stage')+'</p>';
   if(nost.length){const ORD=['indev','v10','anticipated','unreleased','paused'];h+='<div class="pmia"><div><h3>'+esc(tr('nost'))+'</h3><p>'+esc(tr('nostsub'))+'</p></div><div>'+ORD.map(k=>{const L=nost.filter(s=>stOf(s)===k).sort((a,b)=>String(a.name).localeCompare(b.name));return L.length?'<h4 class="psub"><i class="dot d-'+k+'"></i>'+esc(k==='unreleased'?tr('concept'):LBL[k])+' <span>'+L.length+'</span></h4><div class="bxs">'+L.map(s=>pbx(s,0,0,'')).join('')+'</div>':''}).join('')+'</div></div>'}
   if(mia.length)h+='<div class="pmia"><div><h3>'+esc(tr('mia'))+'</h3><p>'+esc(tr('miasub'))+'</p></div><div class="bxs">'+mia.map(s=>pbx(s,0,0,'')).join('')+'</div></div>';
   $('pipe').innerHTML=h+'</div>';
