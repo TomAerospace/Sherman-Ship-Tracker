@@ -221,3 +221,4 @@ dialog{overscroll-behavior:contain}dialog *{overscroll-behavior:contain}
 #zoom #zp{left:18px}#zoom #zn{right:18px}
 #zcap{position:fixed;left:0;right:0;bottom:22px;text-align:center;color:#fff;font-weight:600;font-size:19px;margin:0;text-shadow:0 2px 8px #000}
 @media(max-width:700px){#zoom img{width:100vw;height:calc(100vh - 170px);border-radius:0}#zoom .znav{top:auto;bottom:64px;transform:none;width:48px;height:48px}#zx{top:12px;right:12px}#zdl{top:16px;right:74px}}
+.qrow{margin:16px 0 6px}.qrow .search{display:block;width:min(620px,100%);max-width:100%;margin:0;flex:none}
