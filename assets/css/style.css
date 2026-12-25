@@ -11,7 +11,7 @@
 body{margin:0;background:radial-gradient(1200px 500px at 80% -10%,#16264a 0,transparent 70%),var(--bg);color:var(--ink);font:16px/1.5 Saira,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,.big{font-family:"Saira Condensed",Saira,sans-serif;font-weight:700;margin:0;line-height:1.05}
 h1{font-size:clamp(32px,5vw,52px);text-wrap:balance}
-.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}
+.band{padding:clamp(20px,3vw,40px) max(4vw,14px)}.sitebar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,14px);background:linear-gradient(90deg,#0d1730,#0a0f1d 60%);border-bottom:1px solid var(--line);position:relative;z-index:2}.sbrand{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font:700 clamp(17px,2vw,21px)/1 'Saira Condensed',Saira,sans-serif;letter-spacing:.02em}.sbrand img{height:30px;width:auto}.sbrand img:not([src]){display:none}.stag{font-size:12px;color:var(--mute)}
 .top{display:grid;gap:18px;border-bottom:1px solid var(--line)}
 .sub{color:var(--mute);margin:6px 0 0}
 .hrow{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}

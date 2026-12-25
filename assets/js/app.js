@@ -574,6 +574,7 @@ const IM_HELP={pic:'Pick the whole <b>ship_images</b> folder, or drop files here
 function setImode(m){imode=m;document.querySelectorAll('[data-im]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.im===m));$('i-help').innerHTML=IM_HELP[m];$('i-overl').hidden=m!=='pic';$('i-listw').hidden=m!=='paint';plan=[];mplan=[];mun=[];$('i-list').innerHTML='';$('i-sum').textContent='';$('i-prog').textContent='';$('i-go').disabled=true;$('i-go').textContent='Upload'}
 document.querySelectorAll('[data-im]').forEach(b=>b.addEventListener('click',()=>{if(!busy)setImode(b.dataset.im)}));
 const famKey=s=>{let t=tok(s.name);if(['hm6'].includes(t[0]))t=t.slice(1);return (mfrOf(s)||'')+'|'+(t[0]||'')+'|'+(t.find(w=>/^mk\d$/.test(w))||'')};
+try{const m=document.getElementById('shmark');if(m&&m.getAttribute('src'))document.getElementById('sblogo').src=m.getAttribute('src')}catch{}
 let PNMAP=null;fetch('paintnames.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{PNMAP=j}).catch(()=>{});
 function paintName(fname,s){
   {const o=PNMAP&&PNMAP[fkey(fname)];if(o)fname=o}
