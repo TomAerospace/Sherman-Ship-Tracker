@@ -147,7 +147,7 @@ dialog::backdrop{background:#0009}
 .vtop{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px}
 @media(max-width:880px){.vtop{grid-template-columns:1fr}}
 .vimg{position:relative;aspect-ratio:16/9;border-radius:12px;background:radial-gradient(ellipse 60% 65% at 50% 55%,#1c2c4a,#0a101b 75%);display:grid;place-items:center;overflow:hidden;cursor:zoom-in}
-.vimg img{max-width:94%;max-height:94%;object-fit:contain}.vimg .ph{width:30%}
+.vimg>img{position:absolute;left:3%;top:3%;width:94%;height:94%;object-fit:contain}.vimg .ph{width:30%}
 .vtools{position:absolute;right:10px;bottom:10px;display:flex;gap:8px}
 .vtools button{border:1px solid #ffffff30;background:#0b111dd9;color:var(--ink);border-radius:999px;padding:8px 14px;font:600 14px Saira,sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center;backdrop-filter:blur(4px)}
 .vtools button:hover{border-color:var(--acc)}
