@@ -1,7 +1,29 @@
-# Star Citizen ship list
+# Star Citizen Ship Tracker
 
-Static website exported from the Star Citizen Ship Tracker on 2026-12-25.
+Every Star Citizen ship and vehicle by release year, with development status, prices and paints.
 
-Upload everything in this folder (index.html, the images folder and .nojekyll) to the root of your GitHub Pages repository.
+**Live site:** https://tomaerospace.github.io
 
-Made by Angtom – Powered by the Sherman Breaker Tools. Made by the Community: this is unofficial Star Citizen fan content, not approved by or associated with Cloud Imperium Games.
+Last export: 2026-12-25 · 306 ships
+
+## Folders
+
+| Folder | What's inside |
+|---|---|
+| `index.html` | The page |
+| `assets/css/` | Styles |
+| `assets/js/` | Page code |
+| `assets/img/logos/` | Star Citizen, Squadron 42, community and Sherman logos |
+| `assets/img/logos/manufacturers/` | Manufacturer logos |
+| `data/ships.js` | Ship list (names, status, specs, prices, paint names) |
+| `images/ships/` | One picture per ship, named `Manufacturer Ship` |
+| `images/paints/<ship>/` | Paint pictures, one folder per ship |
+| `images/promo/<ship>/` | Promotional pictures, one folder per ship |
+
+The site is updated by exporting it from the private tracker and replacing these files.
+
+---
+
+Made by Angtom – Powered by the Sherman Breaker Tools.
+
+Made by the Community: this is unofficial Star Citizen fan content, not approved by or associated with Cloud Imperium Games.
