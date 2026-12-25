@@ -86,7 +86,7 @@ setView(view);
 function pbx(s,r,c,cls){
   const m=mfrOf(s),note=s.pipeNote||(stOf(s)==='anticipated'&&s.eta?'('+s.eta+')':''),i=SI(s.stage),g=i>=0?STG[i][3]:'';
   const gate=!cls.includes('old')&&s.gate?'<b class="gt gt-'+(s.gate==='passed'?'ok':'wait')+'">'+(s.gate==='passed'?'✓ '+(lang==='fr'?'Validé':'Gate passed'):'◆ '+(lang==='fr'?'En revue':'Gate review'))+'</b>':'';
-  return '<div class="bx '+cls+(g?' g-'+g:'')+'" tabindex="0" role="button" data-id="'+esc(s.id)+'"'+(r?' style="grid-row:'+r+';grid-column:'+c+'"':'')+'>'+(s.stageNew&&!cls.includes('old')?'<b class="nw">'+(lang==='fr'?'NOUVEAU':'NEW')+'</b>':'')+(m?'<small>'+esc(m)+'</small>':'')+'<span>'+esc(s.name)+'</span>'+(note&&!cls.includes('old')?'<em>'+esc(note)+'</em>':'')+gate+(s.pipeAt&&!cls.includes('old')?'<i class="pat">'+esc(s.pipeAt)+'</i>':'')+'</div>';
+  return '<div class="bx '+cls+(g?' g-'+g:'')+'" tabindex="0" role="button" data-id="'+esc(s.id)+'"'+(r?' style="grid-row:'+r+';grid-column:'+c+'"':'')+'>'+(s.stageNew&&!cls.includes('old')?'<b class="nw">'+(lang==='fr'?'NOUVEAU':'NEW')+'</b>':'')+(m?'<small>'+esc(m)+'</small>':'')+'<span>'+esc(s.name)+'</span>'+(note&&!cls.includes('old')?'<em>'+esc(note)+'</em>':'')+gate+(s.pipeAt&&!cls.includes('old')?'<i class="pat">'+esc((lang==='fr'?'Dernières nouvelles : ':'Last news: ')+s.pipeAt)+'</i>':'')+'</div>';
 }
 function renderPipe(){
   const A=allShips(),live=A.filter(s=>SI(s.stage)>=0&&!s.mia).sort((a,b)=>SI(b.stage)-SI(a.stage)||String(a.name).localeCompare(b.name));
