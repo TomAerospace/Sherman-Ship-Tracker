@@ -2,7 +2,7 @@
 
 Every Star Citizen ship and vehicle by release year, with development status, prices and paints.
 
-**Live site:** https://tomaerospace.github.io
+**Live site:** https://tomaerospace.github.io/Sherman-Ship-Tracker/
 
 Last export: 2026-12-25 · 306 ships
 
