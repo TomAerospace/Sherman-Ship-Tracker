@@ -69,14 +69,25 @@ function stOf(s){return RANK[s.status]!==undefined?s.status:'unreleased'}
 const ZO={indev:0,anticipated:1,paused:2,unreleased:3,v10:4};
 const MORD=['RSI','Aegis','Anvil','ARGO','Greycat','Vanduul',"Grey's Market","Xi'an"];
 const MOI=s=>{const m=mfrOf(s);if(!m)return 999;const i=MORD.indexOf(m);return i<0?99:i};
-const STG=[['kickoff','Kick-off','Lancement','plan'],['preprod','Pre-production','Pré-production','plan'],['whitebox','Whitebox','Maquette blanche','build'],['greybox','Greybox','Maquette grise','build'],['lod0','LOD0 · final art','LOD0 · art final','art'],['downstream','Paints, UI & effects','Peintures, UI & effets','finish'],['polish','Final review & bug fixing','Revue finale & correctifs','finish'],['released','Released','Sorti','rel']];
+const STG=[['design','Design brief','Cahier des charges','plan','Role, gameplay and size are defined in a design brief, then reviewed and approved.','Le rôle, le gameplay et la taille sont définis dans un cahier des charges, puis relus et validés.'],
+['concept','Concept art','Art conceptuel','plan','Concept passes and refinement until a final concept is approved. Often ends with a concept sale.','Plusieurs passes de concept affinées jusqu’à un concept final validé. Se termine souvent par une vente concept.'],
+['whitebox','Whitebox','Maquette blanche','build','The ship is blocked out with simple shapes and reused kits: layout, flow, cockpit entry and basic function in-engine.','Le vaisseau est construit avec des formes simples et des kits réutilisés : agencement, circulation, accès au cockpit et fonctions de base en jeu.'],
+['wbreview','Whitebox review','Revue maquette blanche','build','Gate review: the whitebox is checked by design, art and leads before moving on.','Revue de validation : la maquette blanche est contrôlée par le design, l’art et les responsables avant de continuer.'],
+['greybox','Greybox','Maquette grise','build','Real modelling and surfacing of the exterior and hero rooms, modules and weapons, first animation, UI and lighting passes.','Vraie modélisation de l’extérieur et des pièces principales, modules et armes, premières passes d’animation, d’UI et d’éclairage.'],
+['gbreview','Greybox review','Revue maquette grise','build','Gate review: the greybox must be complete and approved before final art starts.','Revue de validation : la maquette grise doit être terminée et validée avant l’art final.'],
+['lod0','LOD0 · final art','LOD0 · art final','art','Final modelling, materials, detailing and lighting at full quality (LOD0), with weekly reviews.','Modélisation finale, matériaux, détails et éclairage en pleine qualité (LOD0), avec des revues hebdomadaires.'],
+['downstream','Paints, UI, VFX & audio','Peintures, UI, VFX & son','finish','Downstream teams do their passes: paints and liveries, UI screens, effects, audio and tech art.','Les équipes suivantes font leurs passes : peintures et livrées, écrans d’UI, effets, son et tech art.'],
+['qa','Damage, LODs & QA','Dégâts, LOD & QA','finish','Damage states and lower LODs, QA and tech testing, bug fixing and the final review or playtest.','États de dégâts et LOD inférieurs, tests QA et techniques, correction des bugs et revue finale ou playtest.'],
+['released','Released','Sorti','rel','Flight ready in the game (often first on the PTU) and usually on sale.','Pilotable en jeu (souvent d’abord sur le PTU) et généralement mis en vente.']];
 const PGRP=[['plan','Planning','Préparation'],['build','Build','Construction'],['art','Art','Art'],['finish','Finishing','Finitions'],['rel','Live','En jeu']];
-const LEGST={design:'kickoff',concept:'preprod',wbgate:'whitebox',gbgate:'greybox',finalart:'lod0',flightprep:'lod0',postflight:'downstream',complete:'released'};
+const LEGST={kickoff:'design',preprod:'concept',wbgate:'wbreview',gbgate:'gbreview',finalart:'lod0',flightprep:'lod0',postflight:'downstream',polish:'qa',complete:'released'};
 const stK=k=>LEGST[k]||k;
 const SI=k=>STG.findIndex(x=>x[0]===stK(k));
 const LASTST=STG.length-1;
 const stgL=i=>STG[i][lang==='fr'?2:1];
-const GATEAT={whitebox:1,greybox:1,lod0:1,polish:1};
+const stgD=i=>STG[i][lang==='fr'?5:4];
+const GATEAT={};
+
 
 function allShips(){return ships}
 let view='list';try{if(localStorage.getItem('sct-view')==='pipe')view='pipe'}catch{}
@@ -92,9 +103,9 @@ function pbx(s,r,c,cls){
 function renderPipe(){
   const A=allShips(),srt=(a,b)=>SI(b.stage)-SI(a.stage)||String(a.name).localeCompare(b.name),live=[...A.filter(s=>SI(s.stage)>=0&&!s.mia).sort(srt),...A.filter(s=>SI(s.stage)>=0&&s.mia).sort(srt)];
   const mia=A.filter(s=>s.mia&&SI(s.stage)<0),nost=A.filter(s=>!s.mia&&SI(s.stage)<0&&stOf(s)!=='released'&&stOf(s)!=='sq42');
-  let h='<div class="pwrap"><h2>'+esc(tr('ptitle'))+'</h2><p class="small">'+esc(tr('psub',live.filter(s=>SI(s.stage)!==LASTST).length+mia.length+nost.length))+'</p><div class="pscroll"><div class="pl">';
+  let h='<div class="pwrap"><h2>'+esc(tr('ptitle'))+'</h2><p class="small">'+esc(tr('psub',live.filter(s=>SI(s.stage)!==LASTST).length+mia.length+nost.length))+'</p>'+'<details class="pexp"><summary>'+esc(lang==='fr'?'Que signifient les étapes ?':'What do the stages mean?')+'</summary><div class="pexpg">'+PGRP.map(([g,en,fr])=>'<div class="pexc g-'+g+'"><h4>'+esc(lang==='fr'?fr:en)+'</h4>'+STG.map((x,i)=>x[3]===g?'<p><b>'+esc(stgL(i))+'</b>'+esc(stgD(i))+'</p>':'').join('')+'</div>').join('')+'</div></details>'+'<div class="pscroll"><div class="pl">';
   let col=1;for(const [g,en,fr] of PGRP){const n=STG.filter(x=>x[3]===g).length;h+='<div class="pg g-'+g+'" style="grid-row:1;grid-column:'+col+'/span '+n+'">'+esc(lang==='fr'?fr:en)+'</div>';col+=n}
-  h+=STG.map((x,i)=>'<div class="sh g-'+x[3]+'" style="grid-row:2;grid-column:'+(i+1)+'"><span>'+esc(stgL(i))+'</span>'+(GATEAT[x[0]]?'<i class="gd" title="'+esc(lang==='fr'?'Revue de validation':'Gate review')+'">◆</i>':'')+'</div>').join('');
+  h+=STG.map((x,i)=>'<div class="sh g-'+x[3]+(/review$/.test(x[0])?' rv':'')+'" title="'+esc(stgD(i))+'" style="grid-row:2;grid-column:'+(i+1)+'"><span>'+esc(stgL(i))+'</span>'+(GATEAT[x[0]]?'<i class="gd" title="'+esc(lang==='fr'?'Revue de validation':'Gate review')+'">◆</i>':'')+'</div>').join('');
   live.forEach((s,k)=>{
     const r=k+3,c=SI(s.stage),p=SI(s.prevStage);let cls=c===LASTST?'ok':'';if(s.stageNew)cls+=' new';if(s.mia)cls+=' psd';
     if(p>=0&&p!==c){const lo=Math.min(p,c),hi=Math.max(p,c);h+='<div class="ln" style="grid-row:'+r+';grid-column:'+(lo+1)+'/'+(hi+2)+'"></div>'+pbx(s,r,p+1,'old');cls+=p<c?' ar':' al'}
