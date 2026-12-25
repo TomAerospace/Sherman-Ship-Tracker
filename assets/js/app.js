@@ -587,7 +587,7 @@ function setImode(m){imode=m;document.querySelectorAll('[data-im]').forEach(b=>b
 document.querySelectorAll('[data-im]').forEach(b=>b.addEventListener('click',()=>{if(!busy)setImode(b.dataset.im)}));
 const famKey=s=>{let t=tok(s.name);if(['hm6'].includes(t[0]))t=t.slice(1);return (mfrOf(s)||'')+'|'+(t[0]||'')+'|'+(t.find(w=>/^mk\d$/.test(w))||'')};
 try{const m=document.getElementById('shmark');if(m&&m.getAttribute('src'))document.getElementById('sblogo').src=m.getAttribute('src')}catch{}
-let PNMAP=null;fetch('paintnames.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{PNMAP=j}).catch(()=>{});
+let PNMAP=null;if(!window.SNAP)fetch('paintnames.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{PNMAP=j}).catch(()=>{});
 function paintName(fname,s){
   {const o=PNMAP&&PNMAP[fkey(fname)];if(o)fname=o}
   const words=String(fname).replace(/\.[A-Za-z0-9]+$/,'').replace(/[_]+/g,' ').split(/[\s\-–]+/).filter(Boolean);
