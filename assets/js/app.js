@@ -349,6 +349,8 @@ function poSave(){try{localStorage.setItem('sct-poster',JSON.stringify(PO))}catc
 function loadImg(src){return new Promise(r=>{if(!src)return r(null);const i=new Image();i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src})}
 function wrap2(ctx,t,w){const ws=String(t).split(' ');let a='',b='';for(const x of ws){const tt=a?a+' '+x:x;if(!b&&ctx.measureText(tt).width<=w)a=tt;else b=b?b+' '+x:x}if(!a){a=b;b=''}while(b&&ctx.measureText(b).width>w)b=b.slice(0,-2)+'…';return b?[a,b]:[a]}
 const pImgCache=new Map();
+function pTrim(im){if(!im)return null;if(im._trim)return im._trim;try{const c=document.createElement('canvas');c.width=im.naturalWidth||im.width;c.height=im.naturalHeight||im.height;const g=c.getContext('2d');g.drawImage(im,0,0);const d=g.getImageData(0,0,c.width,c.height).data;let x0=c.width,y0=c.height,x1=-1,y1=-1;for(let y=0;y<c.height;y++)for(let x=0;x<c.width;x++)if(d[(y*c.width+x)*4+3]>16){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}im._trim=x1<0?{x:0,y:0,w:c.width,h:c.height}:{x:x0,y:y0,w:x1-x0+1,h:y1-y0+1}}catch{im._trim={x:0,y:0,w:im.width,h:im.height}}return im._trim}
+function pDrawT(x,im,dx,dy,h){const t=pTrim(im),w=h*t.w/t.h;x.drawImage(im,t.x,t.y,t.w,t.h,dx,dy,w,h);return w}
 async function pImgs(L){await Promise.all(L.map(async s=>{const id=s.imgHi||s.img;if(!id||pImgCache.has(id))return;pImgCache.set(id,await loadImg(blobURL(id)))}))}
 function pLabel(k){return (PO.cats[k].label||'').trim()||PDEF[k][lang==='fr'?2:1]}
 function pAutoTitle(){const n=new Date();return PT('Star Citizen Ship List – '+MONTHS.en[n.getMonth()]+' '+n.getFullYear(),'Liste des vaisseaux Star Citizen – '+MONTHS.fr[n.getMonth()]+' '+n.getFullYear())}
@@ -407,11 +409,12 @@ async function drawPoster(SC){
   });
   if(FOOT){const fy=H-FOOT+10;x.shadowColor='#0008';x.shadowBlur=6;x.textAlign='left';x.textBaseline='alphabetic';
     const lh=PO.tx.foot.size*1.35;let fx=40;
-    if(PO.mbtc){const mi=await loadImg(MBTC);const ms=FOOT-30;if(mi)x.drawImage(mi,fx,fy,ms,ms);fx+=ms+22;x.font=pF('foot','Saira,sans-serif');x.fillStyle='#c9d6e8';
-      const ls=wrapN(x,pDisc(),Math.min(1300,W*0.5));ls.slice(0,Math.floor((FOOT-24)/lh)).forEach((l,i)=>x.fillText(l,fx,fy+PO.tx.foot.size+i*lh))}
+    const LH=FOOT-50,LY=fy+10,LC=LY+LH/2;
+    if(PO.mbtc){const mi=await loadImg(MBTC);if(mi)fx+=pDrawT(x,mi,fx,LY,LH)+22;x.font=pF('foot','Saira,sans-serif');x.fillStyle='#c9d6e8';
+      const ls=wrapN(x,pDisc(),Math.min(1300,W*0.5)).slice(0,Math.floor((FOOT-24)/lh));const y0=LC-((ls.length-1)*lh)/2+PO.tx.foot.size*.35;ls.forEach((l,i)=>x.fillText(l,fx,y0+i*lh))}
     if(PO.credit){x.font=pF('foot','Saira,sans-serif').replace(/^(italic )?(500|700)/,(m,i)=>(i||'')+'700');x.fillStyle='#fff';x.textAlign='right';let rx=W-40;
-      const clsrc=PO.clk==='custom'?pCl:PO.clk==='full'?$('shfull').src:PO.clk==='mark'?$('shmark').src:null;if(clsrc){const ci=await loadImg(clsrc);if(ci){const ch=FOOT-40,cw=ch*ci.width/ci.height;x.drawImage(ci,rx-cw,fy+5,cw,ch);rx-=cw+20}}
-      const ls=wrapN(x,pCred(),700);const y0=fy+(FOOT-30)/2-((ls.length-1)*lh)/2+PO.tx.foot.size*.35;ls.forEach((l,i)=>x.fillText(l,rx,y0+i*lh));x.textAlign='left'}
+      const clsrc=PO.clk==='custom'?pCl:PO.clk==='full'?$('shfull').src:PO.clk==='mark'?$('shmark').src:null;if(clsrc){const ci=await loadImg(clsrc);if(ci){const t=pTrim(ci),ch=PO.clk==='full'||PO.clk==='custom'?LH*.72:LH,cw=ch*t.w/t.h;pDrawT(x,ci,rx-cw,LC-ch/2,ch);rx-=cw+20}}
+      const ls=wrapN(x,pCred(),700);const y0=LC-((ls.length-1)*lh)/2+PO.tx.foot.size*.35;ls.forEach((l,i)=>x.fillText(l,rx,y0+i*lh));x.textAlign='left'}
     x.shadowBlur=0}
   return c;
 }
