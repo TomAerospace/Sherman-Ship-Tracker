@@ -248,7 +248,7 @@ function renderView(){
   const spv=Object.assign({},w.role?{role:w.role}:{},w.length?{length:w.length}:{},sp);
   const SP=SPK.filter(([k])=>spv[k]);
   h+='<section class="vsec"><h3>'+esc(vt('vspecs'))+'</h3>'+(SP.length?'<div class="vspecs">'+SP.map(([k,l])=>'<div class="sp"><small>'+esc(vt(l))+'</small><b>'+esc(['type','career','role','size'].includes(k)?frv(spv[k]):spv[k])+'</b></div>').join('')+'</div>':'<p class="small">'+esc(vt('vnospecs'))+'</p>')+'</section>';
-  if(s.desc&&s.desc.text)h+='<section class="vsec"><h3>'+esc(lang==='fr'?'Description en jeu':'In-game description')+'</h3><p class="vdesc">'+esc(s.desc.text)+'</p>'+(s.desc.focus?'<p class="small">'+esc((lang==='fr'?'Rôle : ':'Focus: ')+s.desc.focus)+'</p>':'')+'</section>';
+  if(s.desc&&s.desc.text)h+='<section class="vsec"><h3>'+esc(lang==='fr'?'Description en jeu':'In-game description')+'</h3><p class="vdesc">'+esc(s.desc.text)+'</p>'+'</section>';
   const SH=Array.isArray(ig.shops)?ig.shops:[];
   let cu=(ig.buy||ig.rent?'<table class="kv"><tbody>'+(ig.buy?'<tr><th>'+esc(vt('buy'))+'</th><td>'+esc(ig.buy)+'</td></tr>':'')+(ig.rent?'<tr><th>'+esc(vt('rentl'))+'</th><td>'+esc(frv(ig.rent))+'</td></tr>':'')+'</tbody></table>':'')+
     (SH.length?'<h4>'+esc(vt('shops'))+'</h4><div class="scroll"><table class="kv"><thead><tr><th>'+esc(vt('shloc'))+'</th><th>'+esc(vt('shprice'))+'</th><th>'+esc(vt('shkind'))+'</th></tr></thead><tbody>'+SH.map(x=>'<tr><td>'+esc(x.name)+'</td><td>'+esc(x.price)+'</td><td>'+esc(x.kind==='rent'?vt('rentl'):vt('buy'))+'</td></tr>').join('')+'</tbody></table></div>':'')+
