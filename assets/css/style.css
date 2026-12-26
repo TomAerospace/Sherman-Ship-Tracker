@@ -348,3 +348,31 @@ body .vt>.ml,body .vt .ml{width:72px!important;height:40px!important}
 }
 body .mk.wk .ml{width:70px;height:44px}body .mk.wk .ml-Teachs{width:66px;height:34px}body .mk.wk{gap:4px;padding:0 6px;overflow:hidden}
 @media(max-width:700px){body .mk.wk .ml{width:56px;height:34px}body .mk.wk .ml-Teachs{width:52px;height:26px}}
+
+body .views button,body .chip,body .sqtog,body .mtog,body .sortby .seg button{font-size:15px!important;letter-spacing:.08em;min-height:40px}
+body .sortby>span{font-size:14.5px;letter-spacing:.08em}
+body .stat span{font-size:14px;letter-spacing:.06em}
+body .stat .big{font-size:34px}
+body .legend{font-size:14.5px;letter-spacing:.04em}
+body .yh small{font-size:14.5px;letter-spacing:.08em}
+body .card .nm{font-size:16px}
+body .card .eta{font-size:14px;letter-spacing:.04em}
+body .sbrand span{font-size:15px;letter-spacing:.14em}
+body .stag{font-size:14px;letter-spacing:.08em}
+body .vt small{font-size:15px;letter-spacing:.1em}
+body .vsec h3,body .vside h3,body .vcol h4,body #pstbody h4{font-size:15px;letter-spacing:.12em}
+body .sp small{font-size:13.5px;letter-spacing:.06em}
+body .lang button,body .sheetbtn,body .vb span,body .vb>*{font-size:15px!important;letter-spacing:.06em}
+body .cfoot .cred{font-size:14px;letter-spacing:.08em}
+body .bx em,body .bx small{font-size:13px}
+body .pg{font-size:14px}
+@media(max-width:700px){
+body .views button,body .chip,body .sqtog,body .mtog,body .sortby .seg button,body .mtogs .chip,body .mtogs .sqtog{font-size:14px!important;letter-spacing:.05em}
+body .stat span{font-size:11.5px;letter-spacing:.04em}
+body .stat .big{font-size:26px}
+body .card .nm{font-size:14.5px}
+body .card .eta{font-size:12.5px;letter-spacing:.02em}
+body .yh small{font-size:13px}
+body .vb span,body .vb>*{font-size:12.5px!important;letter-spacing:.04em}
+body .vt small{font-size:13px}
+}
