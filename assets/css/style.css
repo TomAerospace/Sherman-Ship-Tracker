@@ -441,3 +441,7 @@ body.ui2 .lang{border-radius:10px!important;overflow:hidden}
 @media(max-width:700px){body.ui2 .card .eta{font-size:12.5px!important}}
 body.ui2 #chips .chip{padding:12px 11px 13px;gap:7px}
 body.pv .tbar{display:none!important}
+@media(min-width:901px){body.ui2 #mchips:not([hidden]),body.ui2 #vchips:not([hidden]){grid-template-columns:repeat(11,minmax(0,1fr));max-width:1440px;gap:10px}
+body.ui2 #mchips .mchip,body.ui2 #vchips .mchip{min-height:104px!important}
+body.ui2 #mchips .mchip .ml,body.ui2 #vchips .mchip .ml{width:96px!important;height:48px!important}}
+@media(min-width:601px) and (max-width:900px){body.ui2 #mchips:not([hidden]),body.ui2 #vchips:not([hidden]){grid-template-columns:repeat(6,minmax(0,1fr))}}
