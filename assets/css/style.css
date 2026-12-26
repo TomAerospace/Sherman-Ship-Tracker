@@ -326,3 +326,25 @@ body .vx{width:38px!important;height:38px!important;font-size:20px!important}
 body .vnav{width:42px!important;height:42px!important;bottom:12px!important;font-size:22px!important;background:#070c12e6!important;border-color:#1d3a47!important}
 }
 @media(pointer:coarse){body .vwin,body .vimg{touch-action:pan-y}}
+
+body .mchip .ml{width:72px;height:40px;margin-right:10px}
+body .mchip{min-height:50px}
+body .mk .ml{width:92px;height:48px}
+body .mk.wk .ml-Wikelo{width:50px;height:48px}
+body .mk.wk .ml-Teachs{width:84px;height:40px}
+body .mk.wk .ml-PYAM,body .mk.wk .ml-Alliance{width:52px;height:46px}
+body .vt .ml{width:110px;height:60px}
+body .vt .ml-Wikelo{width:64px;height:60px}
+body .vt .ml-Teachs{width:110px;height:54px}
+body .vt .ml-PYAM,body .vt .ml-Alliance{width:66px;height:60px}
+body .sqi{width:32px;height:27px}
+body .stat.s .sqi{width:56px;height:48px}
+body .dot{width:12px;height:12px}
+@media(max-width:700px){
+body #mchips .mchip .ml,body #vchips .mchip .ml{width:48px;height:30px;margin-right:8px}
+body #mchips .mchip,body #vchips .mchip{min-height:52px}
+body .mk .ml{width:76px;height:40px}
+body .vt>.ml,body .vt .ml{width:72px!important;height:40px!important}
+}
+body .mk.wk .ml{width:70px;height:44px}body .mk.wk .ml-Teachs{width:66px;height:34px}body .mk.wk{gap:4px;padding:0 6px;overflow:hidden}
+@media(max-width:700px){body .mk.wk .ml{width:56px;height:34px}body .mk.wk .ml-Teachs{width:52px;height:26px}}
