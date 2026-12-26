@@ -53,6 +53,9 @@ body.nosq #stats .stat:nth-child(9){display:none}
 .mfrs{display:flex;flex-direction:column;gap:6px;margin-top:10px}.mlab{font-size:14.5px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em}.mchip b{margin-left:6px;font-weight:700;color:var(--acc)}.mchip[aria-pressed=true] b{color:inherit}
 .ml{display:inline-block;flex:none;background:center/contain no-repeat;vertical-align:middle}.mchip .ml{width:48px;height:29px;margin-right:8px}.mk .ml{width:66px;height:36px}.mchip{display:inline-flex;align-items:center}
 .ml-Wikelo{background-image:url(../img/logos/manufacturers/Wikelo.png)}
+.ml-Teachs{background-image:url(../img/logos/manufacturers/Teachs.png)}
+.ml-PYAM{background-image:url(../img/logos/manufacturers/PYAM.png)}
+.ml-Alliance{background-image:url(../img/logos/manufacturers/Alliance.png)}
 .ml-Tumbril{background-image:url(../img/logos/manufacturers/Tumbril.png)}
 .ml-MISC{background-image:url(../img/logos/manufacturers/MISC.png)}
 .ml-GreysMarket{background-image:url(../img/logos/manufacturers/GreysMarket.png)}
@@ -226,3 +229,4 @@ dialog{overscroll-behavior:contain}dialog *{overscroll-behavior:contain}
 .cfoot{flex-wrap:wrap}.cfoot>div{display:contents}.cfoot .disc{flex:1 1 300px;margin:0}.cfoot .cred{flex:0 0 100%;justify-content:center;margin:14px 0 0;text-align:center}
 .year.notl{display:block;grid-template-columns:none}.year.notl>.grid{width:100%}
 .mk.wk{display:flex;justify-content:center;align-items:center;gap:6px}.mk.wk .ml-Wikelo{width:38px;height:36px}.vt .ml-Wikelo{width:50px;height:46px;margin-left:-6px}.mchip .ml-Wikelo{width:30px;height:29px}
+.mk.wk .ml-Teachs{width:62px;height:30px}.mk.wk .ml-PYAM,.mk.wk .ml-Alliance{width:40px;height:34px}.vt .ml-Teachs{width:84px;height:42px}.vt .ml-PYAM,.vt .ml-Alliance{width:52px;height:46px}.mchip .ml-Teachs{width:52px;height:26px}.mchip .ml-PYAM,.mchip .ml-Alliance{width:32px;height:29px}
