@@ -347,12 +347,13 @@ const MBTC=document.querySelector('.mbtc')?.src||'';
 var DISC={en:"This is an unofficial Star Citizen fansite, not affiliated with the Cloud Imperium group of companies. All content on this site not authored by its host or users are property of their respective owners. Star Citizen®, Squadron 42®, Roberts Space Industries® and Cloud Imperium® are trademarks of Cloud Imperium Rights LLC.",fr:"Ceci est un site de fans non officiel de Star Citizen, non affilié au groupe de sociétés Cloud Imperium. Tout contenu de ce site qui n’a pas été créé par son hébergeur ou ses utilisateurs appartient à ses propriétaires respectifs. Star Citizen®, Squadron 42®, Roberts Space Industries® et Cloud Imperium® sont des marques de Cloud Imperium Rights LLC."};
 const PPAL={classic:{released:'#5b84b5',indev:'#3d9a52',anticipated:'#d6a52a',paused:'#646d7e',unreleased:'#a3263b',v10:'#1d8f8c',sq42:'#5b4caa'},
   hud:{released:'#3fc6e8',indev:'#f2a33a',anticipated:'#8fd16a',paused:'#7d8796',unreleased:'#e5534b',v10:'#e3cf5f',sq42:'#a98bff'},
+  neon:{released:'#22c55e',indev:'#38bdf8',anticipated:'#a78bfa',paused:'#94a3b8',unreleased:'#ef4444',v10:'#2dd4bf',sq42:'#f59e0b'},
   deep:{released:'#3d6da6',indev:'#2f8f5b',anticipated:'#c08a24',paused:'#59647a',unreleased:'#a0344b',v10:'#1f8683',sq42:'#5a4fb0'},
   muted:{released:'#6f93ab',indev:'#7aa57f',anticipated:'#c9ab63',paused:'#6b7280',unreleased:'#b1625e',v10:'#5f9e9b',sq42:'#8d7bb8'},
   mono:{released:'#9fb3c8',indev:'#ffffff',anticipated:'#d9e3ee',paused:'#5d6878',unreleased:'#ff6b6b',v10:'#ffd166',sq42:'#b39dff'}};
 let PO=null,pBg=null,pBgImg=null,pCl=null;const pEx=new Set(),pInc=new Set();
-function poDefaults(){const c={};PKEYS.forEach(k=>c[k]={on:k==='sq42'?!noSq:true,color:PDEF[k][0],label:''});return{ts:'glass',op:70,bg:'sherman',dim:30,logo:false,mark:false,bgv:2,title:'',sub:'',names:true,future:true,scale:2,cats:c,tx:{title:{size:64,b:true,i:false},sub:{size:26,b:false,i:false},names:{size:13.5,b:true,i:false},foot:{size:17,b:false,i:false}},mbtc:true,disc:'',credit:true,cred:'',clogo:true,clk:'mark'}}
-function poLoad(){PO=poDefaults();try{const j=JSON.parse(localStorage.getItem('sct-poster')||'null');if(j){const tx=PO.tx;Object.assign(PO,j,{cats:Object.assign(PO.cats,j.cats||{}),tx:Object.assign(tx,j.tx||{})});if(j.bgv!==2){PO.bg='sherman';PO.dim=30;PO.mark=false;PO.bgv=2}PO.logo=false;if(PO.cats.sq42&&String(PO.cats.sq42.color).toLowerCase()==='#7556c4')PO.cats.sq42.color='#5b4caa';({})}}catch{}try{pBg=localStorage.getItem('sct-poster-bg')||null;pCl=localStorage.getItem('sct-poster-cl')||null}catch{}}
+function poDefaults(){const c={};PKEYS.forEach(k=>c[k]={on:k==='sq42'?!noSq:true,color:PPAL.neon[k],label:''});return{ts:'card',cardv:1,op:80,bg:'sherman',dim:30,logo:false,mark:false,bgv:2,title:'',sub:'',names:true,future:true,scale:2,cats:c,tx:{title:{size:64,b:true,i:false},sub:{size:26,b:false,i:false},names:{size:13.5,b:true,i:false},foot:{size:17,b:false,i:false}},mbtc:true,disc:'',credit:true,cred:'',clogo:true,clk:'mark'}}
+function poLoad(){PO=poDefaults();try{const j=JSON.parse(localStorage.getItem('sct-poster')||'null');if(j){const tx=PO.tx;Object.assign(PO,j,{cats:Object.assign(PO.cats,j.cats||{}),tx:Object.assign(tx,j.tx||{})});if(j.bgv!==2){PO.bg='sherman';PO.dim=30;PO.mark=false;PO.bgv=2}PO.logo=false;if(!j.cardv){PO.ts='card';PO.op=80;PKEYS.forEach(k=>PO.cats[k].color=PPAL.neon[k]);PO.cardv=1}if(PO.cats.sq42&&String(PO.cats.sq42.color).toLowerCase()==='#7556c4')PO.cats.sq42.color='#5b4caa';({})}}catch{}try{pBg=localStorage.getItem('sct-poster-bg')||null;pCl=localStorage.getItem('sct-poster-cl')||null}catch{}}
 function pF(k,fam){const t=PO.tx[k];return (t.i?'italic ':'')+(t.b?'700 ':'500 ')+t.size+'px '+(fam||'"Saira Condensed",Saira,sans-serif')}
 function pDisc(){return (PO.disc||'').trim()||DISC[lang==='fr'?'fr':'en']}
 const CRED_DEF='Made by Angtom – Powered by the Sherman Breaker Tools';
@@ -371,6 +372,7 @@ const MERGEABLE=['indev','anticipated','paused','v10','sq42'];
 function pSt(s){const st=stOf(s);return MERGEABLE.includes(st)&&PO.cats[st]?.merge?'unreleased':st}
 function pList(){return allShips().filter(s=>!s.pipeOnly&&!pEx.has(s.id)&&(s.edition?pInc.has(s.id):true)&&((PO.cats[stOf(s)]?.on&&(!PO.cats[stOf(s)]?.merge||PO.cats.unreleased.on))||pInc.has(s.id)))}
 function pAutoSub(n){if(PO&&PO.sort==='rel')return PT('Listed by year of in-game release · '+n+' ships & vehicles','Classés par année de sortie en jeu · '+n+' vaisseaux et véhicules');return PT('Listed by year of first announcement or sale · '+n+' ships & vehicles','Classés par année de première annonce ou vente · '+n+' vaisseaux et véhicules')}
+function pA(h,a){h=String(h).replace('#','');if(h.length===3)h=h.replace(/./g,c=>c+c);const n=parseInt(h.slice(0,6),16);return'rgba('+(n>>16)+','+(n>>8&255)+','+(n&255)+','+a+')'}
 function pShade(h,a){h=String(h).replace('#','');if(h.length===3)h=h.replace(/./g,c=>c+c);const n=parseInt(h.slice(0,6),16);let r=n>>16,g=n>>8&255,b=n&255;const t=a<0?0:255,p=Math.abs(a);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
 async function drawPoster(SC){
   await (document.fonts?.ready||Promise.resolve());
@@ -384,13 +386,13 @@ async function drawPoster(SC){
   for(const y of years){const A=(by[y]=by[y]||[]);const fr={};A.forEach(s=>{const f=fam(s),r=PORD.indexOf(pSt(s));fr[f]=Math.min(fr[f]??99,r)});A.sort((a,b)=>fr[fam(a)]-fr[fam(b)]||fam(a).localeCompare(fam(b))||srt(a,b))}
   const lab={};years.forEach(y=>lab[y]=String(y));
   if(nr.length){nr.sort(srt);const per=Math.max(20,...years.map(y=>by[y].length));for(let i=0,k=0;i<nr.length;i+=per,k++){const key='nr'+k;years.push(key);by[key]=nr.slice(i,i+per);lab[key]=k?'':'TBA'}}
-  const TW=108,TH=PO.names?Math.max(90,66+PO.tx.names.size*1.8):72,G=2,LX=100,TY=18+PO.tx.title.size*.92,SY=TY+PO.tx.sub.size+14,TOP=Math.max(150,SY+30);const FOOT=(PO.mbtc||PO.credit)?Math.max(130,PO.tx.foot.size*5+40):0;
+  const CARD=(PO.ts||'glass')==='card';const NB=PO.names?Math.round(PO.tx.names.size*2.3+10):0;const TW=CARD?128:108,TH=CARD?Math.round(84+NB):(PO.names?Math.max(90,66+PO.tx.names.size*1.8):72),G=CARD?8:2,LX=CARD?150:100,TY=18+PO.tx.title.size*.92,SY=TY+PO.tx.sub.size+14,TOP=Math.max(150,SY+30);const FOOT=(PO.mbtc||PO.credit)?Math.max(130,PO.tx.foot.size*5+40):0;
   const maxN=Math.max(...years.map(y=>by[y].length),10);
-  const W=Math.max(2560,LX+maxN*(TW+G)+20),H=TOP+years.length*(TH+G)+30+FOOT;
+  const W=Math.max(2560,LX+maxN*(TW+G)+20),H=TOP+(CARD?36:0)+years.length*(TH+G)+30+FOOT;
   const c=document.createElement('canvas');c.width=Math.round(W*SC);c.height=Math.round(H*SC);const x=c.getContext('2d');x.scale(SC,SC);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
   if(PO.bg==='sherman'){if(!pBgImg||pBgImg._src!=='sherman'){pBgImg=await loadImg('assets/img/bg/sherman.jpg');if(pBgImg)pBgImg._src='sherman'}}
   else if(PO.bg==='custom'&&pBg){if(!pBgImg||pBgImg._src!==pBg){pBgImg=await loadImg(pBg);if(pBgImg)pBgImg._src=pBg}}
-  if((PO.bg==='custom'||PO.bg==='sherman')&&pBgImg){const k=Math.max(W/pBgImg.width,H/pBgImg.height),w=pBgImg.width*k,h=pBgImg.height*k;x.drawImage(pBgImg,(W-w)/2,(H-h)/2,w,h);x.fillStyle='rgba(4,8,18,'+(PO.dim/100)+')';x.fillRect(0,0,W,H)}
+  if((PO.bg==='custom'||PO.bg==='sherman')&&pBgImg){const k=Math.max(W/pBgImg.width,H/pBgImg.height),w=pBgImg.width*k,h=pBgImg.height*k;x.drawImage(pBgImg,(W-w)/2,(H-h)/2,w,h);x.fillStyle='rgba(4,8,18,'+(PO.dim/100)+')';x.fillRect(0,0,W,H);if(CARD){const og=x.createLinearGradient(0,0,0,H);og.addColorStop(0,'rgba(5,10,18,.55)');og.addColorStop(1,'rgba(10,18,30,.72)');x.fillStyle=og;x.fillRect(0,0,W,H)}}
   else{const g=x.createLinearGradient(0,0,W,H);const P={blue:['#21477a','#163259'],dark:['#0c1424','#060a14'],steel:['#3a4656','#1d2430'],red:['#4a1622','#1c0a10']}[PO.bg]||['#21477a','#163259'];g.addColorStop(0,P[0]);g.addColorStop(1,P[1]);x.fillStyle=g;x.fillRect(0,0,W,H)}
   const logo=await loadImg(document.getElementById('shmark')?.getAttribute('src'));
   if(logo&&PO.mark){x.globalAlpha=.08;const lh=H*.7,lw=lh*logo.width/logo.height;x.drawImage(logo,W-lw-80,(H-lh)/2+40,lw,lh);x.globalAlpha=1}
@@ -399,19 +401,27 @@ async function drawPoster(SC){
   const used=PKEYS.filter(k=>L.some(s=>pSt(s)===k));
   x.font='600 26px Saira,sans-serif';let lw0=0;used.forEach(k=>lw0+=x.measureText(pLabel(k)).width+60);
   const LGX=W-30-lw0,LGY=Math.max(40,TY-38);
-  let px=LGX;for(const k of used){x.shadowBlur=0;x.fillStyle=PO.cats[k].color;x.fillRect(px,LGY,40,40);x.strokeStyle='#ffffff55';x.strokeRect(px+.5,LGY+.5,39,39);x.shadowBlur=6;x.fillStyle='#fff';x.fillText(pLabel(k),px+50,LGY+30);px+=x.measureText(pLabel(k)).width+60}
+  if(CARD){x.font='700 22px Inter,Saira,sans-serif';const pw=k=>x.measureText(pLabel(k)).width+64;let tot=0;used.forEach(k=>tot+=pw(k)+14);let px=W-40-tot+14;const py=Math.max(34,TY-40);x.shadowBlur=0;
+    for(const k of used){const w=pw(k),col=PO.cats[k].color;x.beginPath();x.roundRect(px,py,w,46,23);x.fillStyle='rgba(12,20,32,.82)';x.fill();x.strokeStyle='rgba(255,255,255,.16)';x.lineWidth=1.5;x.stroke();x.beginPath();x.arc(px+26,py+23,7,0,Math.PI*2);x.fillStyle=col;x.shadowColor=col;x.shadowBlur=10;x.fill();x.shadowBlur=0;x.fillStyle='#fff';x.textBaseline='middle';x.fillText(pLabel(k),px+44,py+24);x.textBaseline='alphabetic';px+=w+14}}
+  else{let px=LGX;for(const k of used){x.shadowBlur=0;x.fillStyle=PO.cats[k].color;x.fillRect(px,LGY,40,40);x.strokeStyle='#ffffff55';x.strokeRect(px+.5,LGY+.5,39,39);x.shadowBlur=6;x.fillStyle='#fff';x.fillText(pLabel(k),px+50,LGY+30);px+=x.measureText(pLabel(k)).width+60}}
   const fit=(k,fam,t,maxw)=>{let sz=PO.tx[k].size;x.font=pF(k,fam);while(sz>10&&x.measureText(t).width>maxw){sz-=1;x.font=x.font.replace(/[\d.]+px/,sz+'px')}};
   const TT=(PO.title||'').trim()||pAutoTitle(),ST=(PO.sub||'').trim()||pAutoSub(L.length);
   x.fillStyle='#fff';fit('title',null,TT,LGX-tx-40);x.fillText(TT,tx,TY);
   x.fillStyle='#d8e6f7';fit('sub','Saira,sans-serif',ST,Math.max(LGX-tx-40,W*.45));x.fillText(ST,tx,SY);
   x.shadowBlur=0;
+  if(CARD){x.fillStyle='rgba(255,255,255,.10)';x.fillRect(40,TOP+6,W-80,1)}
   years.forEach((y,ri)=>{
-    const ty=TOP+ri*(TH+G);
-    x.save();x.translate(52,ty+TH/2);x.rotate(-Math.PI/5);x.fillStyle='#fff';x.font='700 44px "Saira Condensed",Saira,sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='#0008';x.shadowBlur=6;x.fillText(lab[y],0,0);x.restore();
+    const ty=TOP+(CARD?36:0)+ri*(TH+G);
+    if(CARD){x.save();x.fillStyle='#e8eef7';x.font='italic 800 40px Inter,Saira,sans-serif';x.textAlign='left';x.textBaseline='middle';x.shadowColor='#000a';x.shadowBlur=8;x.fillText(lab[y],34,ty+TH/2);x.shadowBlur=0;x.strokeStyle='rgba(255,255,255,.22)';x.lineWidth=2;x.beginPath();x.moveTo(LX-14,ty+TH/2-22);x.lineTo(LX-22,ty+TH/2+22);x.stroke();x.restore()}
+    else{x.save();x.translate(52,ty+TH/2);x.rotate(-Math.PI/5);x.fillStyle='#fff';x.font='700 44px "Saira Condensed",Saira,sans-serif';x.textAlign='center';x.textBaseline='middle';x.shadowColor='#0008';x.shadowBlur=6;x.fillText(lab[y],0,0);x.restore()}
     by[y].forEach((s,i)=>{
       const tx0=LX+i*(TW+G);const st=pSt(s);
       const col=PO.cats[st]?.color||'#5b84b5',op=(PO.op??88)/100,ts=PO.ts||'glass';
-      if(ts==='solid'){const nb0=PO.names?Math.round(PO.tx.names.size*2+10):0;x.save();x.globalAlpha=op;
+      if(ts==='card'){const r=9;x.save();x.beginPath();x.roundRect(tx0+.5,ty+.5,TW-1,TH-1,r);x.clip();x.fillStyle='rgba(10,16,26,'+Math.max(.55,op)+')';x.fillRect(tx0,ty,TW,TH);
+        const cx=tx0+TW/2,cy=ty+(TH-NB)/2,rg=x.createRadialGradient(cx,cy,2,cx,cy,TW*.7);rg.addColorStop(0,pA(col,.26));rg.addColorStop(1,pA(col,0));x.fillStyle=rg;x.fillRect(tx0,ty,TW,TH-NB);
+        if(NB){x.fillStyle='rgba(0,0,0,.45)';x.fillRect(tx0,ty+TH-NB,TW,NB);x.fillStyle=pA(col,.55);x.fillRect(tx0,ty+TH-NB,TW,1)}
+        x.restore();x.beginPath();x.roundRect(tx0+.5,ty+.5,TW-1,TH-1,r);x.strokeStyle=col;x.lineWidth=1.2;x.stroke();x.lineWidth=1}
+      else if(ts==='solid'){const nb0=PO.names?Math.round(PO.tx.names.size*2+10):0;x.save();x.globalAlpha=op;
         const gg=x.createLinearGradient(0,ty,0,ty+TH);gg.addColorStop(0,pShade(col,.22));gg.addColorStop(.5,col);gg.addColorStop(1,pShade(col,-.38));x.fillStyle=gg;x.fillRect(tx0,ty,TW,TH);
         const cx=tx0+TW/2,cy=ty+(TH-nb0)/2,rg=x.createRadialGradient(cx,cy,2,cx,cy,TW*.62);rg.addColorStop(0,'rgba(255,255,255,.20)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(tx0,ty,TW,TH-nb0);
         if(nb0){const ng=x.createLinearGradient(0,ty+TH-nb0,0,ty+TH);ng.addColorStop(0,'rgba(0,0,0,.18)');ng.addColorStop(1,'rgba(0,0,0,.42)');x.fillStyle=ng;x.fillRect(tx0,ty+TH-nb0,TW,nb0)}
@@ -419,10 +429,11 @@ async function drawPoster(SC){
       else{x.fillStyle='rgba(8,13,24,'+op+')';x.fillRect(tx0,ty,TW,TH);
         if(ts==='glass'){const gg=x.createLinearGradient(0,ty,0,ty+TH);gg.addColorStop(0,col+'00');gg.addColorStop(1,col+'55');x.fillStyle=gg;x.fillRect(tx0,ty,TW,TH);x.fillStyle=col;x.fillRect(tx0,ty+TH-4,TW,4)}
         else{x.strokeStyle=col;x.lineWidth=2;x.strokeRect(tx0+1,ty+1,TW-2,TH-2);x.lineWidth=1}}
-      const im=pImgCache.get(s.imgHi||s.img);const nb=PO.names?24:0;
-      if(im){const bw=TW-6,bh=TH-nb-4,k=Math.min(bw/im.width,bh/im.height),w=im.width*k,h=im.height*k;x.save();x.beginPath();x.rect(tx0,ty,TW,TH-nb);x.clip();x.drawImage(im,tx0+(TW-w)/2,ty+2+(bh-h)/2,w,h);x.restore()}
+      const im=pImgCache.get(s.imgHi||s.img);const nb=ts==='card'?NB:(PO.names?24:0);
+      if(im&&ts==='card'){const bw=TW-14,bh=TH-nb-12,k=Math.min(bw/im.width,bh/im.height),w=im.width*k,h=im.height*k;x.save();x.beginPath();x.roundRect(tx0+1,ty+1,TW-2,TH-nb-1,[8,8,0,0]);x.clip();x.drawImage(im,tx0+(TW-w)/2,ty+6+(bh-h)/2,w,h);x.restore()}
+      else if(im){const bw=TW-6,bh=TH-nb-4,k=Math.min(bw/im.width,bh/im.height),w=im.width*k,h=im.height*k;x.save();x.beginPath();x.rect(tx0,ty,TW,TH-nb);x.clip();x.drawImage(im,tx0+(TW-w)/2,ty+2+(bh-h)/2,w,h);x.restore()}
       if(PO.names){x.fillStyle='#fff';x.textAlign='center';x.textBaseline='alphabetic';x.font=pF('names');x.shadowColor='#000';x.shadowBlur=4;const nfs=PO.tx.names.size;
-        const ls=wrap2(x,s.name,TW-6);if(ls.length===2){x.fillText(ls[0],tx0+TW/2,ty+TH-4-nfs*.92);x.fillText(ls[1],tx0+TW/2,ty+TH-4)}else x.fillText(ls[0],tx0+TW/2,ty+TH-6);
+        const ls=wrap2(x,s.name,TW-10);if(ts==='card'){x.shadowBlur=0;x.textBaseline='middle';const my=ty+TH-NB/2+1;if(ls.length===2){x.fillText(ls[0],tx0+TW/2,my-nfs*.55);x.fillText(ls[1],tx0+TW/2,my+nfs*.55)}else x.fillText(ls[0],tx0+TW/2,my);x.textBaseline='alphabetic'}else if(ls.length===2){x.fillText(ls[0],tx0+TW/2,ty+TH-4-nfs*.92);x.fillText(ls[1],tx0+TW/2,ty+TH-4)}else x.fillText(ls[0],tx0+TW/2,ty+TH-6);
         x.shadowBlur=0;x.textAlign='left'}
     });
   });
@@ -450,9 +461,9 @@ function pUI(){
   '<section><h4>'+esc(PT('Text','Texte'))+'</h4><label class="pfld">'+esc(PT('Title','Titre'))+'<input type="text" id="ptitle" value="'+esc(PO.title)+'" placeholder="'+esc(pAutoTitle())+'"></label><label class="pfld">'+esc(PT('Subtitle','Sous-titre'))+'<input type="text" id="psub" value="'+esc(PO.sub)+'" placeholder="'+esc(pAutoSub(pList().length))+'"></label><p class="small">'+esc(PT('Leave empty to use the automatic text (updates with the date and count).','Laisser vide pour le texte automatique (mis à jour avec la date et le nombre).'))+'</p>'+
   '<h4 style="margin-top:14px">'+esc(PT('Text style','Style du texte'))+'</h4>'+[['title',PT('Title','Titre'),30,110],['sub',PT('Subtitle','Sous-titre'),14,48],['names',PT('Ship names','Noms'),9,22],['foot',PT('Footer','Pied de page'),10,30]].map(([k,l,mn,mx])=>'<div class="ptx"><span>'+esc(l)+'</span><input type="range" min="'+mn+'" max="'+mx+'" step="0.5" value="'+PO.tx[k].size+'" data-ptxs="'+k+'" aria-label="'+esc(PT('Size','Taille'))+'"><b id="ptxv-'+k+'">'+PO.tx[k].size+'</b><button type="button" data-ptxb="'+k+'" aria-pressed="'+PO.tx[k].b+'" title="'+esc(PT('Bold','Gras'))+'">B</button><button type="button" class="it" data-ptxi="'+k+'" aria-pressed="'+PO.tx[k].i+'" title="'+esc(PT('Italic','Italique'))+'">I</button></div>').join('')+
   '<label class="prow"><input type="checkbox" id="pnames" '+(PO.names?'checked':'')+'> '+esc(PT('Ship names on tiles','Noms des vaisseaux sur les tuiles'))+'</label><label class="prow"><input type="checkbox" id="pfut" '+(PO.future?'checked':'')+'> '+esc(PT('Empty row for next year','Ligne vide pour l’année prochaine'))+'</label></section>'+
-  '<section><h4>'+esc(PT('Tile look','Style des tuiles'))+'</h4><div class="seg pq">'+[['glass',PT('Glass + colour bar','Verre + barre de couleur')],['outline',PT('Outline','Contour')],['solid',PT('Solid colour','Couleur pleine')]].map(([k,l])=>'<button type="button" data-pts="'+k+'" aria-pressed="'+((PO.ts||'glass')===k)+'">'+esc(l)+'</button>').join('')+'</div>'+
+  '<section><h4>'+esc(PT('Tile look','Style des tuiles'))+'</h4><div class="seg pq">'+[['glass',PT('Glass + colour bar','Verre + barre de couleur')],['outline',PT('Outline','Contour')],['solid',PT('Solid colour','Couleur pleine')],['card',PT('Cards','Cartes')]].map(([k,l])=>'<button type="button" data-pts="'+k+'" aria-pressed="'+((PO.ts||'glass')===k)+'">'+esc(l)+'</button>').join('')+'</div>'+
   '<label class="prow">'+esc(PT('Tile opacity','Opacité des tuiles'))+' <input type="range" id="pop" min="0" max="100" value="'+(PO.op??70)+'"><b id="popv">'+(PO.op??70)+'%</b></label>'+
-  '<p class="small" style="margin:10px 0 6px">'+esc(PT('Colour palette','Palette de couleurs'))+'</p><div class="ppal">'+Object.entries(PPAL).map(([k,c])=>'<button type="button" data-ppal="'+k+'"><span>'+PKEYS.map(q=>'<i style="background:'+c[q]+'"></i>').join('')+'</span>'+esc({classic:PT('Classic','Classique'),deep:PT('Deep','Profond'),hud:'HUD',muted:PT('Muted','Doux'),mono:PT('Minimal','Minimal')}[k])+'</button>').join('')+'</div></section>'+
+  '<p class="small" style="margin:10px 0 6px">'+esc(PT('Colour palette','Palette de couleurs'))+'</p><div class="ppal">'+Object.entries(PPAL).map(([k,c])=>'<button type="button" data-ppal="'+k+'"><span>'+PKEYS.map(q=>'<i style="background:'+c[q]+'"></i>').join('')+'</span>'+esc({classic:PT('Classic','Classique'),neon:'Neon',deep:PT('Deep','Profond'),hud:'HUD',muted:PT('Muted','Doux'),mono:PT('Minimal','Minimal')}[k])+'</button>').join('')+'</div></section>'+
   '<section><h4>'+esc(PT('Categories and colours','Catégories et couleurs'))+'</h4><p class="small">'+esc(PT('Untick a category to leave its ships off the poster. “→ In Concept” keeps the ships but shows them as In Concept and removes the category from the legend. The text box renames it in the legend.','Décoche une catégorie pour retirer ses vaisseaux de l’affiche. « → En concept » garde les vaisseaux mais les affiche comme En concept et retire la catégorie de la légende. Le champ texte la renomme dans la légende.'))+'</p>'+cats+'</section>'+
   '<section><h4>'+esc(PT('Footer','Pied de page'))+'</h4><label class="prow"><input type="checkbox" id="pmbtc" '+(PO.mbtc?'checked':'')+'> '+esc(PT('“Made by the Community” logo and disclaimer','Logo « Made by the Community » et avertissement'))+'</label><label class="pfld">'+esc(PT('Disclaimer','Avertissement'))+'<textarea id="pdisc" placeholder="'+esc(DISC[lang==='fr'?'fr':'en'])+'">'+esc(PO.disc)+'</textarea></label>'+
   '<label class="prow"><input type="checkbox" id="pcredit" '+(PO.credit?'checked':'')+'> '+esc(PT('Credit line','Ligne de crédit'))+'</label><label class="pfld">'+esc(PT('Credit text','Texte du crédit'))+'<input type="text" id="pcred" value="'+esc(PO.cred)+'" placeholder="'+esc(CRED_DEF)+'"></label>'+
