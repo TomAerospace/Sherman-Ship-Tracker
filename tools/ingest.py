@@ -210,6 +210,8 @@ def main():
         h = re.sub(r'(data/ships\.js)(\?v=\d+)?', r'\1?v=' + stamp, h)
         open(p, 'w', encoding='utf-8').write(h)
 
+    if not done and not bad:
+        print('Nothing to do');return
     lines = ['# Last picture update', '', time.strftime('%Y-%m-%d %H:%M UTC', time.gmtime()), '']
     lines += ['## Done', ''] + [f'- {d}' for d in done] + [''] if done else ['Nothing new was added.', '']
     if bad:
