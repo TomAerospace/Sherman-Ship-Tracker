@@ -925,10 +925,10 @@ bar.after(meter);
 const tb=document.createElement('div');tb.className='tbar';
 meter.after(tb);tb.append(qrow,sortby,mtogs);
 if(more)tb.append(more);if(add)tb.append(add);
-tb.after(mfrs);
+tb.after(mfrs);{const cs=[...chips.querySelectorAll(':scope > .chip')];const g1=document.createElement('div'),g2=document.createElement('div');g1.className='cg';g2.className='cg';cs.forEach((c,i)=>(i<3?g1:g2).append(c));chips.append(g1,g2)}
 document.body.classList.add('ui2');
 function fill(){const bigs=[...document.querySelectorAll('#stats > .stat')].map(e=>{const b=e.querySelector('.big');return b?b.textContent.trim():''});const vl=document.querySelector('[data-i=vmk]');if(vl)$('vchips').dataset.label=vl.textContent;
- [...chips.children].forEach((c,i)=>{let b=c.querySelector('.cnt');if(!b){b=document.createElement('b');b.className='cnt';c.append(b)}b.textContent=bigs[i]||''})}
+ [...chips.querySelectorAll('.chip')].forEach((c,i)=>{let b=c.querySelector('.cnt');if(!b){b=document.createElement('b');b.className='cnt';c.append(b)}b.textContent=bigs[i]||''})}
 new MutationObserver(fill).observe($('stats'),{childList:true,subtree:true,characterData:true});fill();
 })();
 
