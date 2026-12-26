@@ -386,7 +386,7 @@ async function drawPoster(SC){
   for(const y of years){const A=(by[y]=by[y]||[]);const fr={};A.forEach(s=>{const f=fam(s),r=PORD.indexOf(pSt(s));fr[f]=Math.min(fr[f]??99,r)});A.sort((a,b)=>fr[fam(a)]-fr[fam(b)]||fam(a).localeCompare(fam(b))||srt(a,b))}
   const lab={};years.forEach(y=>lab[y]=String(y));
   if(nr.length){nr.sort(srt);const per=Math.max(20,...years.map(y=>by[y].length));for(let i=0,k=0;i<nr.length;i+=per,k++){const key='nr'+k;years.push(key);by[key]=nr.slice(i,i+per);lab[key]=k?'':'TBA'}}
-  const CARD=(PO.ts||'glass')==='card';const NB=PO.names?Math.round(PO.tx.names.size*2.3+10):0;const TW=CARD?128:108,TH=CARD?Math.round(84+NB):(PO.names?Math.max(90,66+PO.tx.names.size*1.8):72),G=CARD?8:2,LX=CARD?150:100,TY=18+PO.tx.title.size*.92,SY=TY+PO.tx.sub.size+14,TOP=Math.max(150,SY+30);const FOOT=(PO.mbtc||PO.credit)?Math.max(130,PO.tx.foot.size*5+40):0;
+  const CARD=(PO.ts||'glass')==='card';const NB=PO.names?Math.round(PO.tx.names.size*2.3+10):0;const TW=CARD?128:108,TH=CARD?Math.round(84+NB):(PO.names?Math.max(90,66+PO.tx.names.size*1.8):72),G=CARD?8:2,LX=CARD?150:100,TY=18+PO.tx.title.size*.92,SY=TY+PO.tx.sub.size+14,SY2=SY+(PO.stats!==false?Math.max(30,PO.tx.sub.size)+18:0),TOP=Math.max(150,SY2+30);const FOOT=(PO.mbtc||PO.credit)?Math.max(130,PO.tx.foot.size*5+40):0;
   const maxN=Math.max(...years.map(y=>by[y].length),10);
   const W=Math.max(2560,LX+maxN*(TW+G)+20),H=TOP+(CARD?36:0)+years.length*(TH+G)+30+FOOT;
   const c=document.createElement('canvas');c.width=Math.round(W*SC);c.height=Math.round(H*SC);const x=c.getContext('2d');x.scale(SC,SC);x.imageSmoothingEnabled=true;x.imageSmoothingQuality='high';
@@ -408,6 +408,13 @@ async function drawPoster(SC){
   const TT=(PO.title||'').trim()||pAutoTitle(),ST=(PO.sub||'').trim()||pAutoSub(L.length);
   x.fillStyle='#fff';fit('title',null,TT,LGX-tx-40);x.fillText(TT,tx,TY);
   x.fillStyle='#d8e6f7';fit('sub','Saira,sans-serif',ST,Math.max(LGX-tx-40,W*.45));x.fillText(ST,tx,SY);
+  if(PO.stats!==false){const N=L.length,cnt=k=>L.filter(s=>pSt(s)===k).length,pc=n=>N?Math.round(n*100/N)+'%':'0%',rel=cnt('released');
+    const parts=[[N,PT('ships in total','vaisseaux au total')],[rel,PT('released','sortis')+' ('+pc(rel)+')'],[N-rel,PT('not released','non sortis')+' ('+pc(N-rel)+')']];
+    if(PO.cats.indev?.on)parts.push([cnt('indev'),PT('in dev','en dev')]);if(PO.cats.sq42?.on)parts.push([cnt('sq42'),PT('Squadron 42 only','Squadron 42 uniquement')]);
+    let sx=tx;const fs=Math.max(26,PO.tx.sub.size);x.textBaseline='alphabetic';
+    parts.forEach(([n,l],i)=>{if(i){x.font='600 '+fs+'px Inter,Saira,sans-serif';x.fillStyle='#ffffff40';x.fillText('/',sx+10,SY2);sx+=x.measureText('/').width+20}
+      x.font='800 '+fs+'px Inter,Saira,sans-serif';x.fillStyle='#fff';const ns=String(n);x.fillText(ns,sx,SY2);sx+=x.measureText(ns).width+8;
+      x.font='500 '+fs+'px Inter,Saira,sans-serif';x.fillStyle='#b9c7d9';x.fillText(l,sx,SY2);sx+=x.measureText(l).width})}
   x.shadowBlur=0;
   if(CARD){x.fillStyle='rgba(255,255,255,.10)';x.fillRect(40,TOP+6,W-80,1)}
   years.forEach((y,ri)=>{
