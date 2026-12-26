@@ -306,3 +306,23 @@ body .card .eta{font-size:10.5px}
 body .vt h2{font-size:22px}
 }
 
+
+@media(max-width:700px){
+body .vwin{padding:14px 14px 80px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y}
+body .vside{contain:none!important;overflow:visible!important;max-height:none!important;min-height:0!important;height:auto!important}
+body .vtop{display:block}
+body .vtop>*+*{margin-top:14px}
+body .vimg{overflow:visible;margin-bottom:58px;touch-action:pan-y}
+body .vimg>img{border-radius:0}
+body .vtools{left:0;right:0;bottom:-52px;justify-content:stretch}
+body .vtools button{flex:1;justify-content:center;font-size:12px!important;padding:10px 8px}
+body .vh{align-items:flex-start;margin-bottom:12px}
+body .vt{gap:10px;align-items:flex-start}
+body .vt>.ml,body .vt .ml{width:56px!important;height:30px!important;flex:none}
+body .vt h2{font-size:21px!important;line-height:1.1}
+body .vb{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+body .vb span,body .vb>*{font-size:10.5px!important;padding:4px 8px!important;white-space:nowrap;letter-spacing:.08em}
+body .vx{width:38px!important;height:38px!important;font-size:20px!important}
+body .vnav{width:42px!important;height:42px!important;bottom:12px!important;font-size:22px!important;background:#070c12e6!important;border-color:#1d3a47!important}
+}
+@media(pointer:coarse){body .vwin,body .vimg{touch-action:pan-y}}
