@@ -401,8 +401,8 @@ async function drawPoster(SC){
   const used=PKEYS.filter(k=>L.some(s=>pSt(s)===k));
   x.font='600 26px Saira,sans-serif';let lw0=0;used.forEach(k=>lw0+=x.measureText(pLabel(k)).width+60);
   const LGX=W-30-lw0,LGY=Math.max(40,TY-38);
-  if(CARD){x.font='700 22px Inter,Saira,sans-serif';const pw=k=>x.measureText(pLabel(k)).width+64;let tot=0;used.forEach(k=>tot+=pw(k)+14);let px=W-40-tot+14;const py=Math.max(34,TY-40);x.shadowBlur=0;
-    for(const k of used){const w=pw(k),col=PO.cats[k].color;x.beginPath();x.roundRect(px,py,w,46,23);x.fillStyle='rgba(12,20,32,.82)';x.fill();x.strokeStyle='rgba(255,255,255,.16)';x.lineWidth=1.5;x.stroke();x.beginPath();x.arc(px+26,py+23,7,0,Math.PI*2);x.fillStyle=col;x.shadowColor=col;x.shadowBlur=10;x.fill();x.shadowBlur=0;x.fillStyle='#fff';x.textBaseline='middle';x.fillText(pLabel(k),px+44,py+24);x.textBaseline='alphabetic';px+=w+14}}
+  if(CARD){x.font='700 30px Inter,Saira,sans-serif';const pw=k=>x.measureText(pLabel(k)).width+86;let tot=0;used.forEach(k=>tot+=pw(k)+16);let px=W-40-tot+16;const py=Math.max(26,TY-50);x.shadowBlur=0;
+    for(const k of used){const w=pw(k),col=PO.cats[k].color;x.beginPath();x.roundRect(px,py,w,62,31);x.fillStyle='rgba(12,20,32,.85)';x.fill();x.strokeStyle='rgba(255,255,255,.18)';x.lineWidth=2;x.stroke();x.beginPath();x.arc(px+34,py+31,11,0,Math.PI*2);x.fillStyle=col;x.shadowColor=col;x.shadowBlur=14;x.fill();x.shadowBlur=0;x.fillStyle='#fff';x.textBaseline='middle';x.fillText(pLabel(k),px+58,py+32);x.textBaseline='alphabetic';px+=w+16}}
   else{let px=LGX;for(const k of used){x.shadowBlur=0;x.fillStyle=PO.cats[k].color;x.fillRect(px,LGY,40,40);x.strokeStyle='#ffffff55';x.strokeRect(px+.5,LGY+.5,39,39);x.shadowBlur=6;x.fillStyle='#fff';x.fillText(pLabel(k),px+50,LGY+30);px+=x.measureText(pLabel(k)).width+60}}
   const fit=(k,fam,t,maxw)=>{let sz=PO.tx[k].size;x.font=pF(k,fam);while(sz>10&&x.measureText(t).width>maxw){sz-=1;x.font=x.font.replace(/[\d.]+px/,sz+'px')}};
   const TT=(PO.title||'').trim()||pAutoTitle(),ST=(PO.sub||'').trim()||pAutoSub(L.length);
