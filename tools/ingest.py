@@ -95,8 +95,16 @@ def label(S, ship):
     return fsafe(ship['name'])
 
 
+ALIAS = json.load(open('tools/shipnames.json')) if os.path.exists('tools/shipnames.json') else {}
+PNAMES = json.load(open('tools/paintnames.json', encoding='utf-8')) if os.path.exists('tools/paintnames.json') else {}
+
+
 def find_ship(S, name):
     n = norm(name)
+    if n in ALIAS:
+        for x in S['ships']:
+            if x['id'] == ALIAS[n]:
+                return x
     best = None
     for x in S['ships']:
         keys = {norm(x['id']), norm(x.get('name')), norm((x.get('mfr') or '') + ' ' + x.get('name', ''))}
@@ -154,6 +162,11 @@ def main():
                 bad.append(src)
                 continue
             pname = os.path.splitext(fn)[0].strip()
+            # official paint name when known (file names are "Maker Ship Paint Livery")
+            for key in (folder.split()[0] + ' ' + pname, pname):
+                if key.lower() in PNAMES:
+                    pname = PNAMES[key.lower()]
+                    break
             im = open_img(src)
             sfold = label(S, ship)
             base = fsafe(pname) + '-' + tag(src)
