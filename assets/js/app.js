@@ -916,3 +916,19 @@ if(hasSnap){ships=snap.ships.map(s=>({...s,year:Number(s.year)||0}));render()}
 roKey='updated';roArg=snap&&snap.at||'';applyLang();$('imgctl').hidden=true;
 if(!hasSnap)$('list').innerHTML='<p class="note">No ships yet.</p>';
 }
+
+(function(){
+const $=id=>document.getElementById(id),q=s=>document.querySelector(s);
+const bar=q('.bar'),chips=$('chips'),sortby=q('.sortby'),qrow=q('.qrow'),mfrs=q('.mfrs'),mtogs=q('.mtogs'),meter=$('meter'),more=$('more'),add=$('add');
+if(!bar||q('.tbar'))return;
+bar.after(meter);
+const tb=document.createElement('div');tb.className='tbar';
+meter.after(tb);tb.append(qrow,sortby,mtogs);
+if(more)tb.append(more);if(add)tb.append(add);
+tb.after(mfrs);
+document.body.classList.add('ui2');
+function fill(){const bigs=[...document.querySelectorAll('#stats > .stat')].map(e=>{const b=e.querySelector('.big');return b?b.textContent.trim():''});const vl=document.querySelector('[data-i=vmk]');if(vl)$('vchips').dataset.label=vl.textContent;
+ [...chips.children].forEach((c,i)=>{let b=c.querySelector('.cnt');if(!b){b=document.createElement('b');b.className='cnt';c.append(b)}b.textContent=bigs[i]||''})}
+new MutationObserver(fill).observe($('stats'),{childList:true,subtree:true,characterData:true});fill();
+})();
+
