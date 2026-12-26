@@ -365,7 +365,7 @@ function pLabel(k){return (PO.cats[k].label||'').trim()||PDEF[k][lang==='fr'?2:1
 function pAutoTitle(){const n=new Date();return PT('Star Citizen Ship List – '+MONTHS.en[n.getMonth()]+' '+n.getFullYear(),'Liste des vaisseaux Star Citizen – '+MONTHS.fr[n.getMonth()]+' '+n.getFullYear())}
 const MERGEABLE=['indev','anticipated','paused','v10','sq42'];
 function pSt(s){const st=stOf(s);return MERGEABLE.includes(st)&&PO.cats[st]?.merge?'unreleased':st}
-function pList(){return allShips().filter(s=>!s.pipeOnly&&!pEx.has(s.id)&&((PO.cats[stOf(s)]?.on&&(!PO.cats[stOf(s)]?.merge||PO.cats.unreleased.on))||pInc.has(s.id)))}
+function pList(){return allShips().filter(s=>!s.pipeOnly&&!pEx.has(s.id)&&(s.edition?pInc.has(s.id):true)&&((PO.cats[stOf(s)]?.on&&(!PO.cats[stOf(s)]?.merge||PO.cats.unreleased.on))||pInc.has(s.id)))}
 function pAutoSub(n){if(PO&&PO.sort==='rel')return PT('Listed by year of in-game release · '+n+' ships & vehicles','Classés par année de sortie en jeu · '+n+' vaisseaux et véhicules');return PT('Listed by year of first announcement or sale · '+n+' ships & vehicles','Classés par année de première annonce ou vente · '+n+' vaisseaux et véhicules')}
 async function drawPoster(SC){
   await (document.fonts?.ready||Promise.resolve());
