@@ -800,7 +800,7 @@ $('expweb').addEventListener('click',async()=>{
     let types={};try{const r=assets?await assets.list():null;(r?.assets||[]).forEach(a=>{if(a&&a.id)types[a.id]=a.contentType})}catch{}
     const list=[...want.keys()],files={};let k=0,done=0,bad=0;
     await Promise.all(Array.from({length:8},async()=>{while(k<list.length){const id=list[k++];
-      try{const r=await fetch('/_blob/'+encodeURIComponent(id));if(!r.ok)throw 0;const ct=(r.headers.get('content-type')||'').split(';')[0];const ext=EXT[types[id]]||EXT[ct]||'webp';
+      try{const r=await fetch(blobURL(id));if(!r.ok)throw 0;const ct=(r.headers.get('content-type')||'').split(';')[0];const ext=EXT[types[id]]||EXT[ct]||'webp';
         const path=want.get(id)+'.'+ext;out.push({name:path,data:new Uint8Array(await r.arrayBuffer())});files[id]=path}catch{bad++}
       done++;if(done%10===0)say('Collecting pictures '+done+' of '+list.length+'…')}}));
     const day=new Date().toISOString().slice(0,10);
@@ -829,7 +829,7 @@ function alRender(){
   $('alsum').textContent=ALA.length+' images · '+mb.toFixed(0)+' MB · '+ALA.filter(a=>!(ALU.get(a.id)||[]).length).length+' not used'+(alShown.length!==ALA.length?' · '+alShown.length+' shown':'');
   $('algrid').innerHTML=alShown.slice(0,alN).map((a,i)=>{const u=ALU.get(a.id)||[];const tg=!u.length?'not used':u[0].k==='main'?'ship':u[0].k==='paint'?'paint':'promo';
     const desc=u.length?[...new Set(u.map(x=>x.s.name))].slice(0,2).join(', ')+(u.length>1?' +'+(u.length-1):'')+' · '+esc(u[0].t):'No ship uses it';
-    return '<div class="alc'+(alSel.has(a.id)?' sel':'')+(u.length?'':' un')+'" data-ai="'+i+'" data-id="'+esc(a.id)+'"><img loading="lazy" alt="" src="/_blob/'+encodeURIComponent(a.id)+'"><span class="ck">'+(alSel.has(a.id)?'✓':'')+'</span><span class="tg">'+tg+'</span><div class="m"><b>'+esc(desc.split(' · ')[0])+'</b><br>'+(desc.split(' · ')[1]||'')+' · '+Math.round((a.sizeBytes||0)/1024)+' KB</div></div>'}).join('');
+    return '<div class="alc'+(alSel.has(a.id)?' sel':'')+(u.length?'':' un')+'" data-ai="'+i+'" data-id="'+esc(a.id)+'"><img loading="lazy" alt="" src="'+blobURL(a.id)+'"><span class="ck">'+(alSel.has(a.id)?'✓':'')+'</span><span class="tg">'+tg+'</span><div class="m"><b>'+esc(desc.split(' · ')[0])+'</b><br>'+(desc.split(' · ')[1]||'')+' · '+Math.round((a.sizeBytes||0)/1024)+' KB</div></div>'}).join('');
   $('almore').hidden=alShown.length<=alN;$('almore').textContent='Show more ('+(alShown.length-alN)+' left)';alSelUI()}
 function alSelUI(){$('alsel').textContent=alSel.size+' selected';$('aldel').disabled=!alSel.size;$('aldel').textContent='Delete '+(alSel.size||'')+' selected'}
 async function alOpen(){$('more').open=false;$('ald').showModal();$('algrid').innerHTML='<p class="small">Loading stored images…</p>';alSel.clear();alGone.clear();alN=240;
@@ -877,7 +877,7 @@ function pmRender(){
   if(q)L=L.filter(g=>String(g.name).toLowerCase().includes(q)||g.shipNames.some(n=>n.toLowerCase().includes(q))||String(g.file||'').toLowerCase().includes(q));
   if(only)L=L.filter(g=>g.issues.length);
   $('pmsum').textContent=total+' paints · '+bad+' likely problems'+(q||only?' · '+L.length+' shown':'');
-  $('pmlist').innerHTML=L.slice(0,pmN).map(g=>'<div class="pmr'+(g.issues.length?' warn':'')+'" data-img="'+esc(g.img)+'"><img loading="lazy" alt="" src="/_blob/'+encodeURIComponent(g.img)+'" data-pmz="1"><div>'+
+  $('pmlist').innerHTML=L.slice(0,pmN).map(g=>'<div class="pmr'+(g.issues.length?' warn':'')+'" data-img="'+esc(g.img)+'"><img loading="lazy" alt="" src="'+blobURL(g.img)+'" data-pmz="1"><div>'+
     '<input type="text" value="'+esc(g.name)+'" data-pmn="1" aria-label="Paint name">'+
     (g.issues.length?'<p class="small pmwarn">⚠ '+esc(g.issues.join(' · '))+'</p>':'')+(g.file?'<p class="small">'+esc(g.file)+'</p>':'')+
     '<div class="pmsh">'+g.ids.map(id=>'<span>'+esc(ships.find(s=>s.id===id)?.name||id)+'<button type="button" data-pmrm="'+esc(id)+'" title="Remove from this ship">×</button></span>').join('')+
@@ -899,7 +899,7 @@ $('pmlist').addEventListener('change',async e=>{const row=e.target.closest('.pmr
   else if(e.target.dataset.pmadd){const sh=shipByRef(e.target.value);e.target.value='';if(!sh)return;const g=pmGroups().find(x=>x.img===img);if(!g||g.ids.includes(sh.id))return;
     const it={name:g.name,img:g.img};if(g.hi)it.hi=g.hi;if(g.file)it.file=g.file;const L=(sh.paints||[]).slice();L.push(it);try{await retry(()=>db.doc('ships/'+sh.id).update({paints:L}))}catch{}setTimeout(pmRender,300)}});
 $('pmlist').addEventListener('click',async e=>{const row=e.target.closest('.pmr');if(!row)return;const img=row.dataset.img;
-  if(e.target.dataset.pmz){const g=pmGroups().find(x=>x.img===img);openZoom([{src:'/_blob/'+encodeURIComponent(g?.hi||img),cap:g?.name||'',id:g?.hi||img,fn:g?.name}],0);return}
+  if(e.target.dataset.pmz){const g=pmGroups().find(x=>x.img===img);openZoom([{src:blobURL(g?.hi||img),cap:g?.name||'',id:g?.hi||img,fn:g?.name}],0);return}
   const rm=e.target.closest('[data-pmrm]');if(rm&&db){const id=rm.dataset.pmrm;const s=ships.find(x=>x.id===id);if(!s)return;try{await retry(()=>db.doc('ships/'+id).update({paints:(s.paints||[]).filter(p=>p.img!==img)}))}catch{}setTimeout(pmRender,300);return}
   if(e.target.closest('[data-pmdel]')&&db){const g=pmGroups().find(x=>x.img===img);if(!g||!confirm('Delete “'+g.name+'” from '+g.ids.length+' ship(s)?'))return;
     for(const id of g.ids){const s=ships.find(x=>x.id===id);if(s)try{await retry(()=>db.doc('ships/'+id).update({paints:(s.paints||[]).filter(p=>p.img!==img)}))}catch{}}setTimeout(pmRender,300)}});
