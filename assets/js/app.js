@@ -338,20 +338,21 @@ $('list').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.ta
 
 
 const PKEYS=['released','indev','anticipated','paused','unreleased','v10','sq42'];
-const PDEF={released:['#5b84b5','Released','Sorti'],indev:['#3d9a52','In Dev','En dev'],anticipated:['#d6a52a','Anticipated','Sortie prévue'],paused:['#646d7e','Dev Paused','Dev en pause'],unreleased:['#a3263b','In Concept','En concept'],v10:['#1d8f8c','1.0 ship','Vaisseau 1.0'],sq42:['#7556c4','Squadron 42 only','Squadron 42 uniquement']};
+const PDEF={released:['#5b84b5','Released','Sorti'],indev:['#3d9a52','In Dev','En dev'],anticipated:['#d6a52a','Anticipated','Sortie prévue'],paused:['#646d7e','Dev Paused','Dev en pause'],unreleased:['#a3263b','In Concept','En concept'],v10:['#1d8f8c','1.0 ship','Vaisseau 1.0'],sq42:['#5b4caa','Squadron 42 only','Squadron 42 uniquement']};
 const PORD=['unreleased','paused','sq42','v10','indev','anticipated','released'];
 const PT=(en,fr)=>lang==='fr'?fr:en;
 const MONTHS={en:['January','February','March','April','May','June','July','August','September','October','November','December'],fr:['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre']};
 
 const MBTC=document.querySelector('.mbtc')?.src||'';
 var DISC={en:"This is an unofficial Star Citizen fansite, not affiliated with the Cloud Imperium group of companies. All content on this site not authored by its host or users are property of their respective owners. Star Citizen®, Squadron 42®, Roberts Space Industries® and Cloud Imperium® are trademarks of Cloud Imperium Rights LLC.",fr:"Ceci est un site de fans non officiel de Star Citizen, non affilié au groupe de sociétés Cloud Imperium. Tout contenu de ce site qui n’a pas été créé par son hébergeur ou ses utilisateurs appartient à ses propriétaires respectifs. Star Citizen®, Squadron 42®, Roberts Space Industries® et Cloud Imperium® sont des marques de Cloud Imperium Rights LLC."};
-const PPAL={classic:{released:'#5b84b5',indev:'#3d9a52',anticipated:'#d6a52a',paused:'#646d7e',unreleased:'#a3263b',v10:'#1d8f8c',sq42:'#7556c4'},
+const PPAL={classic:{released:'#5b84b5',indev:'#3d9a52',anticipated:'#d6a52a',paused:'#646d7e',unreleased:'#a3263b',v10:'#1d8f8c',sq42:'#5b4caa'},
   hud:{released:'#3fc6e8',indev:'#f2a33a',anticipated:'#8fd16a',paused:'#7d8796',unreleased:'#e5534b',v10:'#e3cf5f',sq42:'#a98bff'},
+  deep:{released:'#3d6da6',indev:'#2f8f5b',anticipated:'#c08a24',paused:'#59647a',unreleased:'#a0344b',v10:'#1f8683',sq42:'#5a4fb0'},
   muted:{released:'#6f93ab',indev:'#7aa57f',anticipated:'#c9ab63',paused:'#6b7280',unreleased:'#b1625e',v10:'#5f9e9b',sq42:'#8d7bb8'},
   mono:{released:'#9fb3c8',indev:'#ffffff',anticipated:'#d9e3ee',paused:'#5d6878',unreleased:'#ff6b6b',v10:'#ffd166',sq42:'#b39dff'}};
 let PO=null,pBg=null,pBgImg=null,pCl=null;const pEx=new Set(),pInc=new Set();
 function poDefaults(){const c={};PKEYS.forEach(k=>c[k]={on:k==='sq42'?!noSq:true,color:PDEF[k][0],label:''});return{ts:'glass',op:70,bg:'sherman',dim:30,logo:false,mark:false,bgv:2,title:'',sub:'',names:true,future:true,scale:2,cats:c,tx:{title:{size:64,b:true,i:false},sub:{size:26,b:false,i:false},names:{size:13.5,b:true,i:false},foot:{size:17,b:false,i:false}},mbtc:true,disc:'',credit:true,cred:'',clogo:true,clk:'mark'}}
-function poLoad(){PO=poDefaults();try{const j=JSON.parse(localStorage.getItem('sct-poster')||'null');if(j){const tx=PO.tx;Object.assign(PO,j,{cats:Object.assign(PO.cats,j.cats||{}),tx:Object.assign(tx,j.tx||{})});if(j.bgv!==2){PO.bg='sherman';PO.dim=30;PO.mark=false;PO.bgv=2}PO.logo=false;({})}}catch{}try{pBg=localStorage.getItem('sct-poster-bg')||null;pCl=localStorage.getItem('sct-poster-cl')||null}catch{}}
+function poLoad(){PO=poDefaults();try{const j=JSON.parse(localStorage.getItem('sct-poster')||'null');if(j){const tx=PO.tx;Object.assign(PO,j,{cats:Object.assign(PO.cats,j.cats||{}),tx:Object.assign(tx,j.tx||{})});if(j.bgv!==2){PO.bg='sherman';PO.dim=30;PO.mark=false;PO.bgv=2}PO.logo=false;if(PO.cats.sq42&&String(PO.cats.sq42.color).toLowerCase()==='#7556c4')PO.cats.sq42.color='#5b4caa';({})}}catch{}try{pBg=localStorage.getItem('sct-poster-bg')||null;pCl=localStorage.getItem('sct-poster-cl')||null}catch{}}
 function pF(k,fam){const t=PO.tx[k];return (t.i?'italic ':'')+(t.b?'700 ':'500 ')+t.size+'px '+(fam||'"Saira Condensed",Saira,sans-serif')}
 function pDisc(){return (PO.disc||'').trim()||DISC[lang==='fr'?'fr':'en']}
 const CRED_DEF='Made by Angtom – Powered by the Sherman Breaker Tools';
@@ -370,6 +371,7 @@ const MERGEABLE=['indev','anticipated','paused','v10','sq42'];
 function pSt(s){const st=stOf(s);return MERGEABLE.includes(st)&&PO.cats[st]?.merge?'unreleased':st}
 function pList(){return allShips().filter(s=>!s.pipeOnly&&!pEx.has(s.id)&&(s.edition?pInc.has(s.id):true)&&((PO.cats[stOf(s)]?.on&&(!PO.cats[stOf(s)]?.merge||PO.cats.unreleased.on))||pInc.has(s.id)))}
 function pAutoSub(n){if(PO&&PO.sort==='rel')return PT('Listed by year of in-game release · '+n+' ships & vehicles','Classés par année de sortie en jeu · '+n+' vaisseaux et véhicules');return PT('Listed by year of first announcement or sale · '+n+' ships & vehicles','Classés par année de première annonce ou vente · '+n+' vaisseaux et véhicules')}
+function pShade(h,a){h=String(h).replace('#','');if(h.length===3)h=h.replace(/./g,c=>c+c);const n=parseInt(h.slice(0,6),16);let r=n>>16,g=n>>8&255,b=n&255;const t=a<0?0:255,p=Math.abs(a);r=Math.round(r+(t-r)*p);g=Math.round(g+(t-g)*p);b=Math.round(b+(t-b)*p);return'#'+((1<<24)|(r<<16)|(g<<8)|b).toString(16).slice(1)}
 async function drawPoster(SC){
   await (document.fonts?.ready||Promise.resolve());
   const L=pList();await pImgs(L);
@@ -378,7 +380,8 @@ async function drawPoster(SC){
   const years=Object.keys(by).map(Number).filter(y=>y>0).sort((a,b)=>a-b);
   if(PO.future&&!years.includes(cy+1))years.push(cy+1);
   const srt=(a,b)=>PORD.indexOf(pSt(a))-PORD.indexOf(pSt(b))||String(a.name).localeCompare(String(b.name));
-  for(const y of years){(by[y]=by[y]||[]).sort(srt)}
+  const fam=s=>String(s.name).toLowerCase().split(/\s+/)[0];
+  for(const y of years){const A=(by[y]=by[y]||[]);const fr={};A.forEach(s=>{const f=fam(s),r=PORD.indexOf(pSt(s));fr[f]=Math.min(fr[f]??99,r)});A.sort((a,b)=>fr[fam(a)]-fr[fam(b)]||fam(a).localeCompare(fam(b))||srt(a,b))}
   const lab={};years.forEach(y=>lab[y]=String(y));
   if(nr.length){nr.sort(srt);const per=Math.max(20,...years.map(y=>by[y].length));for(let i=0,k=0;i<nr.length;i+=per,k++){const key='nr'+k;years.push(key);by[key]=nr.slice(i,i+per);lab[key]=k?'':'TBA'}}
   const TW=108,TH=PO.names?Math.max(90,66+PO.tx.names.size*1.8):72,G=2,LX=100,TY=18+PO.tx.title.size*.92,SY=TY+PO.tx.sub.size+14,TOP=Math.max(150,SY+30);const FOOT=(PO.mbtc||PO.credit)?Math.max(130,PO.tx.foot.size*5+40):0;
@@ -408,7 +411,11 @@ async function drawPoster(SC){
     by[y].forEach((s,i)=>{
       const tx0=LX+i*(TW+G);const st=pSt(s);
       const col=PO.cats[st]?.color||'#5b84b5',op=(PO.op??88)/100,ts=PO.ts||'glass';
-      if(ts==='solid'){x.globalAlpha=op;x.fillStyle=col;x.fillRect(tx0,ty,TW,TH);x.globalAlpha=1}
+      if(ts==='solid'){const nb0=PO.names?Math.round(PO.tx.names.size*2+10):0;x.save();x.globalAlpha=op;
+        const gg=x.createLinearGradient(0,ty,0,ty+TH);gg.addColorStop(0,pShade(col,.22));gg.addColorStop(.5,col);gg.addColorStop(1,pShade(col,-.38));x.fillStyle=gg;x.fillRect(tx0,ty,TW,TH);
+        const cx=tx0+TW/2,cy=ty+(TH-nb0)/2,rg=x.createRadialGradient(cx,cy,2,cx,cy,TW*.62);rg.addColorStop(0,'rgba(255,255,255,.20)');rg.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=rg;x.fillRect(tx0,ty,TW,TH-nb0);
+        if(nb0){const ng=x.createLinearGradient(0,ty+TH-nb0,0,ty+TH);ng.addColorStop(0,'rgba(0,0,0,.18)');ng.addColorStop(1,'rgba(0,0,0,.42)');x.fillStyle=ng;x.fillRect(tx0,ty+TH-nb0,TW,nb0)}
+        x.restore();x.fillStyle='rgba(255,255,255,.28)';x.fillRect(tx0,ty,TW,1);x.strokeStyle='rgba(0,0,0,.35)';x.lineWidth=1;x.strokeRect(tx0+.5,ty+.5,TW-1,TH-1)}
       else{x.fillStyle='rgba(8,13,24,'+op+')';x.fillRect(tx0,ty,TW,TH);
         if(ts==='glass'){const gg=x.createLinearGradient(0,ty,0,ty+TH);gg.addColorStop(0,col+'00');gg.addColorStop(1,col+'55');x.fillStyle=gg;x.fillRect(tx0,ty,TW,TH);x.fillStyle=col;x.fillRect(tx0,ty+TH-4,TW,4)}
         else{x.strokeStyle=col;x.lineWidth=2;x.strokeRect(tx0+1,ty+1,TW-2,TH-2);x.lineWidth=1}}
@@ -445,7 +452,7 @@ function pUI(){
   '<label class="prow"><input type="checkbox" id="pnames" '+(PO.names?'checked':'')+'> '+esc(PT('Ship names on tiles','Noms des vaisseaux sur les tuiles'))+'</label><label class="prow"><input type="checkbox" id="pfut" '+(PO.future?'checked':'')+'> '+esc(PT('Empty row for next year','Ligne vide pour l’année prochaine'))+'</label></section>'+
   '<section><h4>'+esc(PT('Tile look','Style des tuiles'))+'</h4><div class="seg pq">'+[['glass',PT('Glass + colour bar','Verre + barre de couleur')],['outline',PT('Outline','Contour')],['solid',PT('Solid colour','Couleur pleine')]].map(([k,l])=>'<button type="button" data-pts="'+k+'" aria-pressed="'+((PO.ts||'glass')===k)+'">'+esc(l)+'</button>').join('')+'</div>'+
   '<label class="prow">'+esc(PT('Tile opacity','Opacité des tuiles'))+' <input type="range" id="pop" min="0" max="100" value="'+(PO.op??70)+'"><b id="popv">'+(PO.op??70)+'%</b></label>'+
-  '<p class="small" style="margin:10px 0 6px">'+esc(PT('Colour palette','Palette de couleurs'))+'</p><div class="ppal">'+Object.entries(PPAL).map(([k,c])=>'<button type="button" data-ppal="'+k+'"><span>'+PKEYS.map(q=>'<i style="background:'+c[q]+'"></i>').join('')+'</span>'+esc({classic:PT('Classic','Classique'),hud:'HUD',muted:PT('Muted','Doux'),mono:PT('Minimal','Minimal')}[k])+'</button>').join('')+'</div></section>'+
+  '<p class="small" style="margin:10px 0 6px">'+esc(PT('Colour palette','Palette de couleurs'))+'</p><div class="ppal">'+Object.entries(PPAL).map(([k,c])=>'<button type="button" data-ppal="'+k+'"><span>'+PKEYS.map(q=>'<i style="background:'+c[q]+'"></i>').join('')+'</span>'+esc({classic:PT('Classic','Classique'),deep:PT('Deep','Profond'),hud:'HUD',muted:PT('Muted','Doux'),mono:PT('Minimal','Minimal')}[k])+'</button>').join('')+'</div></section>'+
   '<section><h4>'+esc(PT('Categories and colours','Catégories et couleurs'))+'</h4><p class="small">'+esc(PT('Untick a category to leave its ships off the poster. “→ In Concept” keeps the ships but shows them as In Concept and removes the category from the legend. The text box renames it in the legend.','Décoche une catégorie pour retirer ses vaisseaux de l’affiche. « → En concept » garde les vaisseaux mais les affiche comme En concept et retire la catégorie de la légende. Le champ texte la renomme dans la légende.'))+'</p>'+cats+'</section>'+
   '<section><h4>'+esc(PT('Footer','Pied de page'))+'</h4><label class="prow"><input type="checkbox" id="pmbtc" '+(PO.mbtc?'checked':'')+'> '+esc(PT('“Made by the Community” logo and disclaimer','Logo « Made by the Community » et avertissement'))+'</label><label class="pfld">'+esc(PT('Disclaimer','Avertissement'))+'<textarea id="pdisc" placeholder="'+esc(DISC[lang==='fr'?'fr':'en'])+'">'+esc(PO.disc)+'</textarea></label>'+
   '<label class="prow"><input type="checkbox" id="pcredit" '+(PO.credit?'checked':'')+'> '+esc(PT('Credit line','Ligne de crédit'))+'</label><label class="pfld">'+esc(PT('Credit text','Texte du crédit'))+'<input type="text" id="pcred" value="'+esc(PO.cred)+'" placeholder="'+esc(CRED_DEF)+'"></label>'+
