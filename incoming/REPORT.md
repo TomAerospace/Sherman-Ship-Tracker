@@ -1,8 +1,129 @@
 # Last picture update
 
-2026-12-26 19:26 UTC
+2026-12-26 23:26 UTC
 
 ## Done
 
-- Main picture: Constellation Mk IV Phoenix Emerald (2560x1440, HD)
+- Main picture: MPUV Cargo (2560x1440, HD)
+- Main picture: MPUV Personnel (2560x1440, HD)
+- Main picture: MPUV Tractor (2560x1440, HD)
+- Main picture: 300i (2560x1440, HD)
+- Replaced paint: MPUV Cargo - MPUV 2951 Best in Show Livery
+- Replaced paint: MPUV Cargo - MPUV Default Livery
+- Replaced paint: MPUV Cargo - MPUV Firebrand Livery
+- Replaced paint: MPUV Cargo - MPUV Lovestruck Livery
+- Replaced paint: MPUV Cargo - MPUV Nightbreak Livery
+- Replaced paint: MPUV Cargo - MPUV Storm Grey Livery
+- Replaced paint: MPUV Cargo - MPUV Sunlight Livery
+- Replaced paint: MPUV Cargo - MPUV UEEN Livery
+- Replaced paint: MPUV Personnel - MPUV 2951 Best in Show Livery
+- Replaced paint: MPUV Personnel - MPUV Default Livery
+- Replaced paint: MPUV Personnel - MPUV Firebrand Livery
+- Replaced paint: MPUV Personnel - MPUV Lovestruck Livery
+- Replaced paint: MPUV Personnel - MPUV Nightbreak Livery
+- Replaced paint: MPUV Personnel - MPUV Storm Grey Livery
+- Replaced paint: MPUV Personnel - MPUV Sunlight Livery
+- Replaced paint: MPUV Personnel - MPUV UEEN Livery
+- Replaced paint: MPUV Tractor - MPUV 2951 Best in Show Livery
+- Replaced paint: MPUV Tractor - MPUV Firebrand Livery
+- Replaced paint: MPUV Tractor - MPUV Lovestruck Livery
+- Replaced paint: MPUV Tractor - MPUV Nightbreak Livery
+- Replaced paint: MPUV Tractor - MPUV Storm Grey Livery
+- Replaced paint: MPUV Tractor - MPUV Sunlight Livery
+- Replaced paint: 300i - 300 Series Amber Wave Paint
+- Replaced paint: 300i - 300 Series Black & Royal Paint
+- Replaced paint: 300i - 300 Series Black Rose Paint
+- Replaced paint: 300i - 300 Series Citron Paint
+- Replaced paint: 300i - 300 Series Electric Blue Paint
+- Replaced paint: 300i - 300 Series Evening Onyx Paint
+- Replaced paint: 300i - 300 Series First Response Paint
+- Replaced paint: 300i - 300 Series Gilded Night Paint
+- Replaced paint: 300i - 300 Series Golden Dawn Paint
+- Replaced paint: 300i - 300 Series Granite Paint
+- Replaced paint: 300i - 300 Series Imperial Red Paint
+- Replaced paint: 300i - 300 Series Monarch Paint
+- Replaced paint: 300i - 300 Series Moonlight Paint
+- Replaced paint: 300i - 300 Series Nightshade Paint
+- Replaced paint: 300i - 300 Series Obsidian Paint
+- Replaced paint: 300i - 300 Series Sagebrush Paint
+- Replaced paint: 300i - 300 Series Scarlet Paint
+- Replaced paint: 300i - 300 Series Scarlet Steel Paint
+- Replaced paint: 300i - 300 Series Solar Flare Paint
+- Replaced paint: 300i - 300 Series Sterling Paint
+- Replaced paint: 300i - 300 Series Thunderstorm Paint
+- Replaced paint: 300i - 300 Series Twotone Paint
+- Replaced paint: 300i - 300 Series Ultramarine Paint
+- Replaced paint: 300i - 300 Series White Lightning Paint
+- Replaced paint: 315p - 300 Series Amber Wave Paint
+- Replaced paint: 315p - 300 Series Black & Royal Paint
+- Replaced paint: 315p - 300 Series Black Rose Paint
+- Replaced paint: 315p - 300 Series Citron Paint
+- Replaced paint: 315p - 300 Series Electric Blue Paint
+- Replaced paint: 315p - 300 Series Evening Onyx Paint
+- Replaced paint: 315p - 300 Series First Response Paint
+- Replaced paint: 315p - 300 Series Gilded Night Paint
+- Replaced paint: 315p - 300 Series Golden Dawn Paint
+- Replaced paint: 315p - 300 Series Granite Paint
+- Replaced paint: 315p - 300 Series Imperial Red Paint
+- Replaced paint: 315p - 300 Series Monarch Paint
+- Replaced paint: 315p - 300 Series Moonlight Paint
+- Replaced paint: 315p - 300 Series Nightshade Paint
+- Replaced paint: 315p - 300 Series Obsidian Paint
+- Replaced paint: 315p - 300 Series Sagebrush Paint
+- Replaced paint: 315p - 300 Series Scarlet Paint
+- Replaced paint: 315p - 300 Series Scarlet Steel Paint
+- Replaced paint: 315p - 300 Series Solar Flare Paint
+- Replaced paint: 315p - 300 Series Sterling Paint
+- Replaced paint: 315p - 300 Series Thunderstorm Paint
+- Replaced paint: 315p - 300 Series Twotone Paint
+- Replaced paint: 315p - 300 Series Ultramarine Paint
+- Replaced paint: 315p - 300 Series White Lightning Paint
+- Replaced paint: 325a - 300 Series Amber Wave Paint
+- Replaced paint: 325a - 300 Series Black & Royal Paint
+- Replaced paint: 325a - 300 Series Black Rose Paint
+- Replaced paint: 325a - 300 Series Citron Paint
+- Replaced paint: 325a - 300 Series Electric Blue Paint
+- Replaced paint: 325a - 300 Series Evening Onyx Paint
+- Replaced paint: 325a - 300 Series First Response Paint
+- Replaced paint: 325a - 300 Series Gilded Night Paint
+- Replaced paint: 325a - 300 Series Golden Dawn Paint
+- Replaced paint: 325a - 300 Series Granite Paint
+- Replaced paint: 325a - 300 Series Imperial Red Paint
+- Replaced paint: 325a - 300 Series Monarch Paint
+- Replaced paint: 325a - 300 Series Moonlight Paint
+- Replaced paint: 325a - 300 Series Nightshade Paint
+- Replaced paint: 325a - 300 Series Obsidian Paint
+- Replaced paint: 325a - 300 Series Sagebrush Paint
+- Replaced paint: 325a - 300 Series Scarlet Paint
+- Replaced paint: 325a - 300 Series Scarlet Steel Paint
+- Replaced paint: 325a - 300 Series Solar Flare Paint
+- Replaced paint: 325a - 300 Series Sterling Paint
+- Replaced paint: 325a - 300 Series Thunderstorm Paint
+- Replaced paint: 325a - 300 Series Twotone Paint
+- Replaced paint: 325a - 300 Series Ultramarine Paint
+- Replaced paint: 325a - 300 Series White Lightning Paint
+- Replaced paint: 350r - 300 Series Amber Wave Paint
+- Replaced paint: 350r - 300 Series Black & Royal Paint
+- Replaced paint: 350r - 300 Series Black Rose Paint
+- Replaced paint: 350r - 300 Series Citron Paint
+- Replaced paint: 350r - 300 Series Electric Blue Paint
+- Replaced paint: 350r - 300 Series Evening Onyx Paint
+- Replaced paint: 350r - 300 Series First Response Paint
+- Replaced paint: 350r - 300 Series Gilded Night Paint
+- Replaced paint: 350r - 300 Series Golden Dawn Paint
+- Replaced paint: 350r - 300 Series Granite Paint
+- Replaced paint: 350r - 300 Series Imperial Red Paint
+- Replaced paint: 350r - 300 Series Monarch Paint
+- Replaced paint: 350r - 300 Series Moonlight Paint
+- Replaced paint: 350r - 300 Series Nightshade Paint
+- Replaced paint: 350r - 300 Series Obsidian Paint
+- Replaced paint: 350r - 300 Series Sagebrush Paint
+- Replaced paint: 350r - 300 Series Scarlet Paint
+- Replaced paint: 350r - 300 Series Scarlet Steel Paint
+- Replaced paint: 350r - 300 Series Solar Flare Paint
+- Replaced paint: 350r - 300 Series Sterling Paint
+- Replaced paint: 350r - 300 Series Thunderstorm Paint
+- Replaced paint: 350r - 300 Series Twotone Paint
+- Replaced paint: 350r - 300 Series Ultramarine Paint
+- Replaced paint: 350r - 300 Series White Lightning Paint
 
