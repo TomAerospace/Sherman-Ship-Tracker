@@ -6,14 +6,14 @@
 <title>Sherman's Ship Tracker</title><link rel="icon" type="image/png" href="assets/img/logos/sherman-mark.png"><link rel="apple-touch-icon" href="assets/img/logos/sherman-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Saira:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=1798335483">
+<link rel="stylesheet" href="assets/css/style.css?v=1798337995">
 </head>
 <body class="ui2">
 <div class="sitebar"><a class="sbrand" href="#" aria-label="Sherman's Ship Tracker"><img id="sblogo" alt=""><span>Sherman's Ship Tracker</span></a><span class="stag">Made by Angtom</span></div>
 <header class="band top">
   <div>
     <div class="hrow"><div class="brand"><img class="sclogo" alt="Star Citizen" src="assets/img/logos/star-citizen.png"><h1 data-i="title">Star Citizen ship tracker</h1></div><div class="hside"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en"><svg class="flag" viewBox="0 0 60 30" aria-hidden="true"><clipPath id="fuk"><path d="M0 0v30h60V0z"/></clipPath><clipPath id="fuk2"><path d="M30 15h30v15zv15H0zH0V0zV0h30z"/></clipPath><g clip-path="url(#fuk)"><path d="M0 0v30h60V0z" fill="#012169"/><path d="M0 0l60 30m0-30L0 30" stroke="#fff" stroke-width="6"/><path d="M0 0l60 30m0-30L0 30" clip-path="url(#fuk2)" stroke="#C8102E" stroke-width="4"/><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"/><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"/></g></svg>EN</button><button type="button" data-lang="fr"><svg class="flag" viewBox="0 0 3 2" aria-hidden="true"><path fill="#002654" d="M0 0h1v2H0z"/><path fill="#fff" d="M1 0h1v2H1z"/><path fill="#CE1126" d="M2 0h1v2H2z"/></svg>FR</button></div><button type="button" id="poster" class="sheetbtn"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm0 2v9.6l3.3-3.3a1 1 0 0 1 1.4 0l4.3 4.3 1.8-1.8a1 1 0 0 1 1.4 0L19 15.6V5H5zm10 2.5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3z"/></svg><span id="postert">Create a one-page ship sheet</span></button></div></div>
-    <div class="views" role="group"><button type="button" data-view="list" data-i="vlist">Ship list</button><button type="button" data-view="pipe" data-i="vpipe">Dev pipeline</button></div>
+    <div class="views" role="group"><button type="button" data-view="list" data-i="vlist">Ship list</button><button type="button" data-view="pipe" data-i="vpipe">Dev pipeline</button><button type="button" data-view="bl" data-i="vbl">Backlog tracker</button></div>
     <p class="sub" data-i="sub">Every ship and vehicle by the year it was released or first announced, and whether it's flyable yet. Tap any ship for its price history and development timeline.</p>
   </div>
   <div class="stats" id="stats"></div>
@@ -54,6 +54,7 @@
   <div class="legend"><span><i class="dot d-released"></i><span data-i="released">Released</span></span><span><i class="dot d-indev"></i><span data-i="indev">In Dev</span></span><span><i class="dot d-anticipated"></i><span data-i="antleg">Anticipated (with expected year)</span></span><span><i class="dot d-paused"></i><span data-i="paused">Dev Paused</span></span><span><i class="dot d-unreleased"></i><span data-i="concept">In Concept</span></span><span><i class="dot d-v10"></i><span data-i="v10">1.0 ship</span></span><span><i class="sqi"></i><span data-i="sqleg">Squadron 42 only (not in Star Citizen)</span></span><span id="ro"></span></div>
 </header>
 <main class="band" id="pipe" style="padding-top:0"></main>
+<main class="band" id="backlog" style="padding-top:0"></main>
 <main class="band" id="list" style="padding-top:0"><p class="note" id="msg">Loading the fleet…</p></main>
 <footer class="cfoot"><img class="mbtc" alt="Made by the Community" src="assets/img/logos/made-by-the-community.png"><div><p class="disc" id="disc">This is an unofficial Star Citizen fansite, not affiliated with the Cloud Imperium group of companies. All content on this site not authored by its host or users are property of their respective owners. Star Citizen®, Squadron 42®, Roberts Space Industries® and Cloud Imperium® are trademarks of Cloud Imperium Rights LLC.</p><p class="cred"><img class="shm" id="shmark" alt="Sherman Breaker Tools" src="assets/img/logos/sherman-mark.png"><span id="cred">Made by Angtom – Powered by the Sherman Breaker Tools</span></p><img id="shfull" alt="" hidden src="assets/img/logos/sherman-full.png"></div></footer>
 
@@ -93,7 +94,7 @@
   </form>
 </dialog>
 
-<script src="data/ships.js?v=1798335483"></script>
+<script src="data/ships.js?v=1798337995"></script>
 <dialog id="zoom" aria-label="Picture"><button type="button" id="zx" aria-label="Close">×</button><button type="button" class="znav" id="zp" aria-label="Previous">‹</button><img id="zimg" alt=""><button type="button" class="znav" id="zn" aria-label="Next">›</button><p id="zcap"></p><button type="button" id="zdl" hidden>⤓</button></dialog>
 <dialog id="pstd" class="pstd" aria-labelledby="psth"><div class="pstwrap"><div class="pstpvw" id="pstpvw"><div class="pvbar"><span class="small" id="pstmsg"></span><span class="pvz"><button type="button" data-pz="fit" aria-pressed="true">Fit</button><button type="button" data-pz="100" aria-pressed="false">100%</button></span></div><div class="pvsc" id="pvsc"><canvas id="pstpv"></canvas></div></div><div class="pstin"><header class="psthd"><h3 id="psth">Poster</h3><button type="button" class="vx" id="pstx" aria-label="Close">×</button></header><div id="pstbody"></div><div class="pstft"><button type="button" class="btn primary" id="pstdl">Download PNG</button></div></div></div></dialog>
 <dialog id="vw" aria-labelledby="vwn"><button type="button" class="vnav" id="vprev" aria-label="Previous ship">‹</button><button type="button" class="vnav" id="vnext" aria-label="Next ship">›</button><div class="vwin" id="vwin"></div></dialog>
@@ -119,6 +120,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/app.js?v=1798335483"></script>
+<script src="assets/js/app.js?v=1798337995"></script>
 </body>
 </html>

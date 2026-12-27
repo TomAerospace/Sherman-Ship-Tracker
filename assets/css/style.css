@@ -475,3 +475,16 @@ body.ui2:not(.ui2r) .bar,body.ui2:not(.ui2r) .mfrs,body.ui2:not(.ui2r) #meter,bo
 body.ui2 .card .dot.tag{display:none!important}
 @media(min-width:601px){body.ui2 #chips .dot{width:16px!important;height:16px!important;box-shadow:0 0 0 3px #ffffff12}}
 @media(max-width:600px){body.ui2 #chips .dot{width:13px!important;height:13px!important}}
+#backlog{display:none}body.bv #backlog{display:block}
+body.bv .stats,body.bv .meter,body.bv .bar,body.bv .mfrs,body.bv .legend,body.bv #list,body.bv #pipe,body.bv .sub,body.bv .tbar{display:none!important}
+#backlog .blh h2{margin:18px 0 4px;font-size:26px}#backlog .blh p{margin:0 0 18px}
+#backlog .blm{border:1px solid var(--line);border-radius:14px;background:#0a1118;padding:16px;margin:0 0 26px}
+#backlog .blmh{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}#backlog .blmh h3{margin:0;font-size:22px}
+#backlog .bldl{margin-left:auto;border-radius:10px;padding:10px 14px;font-weight:600;text-decoration:none}
+#backlog .blimg{display:block;border-radius:10px;overflow:hidden;border:1px solid var(--line)}#backlog .blimg img{display:block;width:100%;height:auto}
+#backlog .blgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+#backlog .blg h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font-size:16px}#backlog .blg h4 i{width:14px;height:14px;border-radius:50%;display:inline-block}#backlog .blg h4 b{font-size:13px;background:#ffffff14;border-radius:999px;padding:1px 8px}
+#backlog .blg ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+#backlog .blg button{width:100%;display:flex;justify-content:space-between;gap:8px;background:#0e1620;border:1px solid var(--line);border-radius:8px;padding:7px 10px;color:var(--ink);font:500 14.5px Inter,sans-serif;cursor:pointer;text-align:left}
+#backlog .blg button:hover{border-color:var(--acc)}#backlog .blg em{font-style:normal;color:var(--mute);font-size:13px}
+@media(max-width:600px){#backlog .bldl{margin-left:0;width:100%;text-align:center}#backlog .blm{padding:10px}}
