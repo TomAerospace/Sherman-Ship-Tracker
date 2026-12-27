@@ -22,7 +22,7 @@
       "current_price_credit": "650",
       "current_price_date": "2023-11-17",
       "blocker": "Capital Mining & Refining",
-      "blocker_cause": "The ship needs a way to mine entire asteroids and to refine its own ressources",
+      "blocker_cause": "The ship needs a way to mine entire asteroids and to refine its own resources",
       "news": []
     },
     "pioneer": {
@@ -70,7 +70,7 @@
       "current_price_credit": "650",
       "current_price_date": "2023-11-17",
       "blocker": "Devs quit CIG",
-      "blocker_cause": "The ship artist team previously working on the BMM left CIG to join Ubisoft Montreal (Ubisoft then cancelled the game they were working on)",
+      "blocker_cause": "The ship artist team previously working on the BMM left CIG to join Ubisoft Montreal (Ubisoft then cancelled the game they were working on lol)",
       "news": [
         {
           "date": "2026-11-13",
@@ -470,7 +470,7 @@
       "current_price_credit": "150",
       "current_price_date": "2022-04-14",
       "blocker": "Refining",
-      "blocker_cause": "Ship will only release with Ship Refining Gamemplay",
+      "blocker_cause": "Ship will only release with Ship Refining Gameplay",
       "news": [
         {
           "date": "2021-10-09",
@@ -492,12 +492,12 @@
       "current_price_credit": "120",
       "current_price_date": "2022-05-19",
       "blocker": "Hacking",
-      "blocker_cause": "Ship will only release with Hacking Gamemplay",
+      "blocker_cause": "Ship will only release with Hacking Gameplay",
       "news": [
         {
           "date": "2024-10-20",
           "text": "Announced in CitizenCon 2024 that the Legionnaire will be delivered to the owners after the hacking gameplay releases.",
-          "text_fr": "Annoncé à la CitizenCon 2024 : le Legionnaire sera livré à ses propriétaires après la sortie du gameplay de piratage."
+          "text_fr": "Annoncé à la CitizenCon 2024 : le Legionnaire sera livré à ses propriétaires après la sortie du gameplay de hacking."
         },
         {
           "date": "2022-05-19",
@@ -519,7 +519,7 @@
       "current_price_credit": "575",
       "current_price_date": "2023-11-23",
       "blocker": "Refining",
-      "blocker_cause": "Ship will only release with Ship Refining Gamemplay",
+      "blocker_cause": "Ship will only release with Ship Refining Gameplay",
       "news": []
     },
     "zeus-mk-ii-mr": {
@@ -583,7 +583,7 @@
       "current_price_credit": "",
       "current_price_date": "",
       "blocker": "Refining",
-      "blocker_cause": "Ship will only release with Ship Refining Gamemplay",
+      "blocker_cause": "Ship will only release with Ship Refining Gameplay",
       "news": [
         {
           "date": "2025-11-27",
@@ -615,7 +615,7 @@
         {
           "date": "2024-10-19",
           "text": "The concept was first announced at the CitizenCon 2954 event in Manchester, UK along with the MAX and TAC variants of the Starlancer series. The concept sale for this ship is expected to begin when the base-building feature is closer to release.",
-          "text_fr": "Le concept a été annoncé pour la première fois à la CitizenCon 2954 à Manchester (Royaume-Uni), avec les variantes MAX et TAC de la série Starlancer. La concept sale de ce vaisseau devrait commencer quand la construction de bases sera proche de sa sortie."
+          "text_fr": "Le concept a été annoncé pour la première fois à la CitizenCon 2954 à Manchester (Royaume-Uni), avec les variantes MAX et TAC de la série Starlancer. La vente concept de ce vaisseau devrait commencer quand le gameplay base building sera proche de sa sortie."
         }
       ]
     },
@@ -627,7 +627,7 @@
       "sold": true,
       "concept_price_usd": "5000",
       "concept_price_credit": "5900",
-      "concept_price_date": "",
+      "concept_price_date": "2026-05-24",
       "current_price_usd": "",
       "current_price_credit": "",
       "current_price_date": "",
