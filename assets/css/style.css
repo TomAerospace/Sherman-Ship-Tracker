@@ -5,7 +5,7 @@
    COLOUR and TYPE: deep space navy, steel-blue released, crimson not released, brass anticipated; Saira Condensed
    LAYOUT: stats + filters on top, then one band per year, bays wrapping */
 :root{color-scheme:dark;--bg:#070c18;--panel:#0e1628;--line:#1f2b45;--ink:#e6edf7;--mute:#8d9bb4;
---rel:#22c55e;--relbg:#0b2a23;--un:#e2e8f0;--unbg:#1d222c;--ant:#a78bfa;--antbg:#21203c;--v10:#2dd4bf;--v10bg:#0d2c33;--con:#ef4444;--conbg:#2c151f;--dev:#008bf5;--devbg:#06203b;--pau:#94a3b8;--paubg:#1e2432;--sq:#f59e0b;--sqbg:#2d2316;--sqlogo:url(../img/logos/squadron-42.png);--acc:#7cc4ff}
+--rel:#22c55e;--relbg:#0b2a23;--un:#ef4444;--unbg:#2a1016;--ant:#a78bfa;--antbg:#21203c;--v10:#2dd4bf;--v10bg:#0d2c33;--con:#ef4444;--conbg:#2c151f;--dev:#008bf5;--devbg:#06203b;--pau:#94a3b8;--paubg:#1e2432;--sq:#f59e0b;--sqbg:#2d2316;--sqlogo:url(../img/logos/squadron-42.png);--acc:#7cc4ff}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}#add,#more,#del,#save,#imgctl,#etawrap,#rywrap,#pipewrap{display:none!important}[hidden]{display:none!important}
 body{margin:0;background:radial-gradient(1200px 500px at 80% -10%,#16264a 0,transparent 70%),var(--bg);color:var(--ink);font:18px/1.5 Saira,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
