@@ -104,7 +104,7 @@ function blRow(e,fr){const s=(typeof ships!=='undefined'?ships:[]).find(x=>x.id=
    const age=fr?[pl(y,'an','ans'),pl(m,'mois','mois'),pl(d,'jour','jours')].join(', '):[pl(y,'year','years'),pl(m,'month','months'),pl(d,'day','days')].join(', ');sinceH='<b>'+esc(ds)+'</b><span class="blage">'+esc((si.ap?(fr?'environ ':'about '):'')+age)+'</span>'}
  const FT={Shown:['First shown','Montré pour la première fois'],Teased:['First teased','Teasé pour la première fois'],Sold:['First sold','Mis en vente pour la première fois']}[D.first_type||'Shown']||['First shown','Montré pour la première fois'];
  const sold=D.sold!==undefined?!!D.sold:!!(s.wiki&&s.wiki.current&&(s.wiki.current.standalone||s.wiki.current.warbond));
- const pr=(u,c)=>[u?'$'+esc(u)+' <small>'+esc(fr?'warbond':'warbond')+'</small>':'',c?'$'+esc(c)+' <small>'+esc(fr?'crédit boutique':'store credit')+'</small>':''].filter(Boolean).join(' · ');
+ const pr=(u,c)=>[u?'$'+esc(u)+' <small>'+esc(fr?'warbond':'warbond')+'</small>':'',c?'$'+esc(c)+' <small>'+esc(fr?'store credit':'store credit')+'</small>':''].filter(Boolean).join(' · ');
  let soldH='<p><b class="'+(sold?'bly':'bln0')+'">'+esc(sold?(fr?'Oui':'Yes'):(fr?'Non':'No'))+'</b></p>';
  if(sold){const a=pr(D.concept_price_usd,D.concept_price_credit),b=pr(D.current_price_usd,D.current_price_credit);
    if(a)soldH+='<p class="blpr"><span>'+esc(fr?'Prix concept':'Concept price')+(D.concept_price_date?' · '+esc(fmt(D.concept_price_date)):'')+'</span>'+a+'</p>';
