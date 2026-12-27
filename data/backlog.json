@@ -1,10 +1,10 @@
 {
   "_how_to": [
     "One entry per ship, by ship id. 'name' is only there to help you, it is not used.",
-    "release: scheduled release text, e.g. 'IAE 2957'. Empty = 'Not announced yet'.",
+    "release / release_fr: scheduled release text (English / French), e.g. 'IAE 2957' or 'Expected in 2027' / 'Prévu en 2027'. Empty = 'Not announced yet' / 'Pas encore annoncé'.",
     "first_type: Shown, Teased or Sold. first_date: YYYY-MM-DD. Empty date = the first date of the ship's development history.",
     "sold: true or false. Prices are numbers without $, e.g. '250'. usd = cash only (warbond), credit = store credit (standalone). Dates are YYYY-MM-DD.",
-    "blocker: the feature or issue blocking the ship, blocker_cause: one or two lines explaining why. Leave empty to hide.",
+    "blocker / blocker_fr: the feature or issue blocking the ship (English / French). blocker_cause / blocker_cause_fr: one or two lines explaining why. Leave empty to hide.",
     "news: the 'Latest news' shown on the page, newest first. Each item has date (YYYY-MM-DD), text (English) and text_fr (French, optional). Add, remove or edit items freely. Empty list = the ship's development history is used.",
     "Edit this file on GitHub (data/backlog.json, pencil icon), commit, and the site picks it up in a minute or two."
   ],
@@ -12,6 +12,7 @@
     "orion": {
       "name": "Orion",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2015-02-20",
       "sold": true,
@@ -22,7 +23,9 @@
       "current_price_credit": "650",
       "current_price_date": "2023-11-17",
       "blocker": "Capital Mining & Refining",
+      "blocker_fr": "Minage & Raffinage Capital",
       "blocker_cause": "The ship needs a way to mine entire asteroids and to refine its own resources",
+      "blocker_cause_fr": "Le vaisseau a besoin d'un système pour miner des astéroïdes entiers et raffiner ses propres ressources",
       "news": [
         {
           "date": "2026-05-29",
@@ -39,6 +42,7 @@
     "pioneer": {
       "name": "Pioneer",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2017-10-27",
       "sold": true,
@@ -49,7 +53,9 @@
       "current_price_credit": "925",
       "current_price_date": "2024-11-22",
       "blocker": "Base Building",
+      "blocker_fr": "Construction de base",
       "blocker_cause": "Ship will only release AFTER Base Building",
+      "blocker_cause_fr": "Le vaisseau ne sortira qu'APRÈS le gameplay de construction de base (Base Building)",
       "news": [
         {
           "date": "2025-06-01",
@@ -71,6 +77,7 @@
     "merchantman": {
       "name": "Merchantman",
       "release": "IAE 2957",
+      "release_fr": "IAE 2957",
       "first_type": "Sold",
       "first_date": "2013-11-11",
       "sold": true,
@@ -81,7 +88,9 @@
       "current_price_credit": "650",
       "current_price_date": "2023-11-17",
       "blocker": "Devs quit CIG",
+      "blocker_fr": "Départ des devs de CIG",
       "blocker_cause": "The ship artist team previously working on the BMM left CIG to join Ubisoft Montreal (Ubisoft then cancelled the game they were working on lol)",
+      "blocker_cause_fr": "L'équipe d'artistes qui travaillait sur le BMM a quitté CIG pour rejoindre Ubisoft Montréal (Ubisoft a ensuite annulé le jeu sur lequel ils travaillaient lol)",
       "news": [
         {
           "date": "2026-11-13",
@@ -103,6 +112,7 @@
     "crucible": {
       "name": "Crucible",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2015-11-20",
       "sold": true,
@@ -112,8 +122,10 @@
       "current_price_usd": "",
       "current_price_credit": "350",
       "current_price_date": "2015-11-20",
-      "blocker": "Repair Drones",
-      "blocker_cause": "Needs repair drones to be functionnal",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2026-05-29",
@@ -130,6 +142,7 @@
     "endeavor": {
       "name": "Endeavor",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2015-09-29",
       "sold": true,
@@ -140,7 +153,9 @@
       "current_price_credit": "350",
       "current_price_date": "2015-09-29",
       "blocker": "Everything",
+      "blocker_fr": "Tout",
       "blocker_cause": "It's the Endeavor",
+      "blocker_cause_fr": "C'est l'Endeavor",
       "news": [
         {
           "date": "2026-05-29",
@@ -157,6 +172,7 @@
     "genesis-starliner": {
       "name": "Genesis Starliner",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2015-06-26",
       "sold": true,
@@ -166,8 +182,10 @@
       "current_price_usd": "",
       "current_price_credit": "400",
       "current_price_date": "2015-06-26",
-      "blocker": "Passenger Transport",
-      "blocker_cause": "Needs NPC and Player Transport Gameplay support",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2026-05-29",
@@ -184,6 +202,7 @@
     "hull-d": {
       "name": "Hull D",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2015-04-25",
       "sold": true,
@@ -193,13 +212,15 @@
       "current_price_usd": "",
       "current_price_credit": "550",
       "current_price_date": "2023-11-23",
-      "blocker": "Too much cargo",
-      "blocker_cause": "Too much cargo, will break current SC economy",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2025-11-27",
-          "text": "During the episode of Star Citizen Live: Lots of Ship Talk, it was revealed that the cargo capacity of the larger hull series of ships has been re-evaluated to reflect a more realistic gameplay experience, as the initial figures suggested that loading and unloading these ships would be excessively t",
-          "text_fr": "Pendant le Star Citizen Live « Lots of Ship Talk », il a été révélé que la capacité de cargo des grands vaisseaux de la série Hull avait été réévaluée pour une expérience de jeu plus réaliste, car les chiffres initiaux rendaient le chargement et le déchargement excessivement longs"
+          "text": "During the episode of Star Citizen Live: Lots of Ship Talk, it was revealed that the cargo capacity of the larger Hull series of ships has been re-evaluated to reflect a more realistic gameplay experience, as the initial figures suggested that loading and unloading these ships would be excessively time-consuming.",
+          "text_fr": "Pendant le Star Citizen Live « Lots of Ship Talk », il a été révélé que la capacité de cargo des grands vaisseaux de la série Hull avait été réévaluée pour une expérience de jeu plus réaliste, car les chiffres initiaux rendaient le chargement et le déchargement excessivement longs."
         },
         {
           "date": "2015-05-11",
@@ -216,6 +237,7 @@
     "hull-e": {
       "name": "Hull E",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2015-04-25",
       "sold": true,
@@ -225,13 +247,15 @@
       "current_price_usd": "675",
       "current_price_credit": "750",
       "current_price_date": "2020-11-26",
-      "blocker": "Too much cargo",
-      "blocker_cause": "Too much cargo, will break current SC economy",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2025-11-27",
-          "text": "During the episode of Star Citizen Live: Lots of Ship Talk, it was revealed that the cargo capacity of the larger hull series of ships has been re-evaluated to reflect a more realistic gameplay experience, as the initial figures suggested that loading and unloading these ships would be excessively t",
-          "text_fr": "Pendant le Star Citizen Live « Lots of Ship Talk », il a été révélé que la capacité de cargo des grands vaisseaux de la série Hull avait été réévaluée pour une expérience de jeu plus réaliste, car les chiffres initiaux rendaient le chargement et le déchargement excessivement longs"
+          "text": "During the episode of Star Citizen Live: Lots of Ship Talk, it was revealed that the cargo capacity of the larger Hull series of ships has been re-evaluated to reflect a more realistic gameplay experience, as the initial figures suggested that loading and unloading these ships would be excessively time-consuming.",
+          "text_fr": "Pendant le Star Citizen Live « Lots of Ship Talk », il a été révélé que la capacité de cargo des grands vaisseaux de la série Hull avait été réévaluée pour une expérience de jeu plus réaliste, car les chiffres initiaux rendaient le chargement et le déchargement excessivement longs."
         },
         {
           "date": "2015-05-11",
@@ -248,6 +272,7 @@
     "kraken-privateer": {
       "name": "Kraken Privateer",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2019-11-25",
       "sold": true,
@@ -257,8 +282,10 @@
       "current_price_usd": "1700",
       "current_price_credit": "2000",
       "current_price_date": "2019-11-25",
-      "blocker": "Player Trading",
-      "blocker_cause": "Needs the base Kraken done + Player Trading gameplay",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2026-11-23",
@@ -275,6 +302,7 @@
     "kraken": {
       "name": "Kraken",
       "release": "Defensecon 2957",
+      "release_fr": "DefenseCon 2957",
       "first_type": "Sold",
       "first_date": "2018-10-10",
       "sold": true,
@@ -284,8 +312,10 @@
       "current_price_usd": "1400",
       "current_price_credit": "1650",
       "current_price_date": "2018-10-10",
-      "blocker": "Too big",
-      "blocker_cause": "Dev team needed to create a larger Drake assets library, they announced they will make the Ironclad before the Kraken, to create a larger asset library in the process, which should help the Kraken's dev",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2026-11-01",
@@ -299,14 +329,15 @@
         },
         {
           "date": "2026-09-01",
-          "text": "The exterior progressed with panel work, material break up, and detailing. On the interior, the bridge progressed toward final and, alongside the hangar, is setting the visual standard of the rest of the ship. Strike teams are being used to close out individual areas as the ship moves through the LO",
-          "text_fr": "L'extérieur a progressé : panneaux, découpe des matériaux et détails. À l'intérieur, la passerelle approche de sa version finale et, avec le hangar, fixe le niveau visuel du reste du vaisseau. Des équipes dédiées finalisent zone par zone à mesure que le vaisseau avance dans la phase LO"
+          "text": "The exterior progressed with panel work, material break up, and detailing. On the interior, the bridge progressed toward final and, alongside the hangar, is setting the visual standard of the rest of the ship. Strike teams are being used to close out individual areas as the ship moves through the LOD0 phase.",
+          "text_fr": "L'extérieur a progressé : panneaux, découpe des matériaux et détails. À l'intérieur, la passerelle approche de sa version finale et, avec le hangar, fixe le niveau visuel du reste du vaisseau. Des équipes dédiées finalisent zone par zone à mesure que le vaisseau avance dans la phase LOD0."
         }
       ]
     },
     "vulcan": {
       "name": "Vulcan",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2018-02-22",
       "sold": true,
@@ -316,8 +347,10 @@
       "current_price_usd": "185",
       "current_price_credit": "200",
       "current_price_date": "2020-05-26",
-      "blocker": "Repair Drones",
-      "blocker_cause": "Needs repair drones to be functionnal",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2026-05-29",
@@ -334,6 +367,7 @@
     "nautilus": {
       "name": "Nautilus",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2019-08-24",
       "sold": true,
@@ -343,8 +377,10 @@
       "current_price_usd": "675",
       "current_price_credit": "725",
       "current_price_date": "2022-05-24",
-      "blocker": "Mine Laying",
-      "blocker_cause": "Needs mine laying, sweeping, drone gameplay",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2026-11-23",
@@ -361,6 +397,7 @@
     "ranger-cv": {
       "name": "Ranger CV",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2019-05-10",
       "sold": true,
@@ -370,8 +407,10 @@
       "current_price_usd": "30",
       "current_price_credit": "35",
       "current_price_date": "2019-05-10",
-      "blocker": "Nothing",
-      "blocker_cause": "They don't want to work on it",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2019-05-10",
@@ -383,6 +422,7 @@
     "ranger-rc": {
       "name": "Ranger RC",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2019-05-10",
       "sold": true,
@@ -392,8 +432,10 @@
       "current_price_usd": "30",
       "current_price_credit": "35",
       "current_price_date": "2019-05-10",
-      "blocker": "Nothing",
-      "blocker_cause": "They don't want to work on it",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2019-05-10",
@@ -405,6 +447,7 @@
     "ranger-tr": {
       "name": "Ranger TR",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2019-05-10",
       "sold": true,
@@ -414,8 +457,10 @@
       "current_price_usd": "35",
       "current_price_credit": "40",
       "current_price_date": "2019-05-10",
-      "blocker": "Nothing",
-      "blocker_cause": "They don't want to work on it",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2019-05-10",
@@ -427,6 +472,7 @@
     "g12": {
       "name": "G12",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2020-06-07",
       "sold": true,
@@ -436,13 +482,15 @@
       "current_price_usd": "55",
       "current_price_credit": "60",
       "current_price_date": "2020-06-07",
-      "blocker": "Nothing",
-      "blocker_cause": "They don't want to work on it",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2025-08-21",
-          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and that it would make Origin the first fully completed manufacturer lineup. Jared Hucka",
-          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée. Jared Hucka"
+          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and because it would make Origin the first fully completed manufacturer lineup.",
+          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée."
         },
         {
           "date": "2023-05-26",
@@ -459,6 +507,7 @@
     "g12a": {
       "name": "G12a",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2020-06-07",
       "sold": true,
@@ -468,13 +517,15 @@
       "current_price_usd": "60",
       "current_price_credit": "65",
       "current_price_date": "2020-06-07",
-      "blocker": "Nothing",
-      "blocker_cause": "They don't want to work on it",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2025-08-21",
-          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and that it would make Origin the first fully completed manufacturer lineup. Jared Hucka",
-          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée. Jared Hucka"
+          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and because it would make Origin the first fully completed manufacturer lineup.",
+          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée."
         },
         {
           "date": "2023-05-26",
@@ -491,6 +542,7 @@
     "g12r": {
       "name": "G12r",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2020-06-07",
       "sold": true,
@@ -500,13 +552,15 @@
       "current_price_usd": "55",
       "current_price_credit": "60",
       "current_price_date": "2020-06-07",
-      "blocker": "Nothing",
-      "blocker_cause": "They don't want to work on it",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2025-08-21",
-          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and that it would make Origin the first fully completed manufacturer lineup. Jared Hucka",
-          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée. Jared Hucka"
+          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and because it would make Origin the first fully completed manufacturer lineup.",
+          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée."
         },
         {
           "date": "2023-05-26",
@@ -523,6 +577,7 @@
     "odyssey": {
       "name": "Odyssey",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2021-11-26",
       "sold": true,
@@ -532,8 +587,10 @@
       "current_price_usd": "625",
       "current_price_credit": "700",
       "current_price_date": "2021-11-26",
-      "blocker": "Refining",
-      "blocker_cause": "Ship will only release with Ship Refining Gameplay",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2026-11-16",
@@ -550,6 +607,7 @@
     "e1-spirit": {
       "name": "E1 Spirit",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2022-10-08",
       "sold": true,
@@ -559,8 +617,10 @@
       "current_price_usd": "135",
       "current_price_credit": "150",
       "current_price_date": "2022-10-08",
-      "blocker": "Passenger Transport",
-      "blocker_cause": "Needs NPC and Player Transport Gameplay support",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2022-10-08",
@@ -572,6 +632,7 @@
     "expanse": {
       "name": "Expanse",
       "release": "Expected in 2027",
+      "release_fr": "Prévu en 2027",
       "first_type": "Sold",
       "first_date": "2022-04-14",
       "sold": true,
@@ -582,7 +643,9 @@
       "current_price_credit": "150",
       "current_price_date": "2022-04-14",
       "blocker": "Refining",
+      "blocker_fr": "Raffinage",
       "blocker_cause": "Ship will only release with Ship Refining Gameplay",
+      "blocker_cause_fr": "Le vaisseau ne sortira qu'avec le gameplay de raffinage embarqué",
       "news": [
         {
           "date": "2021-10-09",
@@ -594,6 +657,7 @@
     "legionnaire": {
       "name": "Legionnaire",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2022-05-19",
       "sold": true,
@@ -604,7 +668,9 @@
       "current_price_credit": "120",
       "current_price_date": "2022-05-19",
       "blocker": "Hacking",
+      "blocker_fr": "Hacking",
       "blocker_cause": "Ship will only release with Hacking Gameplay",
+      "blocker_cause_fr": "Le vaisseau ne sortira qu'avec le gameplay de hacking",
       "news": [
         {
           "date": "2024-10-20",
@@ -621,6 +687,7 @@
     "arrastra": {
       "name": "Arrastra",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2023-11-23",
       "sold": true,
@@ -631,7 +698,9 @@
       "current_price_credit": "575",
       "current_price_date": "2023-11-23",
       "blocker": "Refining",
+      "blocker_fr": "Raffinage",
       "blocker_cause": "Ship will only release with Ship Refining Gameplay",
+      "blocker_cause_fr": "Le vaisseau ne sortira qu'avec le gameplay de raffinage embarqué",
       "news": [
         {
           "date": "2026-11-16",
@@ -648,6 +717,7 @@
     "zeus-mk-ii-mr": {
       "name": "Zeus Mk II MR",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2023-10-21",
       "sold": true,
@@ -658,7 +728,9 @@
       "current_price_credit": "190",
       "current_price_date": "2023-10-21",
       "blocker": "Bounty Hunting V2",
+      "blocker_fr": "Chasseur de primes V2",
       "blocker_cause": "Ship will only release with Bounty Hunter Gameplay V2",
+      "blocker_cause_fr": "Le vaisseau ne sortira qu'avec le gameplay Chasseur de Primes V2",
       "news": [
         {
           "date": "2026-11-16",
@@ -675,6 +747,7 @@
     "zeus-mk-ii-st": {
       "name": "Zeus Mk II ST",
       "release": "",
+      "release_fr": "",
       "first_type": "Shown",
       "first_date": "2023-10-21",
       "sold": false,
@@ -685,7 +758,9 @@
       "current_price_credit": "",
       "current_price_date": "",
       "blocker": "",
+      "blocker_fr": "",
       "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2023-10-21",
@@ -697,6 +772,7 @@
     "csv-fm": {
       "name": "CSV-FM",
       "release": "Expected in 2027",
+      "release_fr": "Prévu en 2027",
       "first_type": "Shown",
       "first_date": "2024-10-19",
       "sold": false,
@@ -707,7 +783,9 @@
       "current_price_credit": "",
       "current_price_date": "",
       "blocker": "Base Building",
+      "blocker_fr": "Construction de base",
       "blocker_cause": "Vehicle will only release with Base Building",
+      "blocker_cause_fr": "Le véhicule ne sortira qu'avec le gameplay de construction de base (Base Building)",
       "news": [
         {
           "date": "2024-10-19",
@@ -719,6 +797,7 @@
     "forge": {
       "name": "Forge",
       "release": "Expected in 2027",
+      "release_fr": "Prévu en 2027",
       "first_type": "Shown",
       "first_date": "2024-10-19",
       "sold": false,
@@ -729,7 +808,9 @@
       "current_price_credit": "",
       "current_price_date": "",
       "blocker": "Refining",
+      "blocker_fr": "Raffinage",
       "blocker_cause": "Ship will only release with Ship Refining Gameplay",
+      "blocker_cause_fr": "Le vaisseau ne sortira qu'avec le gameplay de raffinage embarqué",
       "news": [
         {
           "date": "2025-11-27",
@@ -746,6 +827,7 @@
     "starlancer-bld": {
       "name": "Starlancer BLD",
       "release": "Expected in 2027",
+      "release_fr": "Prévu en 2027",
       "first_type": "Shown",
       "first_date": "2024-10-19",
       "sold": false,
@@ -756,7 +838,9 @@
       "current_price_credit": "",
       "current_price_date": "",
       "blocker": "Base Building",
+      "blocker_fr": "Construction de base",
       "blocker_cause": "Ship will only release with Base Building",
+      "blocker_cause_fr": "Le vaisseau ne sortira qu'avec le gameplay de construction de base (Base Building)",
       "news": [
         {
           "date": "2024-10-19",
@@ -768,6 +852,7 @@
     "battlecruiser": {
       "name": "Odin Battlecruiser",
       "release": "",
+      "release_fr": "",
       "first_type": "Sold",
       "first_date": "2026-05-24",
       "sold": true,
@@ -777,8 +862,10 @@
       "current_price_usd": "",
       "current_price_credit": "",
       "current_price_date": "",
-      "blocker": "Too big",
-      "blocker_cause": "Way too large ship to be done in a reasonable amount of time",
+      "blocker": "",
+      "blocker_fr": "",
+      "blocker_cause": "",
+      "blocker_cause_fr": "",
       "news": [
         {
           "date": "2026-05-24",
