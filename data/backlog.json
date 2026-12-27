@@ -11,7 +11,7 @@
     "orion": {
       "name": "Orion",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -20,13 +20,13 @@
       "current_price_usd": "575",
       "current_price_credit": "650",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_cause": ""
+      "blocker": "Capital Mining & Refining",
+      "blocker_cause": "The ship needs a way to mine entire asteroids and to refine its own ressources"
     },
     "pioneer": {
       "name": "Pioneer",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "2025-01-01",
       "sold": true,
       "concept_price_usd": "750",
@@ -35,13 +35,13 @@
       "current_price_usd": "825",
       "current_price_credit": "925",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_cause": ""
+      "blocker": "Base Building",
+      "blocker_cause": "Ship will only release AFTER Base Building"
     },
     "merchantman": {
       "name": "Merchantman",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "2013-11-11",
       "sold": true,
       "concept_price_usd": "250",
@@ -50,13 +50,13 @@
       "current_price_usd": "600",
       "current_price_credit": "650",
       "current_price_date": "2023-11-17",
-      "blocker": "",
-      "blocker_cause": ""
+      "blocker": "Devs quit CIG",
+      "blocker_cause": "The ship artist team previously working on the BMM left CIG to join Ubisoft Montreal (Ubisoft then cancelled the game they were working on)"
     },
     "crucible": {
       "name": "Crucible",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -71,7 +71,7 @@
     "endeavor": {
       "name": "Endeavor",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -80,13 +80,13 @@
       "current_price_usd": "",
       "current_price_credit": "350",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_cause": ""
+      "blocker": "Everything",
+      "blocker_cause": "It's the Endeavor"
     },
     "genesis-starliner": {
       "name": "Genesis Starliner",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -101,7 +101,7 @@
     "hull-d": {
       "name": "Hull D",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "2015-04-25",
       "sold": true,
       "concept_price_usd": "",
@@ -116,7 +116,7 @@
     "hull-e": {
       "name": "Hull E",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "2015-04-25",
       "sold": true,
       "concept_price_usd": "550",
@@ -131,7 +131,7 @@
     "kraken-privateer": {
       "name": "Kraken Privateer",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -146,7 +146,7 @@
     "kraken": {
       "name": "Kraken",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "2017-12-01",
       "sold": true,
       "concept_price_usd": "",
@@ -191,7 +191,7 @@
     "ranger-cv": {
       "name": "Ranger CV",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -206,7 +206,7 @@
     "ranger-rc": {
       "name": "Ranger RC",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -221,7 +221,7 @@
     "ranger-tr": {
       "name": "Ranger TR",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -236,7 +236,7 @@
     "g12": {
       "name": "G12",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "2020-06-07",
       "sold": true,
       "concept_price_usd": "",
@@ -251,7 +251,7 @@
     "g12a": {
       "name": "G12a",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "2020-06-07",
       "sold": true,
       "concept_price_usd": "",
@@ -266,7 +266,7 @@
     "g12r": {
       "name": "G12r",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "2020-06-07",
       "sold": true,
       "concept_price_usd": "",
@@ -281,7 +281,7 @@
     "odyssey": {
       "name": "Odyssey",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -296,7 +296,7 @@
     "e1-spirit": {
       "name": "E1 Spirit",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -311,7 +311,7 @@
     "expanse": {
       "name": "Expanse",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "2021-10-09",
       "sold": true,
       "concept_price_usd": "",
@@ -320,13 +320,13 @@
       "current_price_usd": "135",
       "current_price_credit": "150",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_cause": ""
+      "blocker": "Refining",
+      "blocker_cause": "Ship will only release with Ship Refining Gamemplay"
     },
     "legionnaire": {
       "name": "Legionnaire",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "2022-05-19",
       "sold": true,
       "concept_price_usd": "",
@@ -335,13 +335,13 @@
       "current_price_usd": "100",
       "current_price_credit": "120",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_cause": ""
+      "blocker": "Hacking",
+      "blocker_cause": "Ship will only release with Hacking Gamemplay"
     },
     "arrastra": {
       "name": "Arrastra",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -350,13 +350,13 @@
       "current_price_usd": "525",
       "current_price_credit": "575",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_cause": ""
+      "blocker": "Refining",
+      "blocker_cause": "Ship will only release with Ship Refining Gamemplay"
     },
     "zeus-mk-ii-mr": {
       "name": "Zeus Mk II MR",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "",
       "sold": true,
       "concept_price_usd": "",
@@ -365,8 +365,8 @@
       "current_price_usd": "170",
       "current_price_credit": "190",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_cause": ""
+      "blocker": "Bounty Hunting V2",
+      "blocker_cause": "Ship will only release with Bounty Hunter Gameplay V2"
     },
     "zeus-mk-ii-st": {
       "name": "Zeus Mk II ST",
@@ -395,8 +395,8 @@
       "current_price_usd": "",
       "current_price_credit": "",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_cause": ""
+      "blocker": "Base Building",
+      "blocker_cause": "Vehicle will only release with Base Building"
     },
     "forge": {
       "name": "Forge",
@@ -410,8 +410,8 @@
       "current_price_usd": "",
       "current_price_credit": "",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_cause": ""
+      "blocker": "Refining",
+      "blocker_cause": "Ship will only release with Ship Refining Gamemplay"
     },
     "starlancer-bld": {
       "name": "Starlancer BLD",
@@ -425,13 +425,13 @@
       "current_price_usd": "",
       "current_price_credit": "",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_cause": ""
+      "blocker": "Base Building",
+      "blocker_cause": "Ship will only release with Base Building"
     },
     "battlecruiser": {
       "name": "Odin Battlecruiser",
       "release": "",
-      "first_type": "Shown",
+      "first_type": "Sold",
       "first_date": "2013-08-21",
       "sold": true,
       "concept_price_usd": "",
