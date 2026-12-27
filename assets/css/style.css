@@ -511,3 +511,10 @@ body.bv .stats,body.bv .meter,body.bv .bar,body.bv .mfrs,body.bv .legend,body.bv
 @media(max-width:900px){#backlog .blinfo{grid-template-columns:1fr 1fr}#backlog .bln{grid-column:1/-1}}
 @media(max-width:600px){#backlog .blrow{grid-template-columns:1fr}#backlog .blcard{flex-direction:row;padding:0;gap:10px}#backlog .blcard .pic{width:120px;flex:none}#backlog .blcard .mk{display:none}#backlog .blcard .nm{text-align:left}#backlog .blinfo{grid-template-columns:1fr}#backlog details.blcat>summary{font-size:18px;padding:14px}}
 #blwrap{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:6px 0}#blwrap summary{cursor:pointer;font-weight:600}
+#backlog .blinfo{grid-template-columns:minmax(190px,.9fr) minmax(230px,1fr) 2.2fr!important;gap:18px}
+#backlog .blcol{display:grid;gap:12px;align-content:start}
+#backlog .bly{color:var(--rel)}#backlog .bln0{color:var(--con)}
+#backlog .blpr{margin-top:6px!important;font-size:14.5px!important}#backlog .blpr span{display:block;color:var(--mute);font-size:12.5px;font-weight:600}#backlog .blpr small{color:var(--mute);font-size:12px}
+#backlog .blcause{margin-top:4px!important;color:#b9c7d9;font-size:14px!important;line-height:1.45}
+@media(max-width:900px){#backlog .blinfo{grid-template-columns:1fr 1fr!important}}
+@media(max-width:600px){#backlog .blinfo{grid-template-columns:1fr!important}}
