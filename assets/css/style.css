@@ -518,7 +518,9 @@ body.bv .stats,body.bv .meter,body.bv .bar,body.bv .mfrs,body.bv .legend,body.bv
 #backlog .blcause{margin-top:4px!important;color:#b9c7d9;font-size:14px!important;line-height:1.45}
 @media(max-width:900px){#backlog .blinfo{grid-template-columns:1fr 1fr!important}}
 @media(max-width:600px){#backlog .blinfo{grid-template-columns:1fr!important}}
-/* === Backlog Section Separators & Blocking Feature Layout === */
+/* === Sherman Ship Tracker — Combined UI & Backlog Overrides === */
+
+/* 1. Backlog Section Separators & Single-Badge Blocking Feature */
 #backlog .blinfo {
   display: grid;
   grid-template-columns: minmax(190px, .9fr) minmax(230px, 1fr) 2.2fr !important;
@@ -526,7 +528,6 @@ body.bv .stats,body.bv .meter,body.bv .bar,body.bv .mfrs,body.bv .legend,body.bv
   align-content: stretch;
 }
 
-/* Vertical bars separating the 3 info columns */
 #backlog .blinfo > .blcol,
 #backlog .blinfo > .blf,
 #backlog .blinfo > .bln {
@@ -540,7 +541,6 @@ body.bv .stats,body.bv .meter,body.bv .bar,body.bv .mfrs,body.bv .legend,body.bv
   padding-right: 4px;
 }
 
-/* Horizontal bars separating stacked fields inside each column (e.g. Being Sold | Blocking Feature) */
 #backlog .blcol {
   display: flex !important;
   flex-direction: column;
@@ -563,7 +563,7 @@ body.bv .stats,body.bv .meter,body.bv .bar,body.bv .mfrs,body.bv .legend,body.bv
   padding-bottom: 4px;
 }
 
-/* Standout badge for the Blocking Feature reason (e.g. "Devs quit CIG") */
+/* Single clean badge around Blocking Feature reason (e.g. "Devs quit CIG") */
 #backlog .blf:has(.blcause) > p:not(.blcause) {
   display: inline-flex;
   align-items: center;
@@ -578,7 +578,6 @@ body.bv .stats,body.bv .meter,body.bv .bar,body.bv .mfrs,body.bv .legend,body.bv
   letter-spacing: 0.02em;
 }
 
-/* Clean indented explanation underneath */
 #backlog .blcause {
   margin-top: 8px !important;
   padding-left: 10px;
@@ -588,7 +587,41 @@ body.bv .stats,body.bv .meter,body.bv .bar,body.bv .mfrs,body.bv .legend,body.bv
   line-height: 1.45 !important;
 }
 
-/* Tablet / Mobile responsiveness */
+/* Slightly brighter muted labels inside Backlog cards for readability */
+#backlog .blf h5,
+#backlog .blpr span,
+#backlog .blpr small {
+  color: #8fa6b8 !important;
+}
+
+/* 2. Balanced 9-Column Manufacturer Grid on Desktop */
+@media (min-width: 901px) {
+  body.ui2 #mchips:not([hidden]),
+  body.ui2 #vchips:not([hidden]) {
+    grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+  }
+}
+
+/* 3. Cleaner Ship Card Title Wrapping & Uniform Alignment */
+body .card {
+  display: flex;
+  flex-direction: column;
+}
+body .card .nm {
+  text-wrap: balance;
+  font-size: 14.5px !important;
+  line-height: 1.25;
+  padding: 0 6px;
+}
+
+/* 4. Toned-down EN/FR Language Toggle so Primary View Tabs Lead */
+body.ui2 .lang button[aria-pressed=true] {
+  background: #4fe3ff1f !important;
+  color: var(--acc) !important;
+  box-shadow: inset 0 0 0 1px #4fe3ff55;
+}
+
+/* 5. Backlog Mobile Responsiveness */
 @media (max-width: 900px) {
   #backlog .blinfo {
     grid-template-columns: 1fr 1fr !important;
