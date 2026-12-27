@@ -518,3 +518,107 @@ body.bv .stats,body.bv .meter,body.bv .bar,body.bv .mfrs,body.bv .legend,body.bv
 #backlog .blcause{margin-top:4px!important;color:#b9c7d9;font-size:14px!important;line-height:1.45}
 @media(max-width:900px){#backlog .blinfo{grid-template-columns:1fr 1fr!important}}
 @media(max-width:600px){#backlog .blinfo{grid-template-columns:1fr!important}}
+/* === Backlog Section Separators & Blocking Feature Layout === */
+#backlog .blinfo {
+  display: grid;
+  grid-template-columns: minmax(190px, .9fr) minmax(230px, 1fr) 2.2fr !important;
+  gap: 0 !important;
+  align-content: stretch;
+}
+
+/* Vertical bars separating the 3 info columns */
+#backlog .blinfo > .blcol,
+#backlog .blinfo > .blf,
+#backlog .blinfo > .bln {
+  padding: 4px 18px;
+  border-right: 1px solid var(--line);
+}
+
+#backlog .blinfo > .bln,
+#backlog .blinfo > *:last-child {
+  border-right: 0;
+  padding-right: 4px;
+}
+
+/* Horizontal bars separating stacked fields inside each column (e.g. Being Sold | Blocking Feature) */
+#backlog .blcol {
+  display: flex !important;
+  flex-direction: column;
+  gap: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+#backlog .blcol > .blf {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+#backlog .blcol > .blf:first-child {
+  padding-top: 4px;
+}
+
+#backlog .blcol > .blf:last-child {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+/* Standout badge for the Blocking Feature reason (e.g. "Devs quit CIG") */
+#backlog .blf:has(.blcause) > p:not(.blcause) b,
+#backlog .blf:has(.blcause) > p:not(.blcause) {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 6px;
+  background: var(--unbg);
+  border: 1px solid color-mix(in srgb, var(--un) 45%, transparent);
+  color: #ff6b86 !important;
+  font-weight: 700 !important;
+  font-size: 14px !important;
+  letter-spacing: 0.02em;
+}
+
+/* Clean indented explanation underneath */
+#backlog .blcause {
+  margin-top: 8px !important;
+  padding-left: 10px;
+  border-left: 2px solid color-mix(in srgb, var(--un) 45%, var(--line));
+  color: #b9c7d9 !important;
+  font-size: 13.5px !important;
+  line-height: 1.45 !important;
+}
+
+/* Tablet / Mobile responsiveness */
+@media (max-width: 900px) {
+  #backlog .blinfo {
+    grid-template-columns: 1fr 1fr !important;
+  }
+  #backlog .blinfo > .blcol {
+    border-right: 0;
+  }
+  #backlog .blinfo > .bln {
+    grid-column: 1 / -1;
+    border-right: 0;
+    border-top: 1px solid var(--line);
+    padding: 14px 4px 4px;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 600px) {
+  #backlog .blinfo {
+    grid-template-columns: 1fr !important;
+  }
+  #backlog .blinfo > .blcol,
+  #backlog .blinfo > .blf,
+  #backlog .blinfo > .bln {
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 12px 0;
+  }
+  #backlog .blinfo > *:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+}
