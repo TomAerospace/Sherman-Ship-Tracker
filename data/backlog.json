@@ -112,8 +112,8 @@
       "current_price_usd": "",
       "current_price_credit": "350",
       "current_price_date": "2015-11-20",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Repair Drones",
+      "blocker_cause": "Needs repair drones to be functionnal",
       "news": [
         {
           "date": "2026-05-29",
@@ -166,8 +166,8 @@
       "current_price_usd": "",
       "current_price_credit": "400",
       "current_price_date": "2015-06-26",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Passanger Transport",
+      "blocker_cause": "Needs NPC and Player Transport Gameplay support",
       "news": [
         {
           "date": "2026-05-29",
@@ -193,8 +193,8 @@
       "current_price_usd": "",
       "current_price_credit": "550",
       "current_price_date": "2023-11-23",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Too much cargo",
+      "blocker_cause": "Too much cargo, will break current SC economy",
       "news": [
         {
           "date": "2025-11-27",
@@ -225,8 +225,8 @@
       "current_price_usd": "675",
       "current_price_credit": "750",
       "current_price_date": "2020-11-26",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Too much cargo",
+      "blocker_cause": "Too much cargo, will break current SC economy",
       "news": [
         {
           "date": "2025-11-27",
@@ -257,8 +257,8 @@
       "current_price_usd": "1700",
       "current_price_credit": "2000",
       "current_price_date": "2019-11-25",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Player Trading",
+      "blocker_cause": "Needs the base Kraken done + Player Trading gameplay",
       "news": [
         {
           "date": "2026-11-23",
@@ -284,8 +284,8 @@
       "current_price_usd": "1400",
       "current_price_credit": "1650",
       "current_price_date": "2018-10-10",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Too big",
+      "blocker_cause": "Dev team needed to create a larger Drake assets library, creating the Ironclad on the way to help, making the Kraken's dev actually quicker",
       "news": [
         {
           "date": "2026-11-01",
@@ -316,8 +316,8 @@
       "current_price_usd": "185",
       "current_price_credit": "200",
       "current_price_date": "2020-05-26",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Repair Drones",
+      "blocker_cause": "Needs repair drones to be functionnal",
       "news": [
         {
           "date": "2026-05-29",
@@ -343,8 +343,8 @@
       "current_price_usd": "675",
       "current_price_credit": "725",
       "current_price_date": "2022-05-24",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Mine Laying",
+      "blocker_cause": "Needs mine laying, sweeping, drone gameplay",
       "news": [
         {
           "date": "2026-11-23",
@@ -370,8 +370,8 @@
       "current_price_usd": "30",
       "current_price_credit": "35",
       "current_price_date": "2019-05-10",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Nothing",
+      "blocker_cause": "They don't want to work on it",
       "news": [
         {
           "date": "2019-05-10",
@@ -392,8 +392,8 @@
       "current_price_usd": "30",
       "current_price_credit": "35",
       "current_price_date": "2019-05-10",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Nothing",
+      "blocker_cause": "They don't want to work on it",
       "news": [
         {
           "date": "2019-05-10",
@@ -414,8 +414,8 @@
       "current_price_usd": "35",
       "current_price_credit": "40",
       "current_price_date": "2019-05-10",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Nothing",
+      "blocker_cause": "They don't want to work on it",
       "news": [
         {
           "date": "2019-05-10",
@@ -436,8 +436,8 @@
       "current_price_usd": "55",
       "current_price_credit": "60",
       "current_price_date": "2020-06-07",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Nothing",
+      "blocker_cause": "They don't want to work on it",
       "news": [
         {
           "date": "2025-08-21",
@@ -468,8 +468,8 @@
       "current_price_usd": "60",
       "current_price_credit": "65",
       "current_price_date": "2020-06-07",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Nothing",
+      "blocker_cause": "They don't want to work on it",
       "news": [
         {
           "date": "2025-08-21",
@@ -500,8 +500,8 @@
       "current_price_usd": "55",
       "current_price_credit": "60",
       "current_price_date": "2020-06-07",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Nothing",
+      "blocker_cause": "They don't want to work on it",
       "news": [
         {
           "date": "2025-08-21",
@@ -532,8 +532,8 @@
       "current_price_usd": "625",
       "current_price_credit": "700",
       "current_price_date": "2021-11-26",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Refining",
+      "blocker_cause": "Ship will only release with Ship Refining Gameplay",
       "news": [
         {
           "date": "2026-11-16",
@@ -559,8 +559,8 @@
       "current_price_usd": "135",
       "current_price_credit": "150",
       "current_price_date": "2022-10-08",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Passenger Transport",
+      "blocker_cause": "Needs NPC and Player Transport Gameplay support",
       "news": [
         {
           "date": "2022-10-08",
@@ -777,8 +777,8 @@
       "current_price_usd": "",
       "current_price_credit": "",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_cause": "",
+      "blocker": "Too big",
+      "blocker_cause": "Way too large ship to be done in a reasonable amount of time",
       "news": [
         {
           "date": "2026-05-24",
