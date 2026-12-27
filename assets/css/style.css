@@ -564,7 +564,6 @@ body.bv .stats,body.bv .meter,body.bv .bar,body.bv .mfrs,body.bv .legend,body.bv
 }
 
 /* Standout badge for the Blocking Feature reason (e.g. "Devs quit CIG") */
-#backlog .blf:has(.blcause) > p:not(.blcause) b,
 #backlog .blf:has(.blcause) > p:not(.blcause) {
   display: inline-flex;
   align-items: center;
