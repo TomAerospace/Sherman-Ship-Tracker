@@ -76,8 +76,8 @@
     },
     "merchantman": {
       "name": "Merchantman",
-      "release": "IAE 2957",
-      "release_fr": "IAE 2957",
+      "release": "November 2027 - IAE 2957",
+      "release_fr": "Novembre 2027 - IAE 2957",
       "first_type": "Sold",
       "first_date": "2013-11-11",
       "sold": true,
@@ -301,8 +301,8 @@
     },
     "kraken": {
       "name": "Kraken",
-      "release": "Defensecon 2957",
-      "release_fr": "DefenseCon 2957",
+      "release": "May 2027 - Defensecon 2957",
+      "release_fr": "Mai 2027 - DefenseCon 2957",
       "first_type": "Sold",
       "first_date": "2018-10-10",
       "sold": true,
