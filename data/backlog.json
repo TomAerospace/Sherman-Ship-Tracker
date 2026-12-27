@@ -1,10 +1,11 @@
 {
   "_how_to": [
     "One entry per ship, by ship id. 'name' is only there to help you, it is not used.",
-    "release: scheduled release text, e.g. 'IAE 2957'. Empty = the ship's patch / expected year from the ship list.",
+    "release: scheduled release text, e.g. 'IAE 2957'. Empty = 'Not announced yet'.",
     "first_type: Shown, Teased or Sold. first_date: YYYY-MM-DD. Empty date = the first date of the ship's development history.",
     "sold: true or false. Prices are numbers without $, e.g. '250'. usd = cash only (warbond), credit = store credit (standalone). Dates are YYYY-MM-DD.",
     "blocker: the feature or issue blocking the ship, blocker_cause: one or two lines explaining why. Leave empty to hide.",
+    "news: the 'Latest news' shown on the page, newest first. Each item has date (YYYY-MM-DD), text (English) and text_fr (French, optional). Add, remove or edit items freely. Empty list = the ship's development history is used.",
     "Edit this file on GitHub (data/backlog.json, pencil icon), commit, and the site picks it up in a minute or two."
   ],
   "ships": {
@@ -21,7 +22,8 @@
       "current_price_credit": "650",
       "current_price_date": "2023-11-17",
       "blocker": "Capital Mining & Refining",
-      "blocker_cause": "The ship needs a way to mine entire asteroids and to refine its own ressources"
+      "blocker_cause": "The ship needs a way to mine entire asteroids and to refine its own ressources",
+      "news": []
     },
     "pioneer": {
       "name": "Pioneer",
@@ -36,11 +38,28 @@
       "current_price_credit": "925",
       "current_price_date": "2024-11-22",
       "blocker": "Base Building",
-      "blocker_cause": "Ship will only release AFTER Base Building"
+      "blocker_cause": "Ship will only release AFTER Base Building",
+      "news": [
+        {
+          "date": "2025-06-01",
+          "text": "The Consolidated Outland Pioneer continued its long and extensive whitebox phase. “The sheer scale and complexity of this ship mean this is a longer-than-normal phase!” – Vehicle Content Team",
+          "text_fr": "Le Consolidated Outland Pioneer a poursuivi sa longue et vaste phase whitebox. « La taille et la complexité de ce vaisseau rendent cette phase plus longue que d’habitude ! » – équipe Vehicle Content"
+        },
+        {
+          "date": "2025-05-01",
+          "text": "The Consolidated Outland Pioneer continued through the pre-production and whitebox phases. The modular kits were solidified alongside some structural changes to improve the flow and movement through the ship. The team also continued to define the core visual elements to inject the Consolidated Outland art style.",
+          "text_fr": "Le Consolidated Outland Pioneer a poursuivi ses phases de pré-production et de whitebox. Les kits modulaires ont été consolidés, avec quelques changements de structure pour améliorer la circulation dans le vaisseau. L’équipe a aussi continué à définir les éléments visuels clés pour lui donner le style Consolidated Outland."
+        },
+        {
+          "date": "2025-04-01",
+          "text": "The Consolidated Outland Pioneer progressed through whitebox, benefiting from the additional concept work shown during a recent episode of Star Citizen Live.",
+          "text_fr": "Le Consolidated Outland Pioneer a progressé en whitebox, en profitant du travail concept supplémentaire montré dans un récent épisode de Star Citizen Live."
+        }
+      ]
     },
     "merchantman": {
       "name": "Merchantman",
-      "release": "",
+      "release": "IAE 2957",
       "first_type": "Sold",
       "first_date": "2013-11-11",
       "sold": true,
@@ -51,7 +70,24 @@
       "current_price_credit": "650",
       "current_price_date": "2023-11-17",
       "blocker": "Devs quit CIG",
-      "blocker_cause": "The ship artist team previously working on the BMM left CIG to join Ubisoft Montreal (Ubisoft then cancelled the game they were working on)"
+      "blocker_cause": "The ship artist team previously working on the BMM left CIG to join Ubisoft Montreal (Ubisoft then cancelled the game they were working on)",
+      "news": [
+        {
+          "date": "2026-11-13",
+          "text": "IAE 2956: The Merchantman is announced for Intergalactic Aerospace Expo 2957.",
+          "text_fr": "IAE 2956 : le Merchantman est annoncé pour l'Intergalactic Aerospace Expo 2957."
+        },
+        {
+          "date": "2026-11-04",
+          "text": "Two artists were assigned to help restart development of the Merchantman, planning changes to support the latest design of Player Trading.",
+          "text_fr": "Deux artistes ont été affectés à la relance du développement du Merchantman, avec des changements prévus pour la nouvelle version du commerce entre joueurs."
+        },
+        {
+          "date": "2025-08-21",
+          "text": "Revealed it's planned to put teams back on to development of the Merchantman in the last half of 2026.",
+          "text_fr": "Il a été annoncé que des équipes reprendraient le développement du Merchantman au second semestre 2026."
+        }
+      ]
     },
     "crucible": {
       "name": "Crucible",
@@ -66,7 +102,8 @@
       "current_price_credit": "350",
       "current_price_date": "2015-11-20",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": []
     },
     "endeavor": {
       "name": "Endeavor",
@@ -81,7 +118,8 @@
       "current_price_credit": "350",
       "current_price_date": "2015-09-29",
       "blocker": "Everything",
-      "blocker_cause": "It's the Endeavor"
+      "blocker_cause": "It's the Endeavor",
+      "news": []
     },
     "genesis-starliner": {
       "name": "Genesis Starliner",
@@ -96,7 +134,8 @@
       "current_price_credit": "400",
       "current_price_date": "2015-06-26",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": []
     },
     "hull-d": {
       "name": "Hull D",
@@ -111,7 +150,24 @@
       "current_price_credit": "550",
       "current_price_date": "2023-11-23",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": [
+        {
+          "date": "2025-11-27",
+          "text": "During the episode of Star Citizen Live: Lots of Ship Talk, it was revealed that the cargo capacity of the larger hull series of ships has been re-evaluated to reflect a more realistic gameplay experience, as the initial figures suggested that loading and unloading these ships would be excessively t",
+          "text_fr": "Pendant le Star Citizen Live « Lots of Ship Talk », il a été révélé que la capacité de cargo des grands vaisseaux de la série Hull avait été réévaluée pour une expérience de jeu plus réaliste, car les chiffres initiaux rendaient le chargement et le déchargement excessivement longs"
+        },
+        {
+          "date": "2015-05-11",
+          "text": "The Hull series of ships including the D variant was originally concepted by Jim Martin.",
+          "text_fr": "La série Hull, y compris la variante D, a été conçue à l'origine par Jim Martin."
+        },
+        {
+          "date": "2015-04-25",
+          "text": "The Hull-D was initially introduced as a conceptual ship alongside the Hull-A, Hull-B, and Hull-E.",
+          "text_fr": "Le Hull-D a d'abord été présenté comme vaisseau concept, avec les Hull-A, Hull-B et Hull-E."
+        }
+      ]
     },
     "hull-e": {
       "name": "Hull E",
@@ -126,7 +182,24 @@
       "current_price_credit": "750",
       "current_price_date": "2020-11-26",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": [
+        {
+          "date": "2025-11-27",
+          "text": "During the episode of Star Citizen Live: Lots of Ship Talk, it was revealed that the cargo capacity of the larger hull series of ships has been re-evaluated to reflect a more realistic gameplay experience, as the initial figures suggested that loading and unloading these ships would be excessively t",
+          "text_fr": "Pendant le Star Citizen Live « Lots of Ship Talk », il a été révélé que la capacité de cargo des grands vaisseaux de la série Hull avait été réévaluée pour une expérience de jeu plus réaliste, car les chiffres initiaux rendaient le chargement et le déchargement excessivement longs"
+        },
+        {
+          "date": "2015-05-11",
+          "text": "The Hull series of ships including the E variant was originally concepted by Jim Martin.",
+          "text_fr": "La série Hull, y compris la variante E, a été conçue à l'origine par Jim Martin."
+        },
+        {
+          "date": "2015-04-25",
+          "text": "The Hull-E is initially introduced as a conceptual ship alongside the Hull-A, Hull-B, and Hull-D.",
+          "text_fr": "Le Hull-E a d'abord été présenté comme vaisseau concept, avec les Hull-A, Hull-B et Hull-D."
+        }
+      ]
     },
     "kraken-privateer": {
       "name": "Kraken Privateer",
@@ -141,11 +214,12 @@
       "current_price_credit": "2000",
       "current_price_date": "2019-11-25",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": []
     },
     "kraken": {
       "name": "Kraken",
-      "release": "",
+      "release": "Defensecon 2957",
       "first_type": "Sold",
       "first_date": "2018-10-10",
       "sold": true,
@@ -156,7 +230,24 @@
       "current_price_credit": "1650",
       "current_price_date": "2018-10-10",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": [
+        {
+          "date": "2026-11-01",
+          "text": "The team pushed further through the LOD0 phase ahead of its gate review in mid-November. Lighting passes were done across the whole ship, while downstream teams began tasks across the ship.",
+          "text_fr": "L'équipe a bien avancé dans la phase LOD0 avant la gate review prévue mi-novembre. L'éclairage a été retravaillé sur tout le vaisseau, et les équipes suivantes ont commencé leurs tâches."
+        },
+        {
+          "date": "2026-10-01",
+          "text": "The ship continued through the LOD0 phase, including setup of the integrated transport, like lifts and the tram, and the dedicated capital components located across multiple engineering rooms.",
+          "text_fr": "Le vaisseau a poursuivi sa phase LOD0, avec la mise en place des transports internes (ascenseurs, tram) et des composants capitaux dédiés, répartis dans plusieurs salles des machines."
+        },
+        {
+          "date": "2026-09-01",
+          "text": "The exterior progressed with panel work, material break up, and detailing. On the interior, the bridge progressed toward final and, alongside the hangar, is setting the visual standard of the rest of the ship. Strike teams are being used to close out individual areas as the ship moves through the LO",
+          "text_fr": "L'extérieur a progressé : panneaux, découpe des matériaux et détails. À l'intérieur, la passerelle approche de sa version finale et, avec le hangar, fixe le niveau visuel du reste du vaisseau. Des équipes dédiées finalisent zone par zone à mesure que le vaisseau avance dans la phase LO"
+        }
+      ]
     },
     "vulcan": {
       "name": "Vulcan",
@@ -171,7 +262,8 @@
       "current_price_credit": "200",
       "current_price_date": "2020-05-26",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": []
     },
     "nautilus": {
       "name": "Nautilus",
@@ -186,7 +278,8 @@
       "current_price_credit": "725",
       "current_price_date": "2022-05-24",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": []
     },
     "ranger-cv": {
       "name": "Ranger CV",
@@ -201,7 +294,8 @@
       "current_price_credit": "35",
       "current_price_date": "2019-05-10",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": []
     },
     "ranger-rc": {
       "name": "Ranger RC",
@@ -216,7 +310,8 @@
       "current_price_credit": "35",
       "current_price_date": "2019-05-10",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": []
     },
     "ranger-tr": {
       "name": "Ranger TR",
@@ -231,7 +326,8 @@
       "current_price_credit": "40",
       "current_price_date": "2019-05-10",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": []
     },
     "g12": {
       "name": "G12",
@@ -246,7 +342,24 @@
       "current_price_credit": "60",
       "current_price_date": "2020-06-07",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": [
+        {
+          "date": "2025-08-21",
+          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and that it would make Origin the first fully completed manufacturer lineup. Jared Hucka",
+          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée. Jared Hucka"
+        },
+        {
+          "date": "2023-05-26",
+          "text": "The G12 was announced to be scheduled for production in 2024.",
+          "text_fr": "Le G12 a été annoncé en production pour 2024."
+        },
+        {
+          "date": "2020-06-07",
+          "text": "The concept for the Origin Jumpworks G12 rover was revealed, alongside its variants the G12a and G12r.",
+          "text_fr": "Le concept du rover Origin Jumpworks G12 a été révélé, avec ses variantes G12a et G12r."
+        }
+      ]
     },
     "g12a": {
       "name": "G12a",
@@ -261,7 +374,24 @@
       "current_price_credit": "65",
       "current_price_date": "2020-06-07",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": [
+        {
+          "date": "2025-08-21",
+          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and that it would make Origin the first fully completed manufacturer lineup. Jared Hucka",
+          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée. Jared Hucka"
+        },
+        {
+          "date": "2023-05-26",
+          "text": "The G12 was announced to be scheduled for production in 2024.",
+          "text_fr": "Le G12 a été annoncé en production pour 2024."
+        },
+        {
+          "date": "2020-06-07",
+          "text": "The concept for the Origin Jumpworks G12 rover was revealed, alongside its variants the G12a and G12r.",
+          "text_fr": "Le concept du rover Origin Jumpworks G12 a été révélé, avec ses variantes G12a et G12r."
+        }
+      ]
     },
     "g12r": {
       "name": "G12r",
@@ -276,7 +406,24 @@
       "current_price_credit": "60",
       "current_price_date": "2020-06-07",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": [
+        {
+          "date": "2025-08-21",
+          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and that it would make Origin the first fully completed manufacturer lineup. Jared Hucka",
+          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée. Jared Hucka"
+        },
+        {
+          "date": "2023-05-26",
+          "text": "The G12 was announced to be scheduled for production in 2024.",
+          "text_fr": "Le G12 a été annoncé en production pour 2024."
+        },
+        {
+          "date": "2020-06-07",
+          "text": "The concept for the Origin Jumpworks G12 rover was revealed, alongside its variants the G12a and G12r.",
+          "text_fr": "Le concept du rover Origin Jumpworks G12 a été révélé, avec ses variantes G12a et G12r."
+        }
+      ]
     },
     "odyssey": {
       "name": "Odyssey",
@@ -291,7 +438,8 @@
       "current_price_credit": "700",
       "current_price_date": "2021-11-26",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": []
     },
     "e1-spirit": {
       "name": "E1 Spirit",
@@ -306,11 +454,12 @@
       "current_price_credit": "150",
       "current_price_date": "2022-10-08",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": []
     },
     "expanse": {
       "name": "Expanse",
-      "release": "",
+      "release": "Expected in 2027",
       "first_type": "Sold",
       "first_date": "2022-04-14",
       "sold": true,
@@ -321,7 +470,14 @@
       "current_price_credit": "150",
       "current_price_date": "2022-04-14",
       "blocker": "Refining",
-      "blocker_cause": "Ship will only release with Ship Refining Gamemplay"
+      "blocker_cause": "Ship will only release with Ship Refining Gamemplay",
+      "news": [
+        {
+          "date": "2021-10-09",
+          "text": "The Expanse was originally teased in CitizenCon 2951 as a potential option for explorer ship concept.",
+          "text_fr": "L'Expanse a d'abord été teasé à la CitizenCon 2951 comme option possible pour un concept de vaisseau d'exploration."
+        }
+      ]
     },
     "legionnaire": {
       "name": "Legionnaire",
@@ -336,7 +492,19 @@
       "current_price_credit": "120",
       "current_price_date": "2022-05-19",
       "blocker": "Hacking",
-      "blocker_cause": "Ship will only release with Hacking Gamemplay"
+      "blocker_cause": "Ship will only release with Hacking Gamemplay",
+      "news": [
+        {
+          "date": "2024-10-20",
+          "text": "Announced in CitizenCon 2024 that the Legionnaire will be delivered to the owners after the hacking gameplay releases.",
+          "text_fr": "Annoncé à la CitizenCon 2024 : le Legionnaire sera livré à ses propriétaires après la sortie du gameplay de piratage."
+        },
+        {
+          "date": "2022-05-19",
+          "text": "Concept revealed during the Invictus Launch Week 2952 event.",
+          "text_fr": "Concept révélé pendant l'Invictus Launch Week 2952."
+        }
+      ]
     },
     "arrastra": {
       "name": "Arrastra",
@@ -351,7 +519,8 @@
       "current_price_credit": "575",
       "current_price_date": "2023-11-23",
       "blocker": "Refining",
-      "blocker_cause": "Ship will only release with Ship Refining Gamemplay"
+      "blocker_cause": "Ship will only release with Ship Refining Gamemplay",
+      "news": []
     },
     "zeus-mk-ii-mr": {
       "name": "Zeus Mk II MR",
@@ -366,7 +535,8 @@
       "current_price_credit": "190",
       "current_price_date": "2023-10-21",
       "blocker": "Bounty Hunting V2",
-      "blocker_cause": "Ship will only release with Bounty Hunter Gameplay V2"
+      "blocker_cause": "Ship will only release with Bounty Hunter Gameplay V2",
+      "news": []
     },
     "zeus-mk-ii-st": {
       "name": "Zeus Mk II ST",
@@ -381,11 +551,12 @@
       "current_price_credit": "",
       "current_price_date": "",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": []
     },
     "csv-fm": {
       "name": "CSV-FM",
-      "release": "",
+      "release": "Expected in 2027",
       "first_type": "Shown",
       "first_date": "2024-10-19",
       "sold": false,
@@ -396,11 +567,12 @@
       "current_price_credit": "",
       "current_price_date": "",
       "blocker": "Base Building",
-      "blocker_cause": "Vehicle will only release with Base Building"
+      "blocker_cause": "Vehicle will only release with Base Building",
+      "news": []
     },
     "forge": {
       "name": "Forge",
-      "release": "",
+      "release": "Expected in 2027",
       "first_type": "Shown",
       "first_date": "2024-10-19",
       "sold": false,
@@ -411,11 +583,23 @@
       "current_price_credit": "",
       "current_price_date": "",
       "blocker": "Refining",
-      "blocker_cause": "Ship will only release with Ship Refining Gamemplay"
+      "blocker_cause": "Ship will only release with Ship Refining Gamemplay",
+      "news": [
+        {
+          "date": "2025-11-27",
+          "text": "It was confirmed on Star Citizen Live: Lots of Ship Talk, that the Forge was one of the vehicle silhouettes that was shown during the 2024 CitizenCon event.",
+          "text_fr": "Lors du Star Citizen Live « Lots of Ship Talk », il a été confirmé que le Forge faisait partie des silhouettes de véhicules montrées pendant la CitizenCon 2024."
+        },
+        {
+          "date": "2024-10-19",
+          "text": "First shown as one of the vehicle silhouettes during CitizenCon 2954.",
+          "text_fr": "Montré pour la première fois parmi les silhouettes de véhicules pendant la CitizenCon 2954."
+        }
+      ]
     },
     "starlancer-bld": {
       "name": "Starlancer BLD",
-      "release": "",
+      "release": "Expected in 2027",
       "first_type": "Shown",
       "first_date": "2024-10-19",
       "sold": false,
@@ -426,7 +610,14 @@
       "current_price_credit": "",
       "current_price_date": "",
       "blocker": "Base Building",
-      "blocker_cause": "Ship will only release with Base Building"
+      "blocker_cause": "Ship will only release with Base Building",
+      "news": [
+        {
+          "date": "2024-10-19",
+          "text": "The concept was first announced at the CitizenCon 2954 event in Manchester, UK along with the MAX and TAC variants of the Starlancer series. The concept sale for this ship is expected to begin when the base-building feature is closer to release.",
+          "text_fr": "Le concept a été annoncé pour la première fois à la CitizenCon 2954 à Manchester (Royaume-Uni), avec les variantes MAX et TAC de la série Starlancer. La concept sale de ce vaisseau devrait commencer quand la construction de bases sera proche de sa sortie."
+        }
+      ]
     },
     "battlecruiser": {
       "name": "Odin Battlecruiser",
@@ -441,7 +632,24 @@
       "current_price_credit": "",
       "current_price_date": "",
       "blocker": "",
-      "blocker_cause": ""
+      "blocker_cause": "",
+      "news": [
+        {
+          "date": "2026-05-24",
+          "text": "The Anvil Odin is fully announced as the final pledgeable concept of Star Citizen.",
+          "text_fr": "L'Anvil Odin est officiellement annoncé comme le dernier concept achetable en pledge de Star Citizen."
+        },
+        {
+          "date": "2026-04-15",
+          "text": "The name \"Odin\" appears on the Galactapedia concurrently with a tease edit in the Anvil Portfolio. They are later confirmed to be associated with the battlecruiser concept.",
+          "text_fr": "Le nom « Odin » apparaît sur la Galactapedia en même temps qu'une modification teaser du portfolio Anvil. Ils sont ensuite confirmés comme liés au concept de croiseur de bataille."
+        },
+        {
+          "date": "2026-02-11",
+          "text": "It is also the last ship sold by Cloud Imperium Games as a concept pledge instead of as a straight-to-flyable purchase.",
+          "text_fr": "C'est aussi le dernier vaisseau vendu par Cloud Imperium Games comme pledge concept, plutôt que directement pilotable."
+        }
+      ]
     }
   }
 }
