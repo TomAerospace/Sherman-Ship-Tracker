@@ -6,7 +6,7 @@
 <title>Sherman's Ship Tracker</title><link rel="icon" type="image/png" href="assets/img/logos/sherman-mark.png"><link rel="apple-touch-icon" href="assets/img/logos/sherman-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Saira:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=1798338499">
+<link rel="stylesheet" href="assets/css/style.css?v=1798339615">
 </head>
 <body class="ui2">
 <div class="sitebar"><a class="sbrand" href="#" aria-label="Sherman's Ship Tracker"><img id="sblogo" alt=""><span>Sherman's Ship Tracker</span></a><span class="stag">Made by Angtom</span></div>
@@ -81,6 +81,7 @@
     <label id="etawrap" hidden><span data-i="feta">Expected year</span><input type="number" id="f-eta" min="2012" max="2100" placeholder="e.g. 2027"></label>
     <label><span data-i="fpatch">Released in (patch or date)</span><input type="text" id="f-patch" maxlength="40" placeholder="e.g. Alpha 4.3"></label>
     <label><span data-i="fnotes">Notes</span><textarea id="f-notes" rows="2" maxlength="400"></textarea></label>
+    <details id="blwrap"><summary data-i="fblh">Backlog tracker</summary><label><span data-i="fblrel">Scheduled release date</span><input type="text" id="f-blrel" maxlength="60" placeholder="e.g. IAE 2957 (empty = uses the patch / expected year)"></label><label><span data-i="fsince">In concept since</span><input type="date" id="f-since"></label><p class="small" data-i="fsinceh">Empty = the first date of the development history is used.</p></details>
     <div id="imgctl">
       <label><span data-i="fpic">Picture</span><input type="file" id="f-img" accept="image/*"></label>
       <p class="small" id="imgmsg"></p>
@@ -94,7 +95,7 @@
   </form>
 </dialog>
 
-<script src="data/ships.js?v=1798338499"></script>
+<script src="data/ships.js?v=1798339615"></script>
 <dialog id="zoom" aria-label="Picture"><button type="button" id="zx" aria-label="Close">×</button><button type="button" class="znav" id="zp" aria-label="Previous">‹</button><img id="zimg" alt=""><button type="button" class="znav" id="zn" aria-label="Next">›</button><p id="zcap"></p><button type="button" id="zdl" hidden>⤓</button></dialog>
 <dialog id="pstd" class="pstd" aria-labelledby="psth"><div class="pstwrap"><div class="pstpvw" id="pstpvw"><div class="pvbar"><span class="small" id="pstmsg"></span><span class="pvz"><button type="button" data-pz="fit" aria-pressed="true">Fit</button><button type="button" data-pz="100" aria-pressed="false">100%</button></span></div><div class="pvsc" id="pvsc"><canvas id="pstpv"></canvas></div></div><div class="pstin"><header class="psthd"><h3 id="psth">Poster</h3><button type="button" class="vx" id="pstx" aria-label="Close">×</button></header><div id="pstbody"></div><div class="pstft"><button type="button" class="btn primary" id="pstdl">Download PNG</button></div></div></div></dialog>
 <dialog id="vw" aria-labelledby="vwn"><button type="button" class="vnav" id="vprev" aria-label="Previous ship">‹</button><button type="button" class="vnav" id="vnext" aria-label="Next ship">›</button><div class="vwin" id="vwin"></div></dialog>
@@ -120,6 +121,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/app.js?v=1798338499"></script>
+<script src="assets/js/app.js?v=1798339615"></script>
 </body>
 </html>
