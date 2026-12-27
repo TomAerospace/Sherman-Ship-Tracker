@@ -166,7 +166,7 @@
       "current_price_usd": "",
       "current_price_credit": "400",
       "current_price_date": "2015-06-26",
-      "blocker": "Passanger Transport",
+      "blocker": "Passenger Transport",
       "blocker_cause": "Needs NPC and Player Transport Gameplay support",
       "news": [
         {
@@ -285,7 +285,7 @@
       "current_price_credit": "1650",
       "current_price_date": "2018-10-10",
       "blocker": "Too big",
-      "blocker_cause": "Dev team needed to create a larger Drake assets library, creating the Ironclad on the way to help, making the Kraken's dev actually quicker",
+      "blocker_cause": "Dev team needed to create a larger Drake assets library, they announced they will make the Ironclad before the Kraken, to create a larger asset library in the process, which should help the Kraken's dev",
       "news": [
         {
           "date": "2026-11-01",
