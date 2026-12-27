@@ -23,7 +23,18 @@
       "current_price_date": "2023-11-17",
       "blocker": "Capital Mining & Refining",
       "blocker_cause": "The ship needs a way to mine entire asteroids and to refine its own resources",
-      "news": []
+      "news": [
+        {
+          "date": "2026-05-29",
+          "text": "Still on hold in the backlog; mining gameplay needs further updates before capital asteroid mining and self-refining move forward.",
+          "text_fr": "Toujours en attente dans le backlog ; le gameplay de minage doit évoluer avant que le minage d'astéroïdes capital et le raffinage embarqué ne progressent."
+        },
+        {
+          "date": "2015-02-20",
+          "text": "Concept revealed and initially sold as RSI's capital-class mining and refining vessel.",
+          "text_fr": "Concept révélé et mis en vente comme le vaisseau capital de minage et de raffinage de RSI."
+        }
+      ]
     },
     "pioneer": {
       "name": "Pioneer",
@@ -103,7 +114,18 @@
       "current_price_date": "2015-11-20",
       "blocker": "",
       "blocker_cause": "",
-      "news": []
+      "news": [
+        {
+          "date": "2026-05-29",
+          "text": "Reportedly undergoing a reconcept to align with the Hangar Services system and awaiting drone gameplay.",
+          "text_fr": "En cours de reconcept pour s'aligner avec le système Hangar Services, et toujours en attente du gameplay de drones."
+        },
+        {
+          "date": "2015-11-20",
+          "text": "Concept revealed and initially sold as Anvil's mobile repair bay.",
+          "text_fr": "Concept révélé et mis en vente comme le vaisseau-atelier de réparation mobile d'Anvil."
+        }
+      ]
     },
     "endeavor": {
       "name": "Endeavor",
@@ -119,7 +141,18 @@
       "current_price_date": "2015-09-29",
       "blocker": "Everything",
       "blocker_cause": "It's the Endeavor",
-      "news": []
+      "news": [
+        {
+          "date": "2026-05-29",
+          "text": "Remains a long-term vision ship blocked by multiple unshipped gameplay systems and its modular research/science architecture.",
+          "text_fr": "Reste un vaisseau à long terme bloqué par de nombreux systèmes de gameplay non sortis et son architecture modulaire scientifique."
+        },
+        {
+          "date": "2015-09-29",
+          "text": "Concept revealed alongside its modular pods for science, medical, farming, and overclocking.",
+          "text_fr": "Concept révélé avec ses modules dédiés à la science, au médical, à l'agriculture et à l'overclocking."
+        }
+      ]
     },
     "genesis-starliner": {
       "name": "Genesis Starliner",
@@ -135,7 +168,18 @@
       "current_price_date": "2015-06-26",
       "blocker": "",
       "blocker_cause": "",
-      "news": []
+      "news": [
+        {
+          "date": "2026-05-29",
+          "text": "Remains blocked in the backlog waiting on commercial passenger transport gameplay.",
+          "text_fr": "Reste bloqué dans le backlog en attente du gameplay de transport de passagers."
+        },
+        {
+          "date": "2015-06-26",
+          "text": "Concept revealed as Crusader Industries' commercial passenger liner.",
+          "text_fr": "Concept révélé comme le paquebot commercial de Crusader Industries."
+        }
+      ]
     },
     "hull-d": {
       "name": "Hull D",
@@ -215,7 +259,18 @@
       "current_price_date": "2019-11-25",
       "blocker": "",
       "blocker_cause": "",
-      "news": []
+      "news": [
+        {
+          "date": "2026-11-23",
+          "text": "With the base Kraken targeting DefenseCon 2957, the Privateer remains in concept awaiting Player Trading alongside the Merchantman.",
+          "text_fr": "Alors que le Kraken de base vise la DefenseCon 2957, le Privateer reste en concept en attente du commerce entre joueurs (Player Trading), comme le Merchantman."
+        },
+        {
+          "date": "2019-11-25",
+          "text": "Concept revealed during IAE 2949 as the mobile bazaar variant of the Drake Kraken.",
+          "text_fr": "Concept révélé pendant l'IAE 2949 comme la variante bazar mobile du Drake Kraken."
+        }
+      ]
     },
     "kraken": {
       "name": "Kraken",
@@ -263,7 +318,18 @@
       "current_price_date": "2020-05-26",
       "blocker": "",
       "blocker_cause": "",
-      "news": []
+      "news": [
+        {
+          "date": "2026-05-29",
+          "text": "Refueling is functional, leaving the drone system and full repair gameplay as the main blockers before production.",
+          "text_fr": "Le ravitaillement est fonctionnel ; le système de drones et le gameplay de réparation complet restent les principaux freins avant la production."
+        },
+        {
+          "date": "2018-02-22",
+          "text": "Concept revealed as Aegis Dynamics' medium repair, rearm, and refuel support ship.",
+          "text_fr": "Concept révélé comme le vaisseau de soutien moyen d'Aegis Dynamics (réparation, réarmement, ravitaillement)."
+        }
+      ]
     },
     "nautilus": {
       "name": "Nautilus",
@@ -279,7 +345,18 @@
       "current_price_date": "2022-05-24",
       "blocker": "",
       "blocker_cause": "",
-      "news": []
+      "news": [
+        {
+          "date": "2026-11-23",
+          "text": "Still in concept, awaiting drone gameplay and mine-laying/sweeping mechanics.",
+          "text_fr": "Toujours en concept, en attente du gameplay de drones et des mécaniques de pose/détection de mines."
+        },
+        {
+          "date": "2019-08-24",
+          "text": "Concept revealed as Aegis Dynamics' strategic minelayer and minesweeper.",
+          "text_fr": "Concept révélé comme le mouilleur et démineur stratégique d'Aegis Dynamics."
+        }
+      ]
     },
     "ranger-cv": {
       "name": "Ranger CV",
@@ -295,7 +372,13 @@
       "current_price_date": "2019-05-10",
       "blocker": "",
       "blocker_cause": "",
-      "news": []
+      "news": [
+        {
+          "date": "2019-05-10",
+          "text": "Concept revealed alongside the RC and TR variants as Tumbril's civilian touring hover/wheeled bike.",
+          "text_fr": "Concept révélé avec les variantes RC et TR comme la moto civile de tourisme de Tumbril."
+        }
+      ]
     },
     "ranger-rc": {
       "name": "Ranger RC",
@@ -311,7 +394,13 @@
       "current_price_date": "2019-05-10",
       "blocker": "",
       "blocker_cause": "",
-      "news": []
+      "news": [
+        {
+          "date": "2019-05-10",
+          "text": "Concept revealed alongside the CV and TR variants as Tumbril's racing bike.",
+          "text_fr": "Concept révélé avec les variantes CV et TR comme la moto de course de Tumbril."
+        }
+      ]
     },
     "ranger-tr": {
       "name": "Ranger TR",
@@ -327,7 +416,13 @@
       "current_price_date": "2019-05-10",
       "blocker": "",
       "blocker_cause": "",
-      "news": []
+      "news": [
+        {
+          "date": "2019-05-10",
+          "text": "Concept revealed alongside the CV and RC variants as Tumbril's armed tactical bike.",
+          "text_fr": "Concept révélé avec les variantes CV et RC comme la moto tactique armée de Tumbril."
+        }
+      ]
     },
     "g12": {
       "name": "G12",
@@ -439,7 +534,18 @@
       "current_price_date": "2021-11-26",
       "blocker": "",
       "blocker_cause": "",
-      "news": []
+      "news": [
+        {
+          "date": "2026-11-16",
+          "text": "Remains in concept awaiting ship-based fuel refining and full long-range exploration gameplay.",
+          "text_fr": "Reste en concept en attente du raffinage de carburant embarqué et du gameplay d'exploration longue portée."
+        },
+        {
+          "date": "2021-11-26",
+          "text": "Concept revealed during IAE 2951 as MISC's capital-class self-sustaining exploration vessel.",
+          "text_fr": "Concept révélé pendant l'IAE 2951 comme le vaisseau capital d'exploration autonome de MISC."
+        }
+      ]
     },
     "e1-spirit": {
       "name": "E1 Spirit",
@@ -455,7 +561,13 @@
       "current_price_date": "2022-10-08",
       "blocker": "",
       "blocker_cause": "",
-      "news": []
+      "news": [
+        {
+          "date": "2022-10-08",
+          "text": "Concept revealed during CitizenCon 2952 as the VIP passenger transport variant of the Crusader Spirit series.",
+          "text_fr": "Concept révélé pendant la CitizenCon 2952 comme la variante de transport VIP de la série Crusader Spirit."
+        }
+      ]
     },
     "expanse": {
       "name": "Expanse",
@@ -520,7 +632,18 @@
       "current_price_date": "2023-11-23",
       "blocker": "Refining",
       "blocker_cause": "Ship will only release with Ship Refining Gameplay",
-      "news": []
+      "news": [
+        {
+          "date": "2026-11-16",
+          "text": "Still awaiting ship-based refining gameplay; previously noted by CIG as following the Perseus and Galaxy in RSI's large-ship queue.",
+          "text_fr": "Toujours en attente du raffinage embarqué ; précédemment annoncé par CIG après le Perseus et le Galaxy dans la file des grands vaisseaux RSI."
+        },
+        {
+          "date": "2023-11-23",
+          "text": "Concept revealed during IAE 2953 as RSI's heavy mining and refining vessel.",
+          "text_fr": "Concept révélé pendant l'IAE 2953 comme le vaisseau lourd de minage et de raffinage de RSI."
+        }
+      ]
     },
     "zeus-mk-ii-mr": {
       "name": "Zeus Mk II MR",
@@ -536,7 +659,18 @@
       "current_price_date": "2023-10-21",
       "blocker": "Bounty Hunting V2",
       "blocker_cause": "Ship will only release with Bounty Hunter Gameplay V2",
-      "news": []
+      "news": [
+        {
+          "date": "2026-11-16",
+          "text": "Remains in concept awaiting Bounty Hunting V2 (including prisoner pod detention mechanics).",
+          "text_fr": "Reste en concept en attente du gameplay Chasseur de Primes V2 (dont les mécaniques de capsules de prisonniers)."
+        },
+        {
+          "date": "2023-10-21",
+          "text": "Concept revealed at CitizenCon 2953 as the security/interdiction variant featuring an EMP and quantum dampener.",
+          "text_fr": "Concept révélé à la CitizenCon 2953 comme la variante sécurité/interdiction équipée d'un EMP et d'un quantum dampener."
+        }
+      ]
     },
     "zeus-mk-ii-st": {
       "name": "Zeus Mk II ST",
@@ -552,7 +686,13 @@
       "current_price_date": "",
       "blocker": "",
       "blocker_cause": "",
-      "news": []
+      "news": [
+        {
+          "date": "2023-10-21",
+          "text": "Referenced alongside the Zeus Mk II lineup reveal at CitizenCon 2953; not yet sold on the pledge store.",
+          "text_fr": "Mentionné avec la révélation de la gamme Zeus Mk II à la CitizenCon 2953 ; pas encore mis en vente sur le pledge store."
+        }
+      ]
     },
     "csv-fm": {
       "name": "CSV-FM",
@@ -568,7 +708,13 @@
       "current_price_date": "",
       "blocker": "Base Building",
       "blocker_cause": "Vehicle will only release with Base Building",
-      "news": []
+      "news": [
+        {
+          "date": "2024-10-19",
+          "text": "Shown during CitizenCon 2954 as the base-building variant of the Argo CSV utility vehicle.",
+          "text_fr": "Montré à la CitizenCon 2954 comme la variante de construction de base (base building) du véhicule utilitaire Argo CSV."
+        }
+      ]
     },
     "forge": {
       "name": "Forge",
