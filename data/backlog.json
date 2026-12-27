@@ -122,10 +122,10 @@
       "current_price_usd": "",
       "current_price_credit": "350",
       "current_price_date": "2015-11-20",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Repair Drones",
+      "blocker_fr": "Drones de réparation",
+      "blocker_cause": "Needs repair drones to be functionnal",
+      "blocker_cause_fr": "Nécessite des drones de réparation fonctionnels",
       "news": [
         {
           "date": "2026-05-29",
@@ -182,10 +182,10 @@
       "current_price_usd": "",
       "current_price_credit": "400",
       "current_price_date": "2015-06-26",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Passenger Transport",
+      "blocker_fr": "Transport de passagers",
+      "blocker_cause": "Needs NPC and Player Transport Gameplay support",
+      "blocker_cause_fr": "Nécessite le gameplay de transport de PNJ et de joueurs",
       "news": [
         {
           "date": "2026-05-29",
@@ -212,15 +212,15 @@
       "current_price_usd": "",
       "current_price_credit": "550",
       "current_price_date": "2023-11-23",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Too much cargo",
+      "blocker_fr": "Trop de cargo",
+      "blocker_cause": "Too much cargo, will break current SC economy",
+      "blocker_cause_fr": "Trop de cargo, casserait l'économie actuelle de Star Citizen",
       "news": [
         {
           "date": "2025-11-27",
-          "text": "During the episode of Star Citizen Live: Lots of Ship Talk, it was revealed that the cargo capacity of the larger Hull series of ships has been re-evaluated to reflect a more realistic gameplay experience, as the initial figures suggested that loading and unloading these ships would be excessively time-consuming.",
-          "text_fr": "Pendant le Star Citizen Live « Lots of Ship Talk », il a été révélé que la capacité de cargo des grands vaisseaux de la série Hull avait été réévaluée pour une expérience de jeu plus réaliste, car les chiffres initiaux rendaient le chargement et le déchargement excessivement longs."
+          "text": "During the episode of Star Citizen Live: Lots of Ship Talk, it was revealed that the cargo capacity of the larger hull series of ships has been re-evaluated to reflect a more realistic gameplay experience, as the initial figures suggested that loading and unloading these ships would be excessively t",
+          "text_fr": "Pendant le Star Citizen Live « Lots of Ship Talk », il a été révélé que la capacité de cargo des grands vaisseaux de la série Hull avait été réévaluée pour une expérience de jeu plus réaliste, car les chiffres initiaux rendaient le chargement et le déchargement excessivement longs"
         },
         {
           "date": "2015-05-11",
@@ -247,15 +247,15 @@
       "current_price_usd": "675",
       "current_price_credit": "750",
       "current_price_date": "2020-11-26",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Too much cargo",
+      "blocker_fr": "Trop de cargo",
+      "blocker_cause": "Too much cargo, will break current SC economy",
+      "blocker_cause_fr": "Trop de cargo, casserait l'économie actuelle de Star Citizen",
       "news": [
         {
           "date": "2025-11-27",
-          "text": "During the episode of Star Citizen Live: Lots of Ship Talk, it was revealed that the cargo capacity of the larger Hull series of ships has been re-evaluated to reflect a more realistic gameplay experience, as the initial figures suggested that loading and unloading these ships would be excessively time-consuming.",
-          "text_fr": "Pendant le Star Citizen Live « Lots of Ship Talk », il a été révélé que la capacité de cargo des grands vaisseaux de la série Hull avait été réévaluée pour une expérience de jeu plus réaliste, car les chiffres initiaux rendaient le chargement et le déchargement excessivement longs."
+          "text": "During the episode of Star Citizen Live: Lots of Ship Talk, it was revealed that the cargo capacity of the larger hull series of ships has been re-evaluated to reflect a more realistic gameplay experience, as the initial figures suggested that loading and unloading these ships would be excessively t",
+          "text_fr": "Pendant le Star Citizen Live « Lots of Ship Talk », il a été révélé que la capacité de cargo des grands vaisseaux de la série Hull avait été réévaluée pour une expérience de jeu plus réaliste, car les chiffres initiaux rendaient le chargement et le déchargement excessivement longs"
         },
         {
           "date": "2015-05-11",
@@ -282,10 +282,10 @@
       "current_price_usd": "1700",
       "current_price_credit": "2000",
       "current_price_date": "2019-11-25",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Player Trading",
+      "blocker_fr": "Commerce entre joueurs",
+      "blocker_cause": "Needs the base Kraken done + Player Trading gameplay",
+      "blocker_cause_fr": "Nécessite le Kraken de base terminé + le gameplay de commerce entre joueurs (Player Trading)",
       "news": [
         {
           "date": "2026-11-23",
@@ -312,10 +312,10 @@
       "current_price_usd": "1400",
       "current_price_credit": "1650",
       "current_price_date": "2018-10-10",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Too big",
+      "blocker_fr": "Trop grand",
+      "blocker_cause": "Dev team needed to create a larger Drake assets library, they announced they will make the Ironclad before the Kraken, to create a larger asset library in the process, which should help the Kraken's dev",
+      "blocker_cause_fr": "L'équipe devait créer une bibliothèque d'assets Drake plus vaste ; ils ont annoncé faire l'Ironclad avant le Kraken pour étoffer cette bibliothèque et faciliter son développement",
       "news": [
         {
           "date": "2026-11-01",
@@ -329,8 +329,8 @@
         },
         {
           "date": "2026-09-01",
-          "text": "The exterior progressed with panel work, material break up, and detailing. On the interior, the bridge progressed toward final and, alongside the hangar, is setting the visual standard of the rest of the ship. Strike teams are being used to close out individual areas as the ship moves through the LOD0 phase.",
-          "text_fr": "L'extérieur a progressé : panneaux, découpe des matériaux et détails. À l'intérieur, la passerelle approche de sa version finale et, avec le hangar, fixe le niveau visuel du reste du vaisseau. Des équipes dédiées finalisent zone par zone à mesure que le vaisseau avance dans la phase LOD0."
+          "text": "The exterior progressed with panel work, material break up, and detailing. On the interior, the bridge progressed toward final and, alongside the hangar, is setting the visual standard of the rest of the ship. Strike teams are being used to close out individual areas as the ship moves through the LO",
+          "text_fr": "L'extérieur a progressé : panneaux, découpe des matériaux et détails. À l'intérieur, la passerelle approche de sa version finale et, avec le hangar, fixe le niveau visuel du reste du vaisseau. Des équipes dédiées finalisent zone par zone à mesure que le vaisseau avance dans la phase LO"
         }
       ]
     },
@@ -347,10 +347,10 @@
       "current_price_usd": "185",
       "current_price_credit": "200",
       "current_price_date": "2020-05-26",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Repair Drones",
+      "blocker_fr": "Drones de réparation",
+      "blocker_cause": "Needs repair drones to be functionnal",
+      "blocker_cause_fr": "Nécessite des drones de réparation fonctionnels",
       "news": [
         {
           "date": "2026-05-29",
@@ -377,10 +377,10 @@
       "current_price_usd": "675",
       "current_price_credit": "725",
       "current_price_date": "2022-05-24",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Mine Laying",
+      "blocker_fr": "Pose de mines",
+      "blocker_cause": "Needs mine laying, sweeping, drone gameplay",
+      "blocker_cause_fr": "Nécessite la pose de mines, le déminage et le gameplay de drones",
       "news": [
         {
           "date": "2026-11-23",
@@ -407,10 +407,10 @@
       "current_price_usd": "30",
       "current_price_credit": "35",
       "current_price_date": "2019-05-10",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Nothing",
+      "blocker_fr": "Rien",
+      "blocker_cause": "They don't want to work on it",
+      "blocker_cause_fr": "Ils ne veulent pas travailler dessus",
       "news": [
         {
           "date": "2019-05-10",
@@ -432,10 +432,10 @@
       "current_price_usd": "30",
       "current_price_credit": "35",
       "current_price_date": "2019-05-10",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Nothing",
+      "blocker_fr": "Rien",
+      "blocker_cause": "They don't want to work on it",
+      "blocker_cause_fr": "Ils ne veulent pas travailler dessus",
       "news": [
         {
           "date": "2019-05-10",
@@ -457,10 +457,10 @@
       "current_price_usd": "35",
       "current_price_credit": "40",
       "current_price_date": "2019-05-10",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Nothing",
+      "blocker_fr": "Rien",
+      "blocker_cause": "They don't want to work on it",
+      "blocker_cause_fr": "Ils ne veulent pas travailler dessus",
       "news": [
         {
           "date": "2019-05-10",
@@ -482,15 +482,15 @@
       "current_price_usd": "55",
       "current_price_credit": "60",
       "current_price_date": "2020-06-07",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Nothing",
+      "blocker_fr": "Rien",
+      "blocker_cause": "They don't want to work on it",
+      "blocker_cause_fr": "Ils ne veulent pas travailler dessus",
       "news": [
         {
           "date": "2025-08-21",
-          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and because it would make Origin the first fully completed manufacturer lineup.",
-          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée."
+          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and that it would make Origin the first fully completed manufacturer lineup. Jared Hucka",
+          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée. Jared Hucka"
         },
         {
           "date": "2023-05-26",
@@ -517,15 +517,15 @@
       "current_price_usd": "60",
       "current_price_credit": "65",
       "current_price_date": "2020-06-07",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Nothing",
+      "blocker_fr": "Rien",
+      "blocker_cause": "They don't want to work on it",
+      "blocker_cause_fr": "Ils ne veulent pas travailler dessus",
       "news": [
         {
           "date": "2025-08-21",
-          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and because it would make Origin the first fully completed manufacturer lineup.",
-          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée."
+          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and that it would make Origin the first fully completed manufacturer lineup. Jared Hucka",
+          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée. Jared Hucka"
         },
         {
           "date": "2023-05-26",
@@ -552,15 +552,15 @@
       "current_price_usd": "55",
       "current_price_credit": "60",
       "current_price_date": "2020-06-07",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Nothing",
+      "blocker_fr": "Rien",
+      "blocker_cause": "They don't want to work on it",
+      "blocker_cause_fr": "Ils ne veulent pas travailler dessus",
       "news": [
         {
           "date": "2025-08-21",
-          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and because it would make Origin the first fully completed manufacturer lineup.",
-          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée."
+          "text": "During the Star Citizen Live Ship Showdown Q&A, John Crewe explained that the G12 was often put on the Vehicle Pipeline schedule only for it to be pushed back. They wish to get it done due to its strong concept, and that it would make Origin the first fully completed manufacturer lineup. Jared Hucka",
+          "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée. Jared Hucka"
         },
         {
           "date": "2023-05-26",
@@ -587,10 +587,10 @@
       "current_price_usd": "625",
       "current_price_credit": "700",
       "current_price_date": "2021-11-26",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Refining",
+      "blocker_fr": "Raffinage",
+      "blocker_cause": "Ship will only release with Ship Refining Gameplay",
+      "blocker_cause_fr": "Le vaisseau ne sortira qu'avec le gameplay de raffinage embarqué",
       "news": [
         {
           "date": "2026-11-16",
@@ -617,10 +617,10 @@
       "current_price_usd": "135",
       "current_price_credit": "150",
       "current_price_date": "2022-10-08",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Passenger Transport",
+      "blocker_fr": "Transport de passagers",
+      "blocker_cause": "Needs NPC and Player Transport Gameplay support",
+      "blocker_cause_fr": "Nécessite le gameplay de transport de PNJ et de joueurs",
       "news": [
         {
           "date": "2022-10-08",
@@ -862,10 +862,10 @@
       "current_price_usd": "",
       "current_price_credit": "",
       "current_price_date": "",
-      "blocker": "",
-      "blocker_fr": "",
-      "blocker_cause": "",
-      "blocker_cause_fr": "",
+      "blocker": "Too big",
+      "blocker_fr": "Trop grand",
+      "blocker_cause": "Way too large ship to be done in a reasonable amount of time",
+      "blocker_cause_fr": "Vaisseau bien trop grand pour être réalisé dans un délai raisonnable",
       "news": [
         {
           "date": "2026-05-24",
