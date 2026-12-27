@@ -104,14 +104,14 @@ function blRow(e,fr){const s=(typeof ships!=='undefined'?ships:[]).find(x=>x.id=
  const news=T.length?'<ul class="blnews">'+T.map(t=>'<li><time>'+esc(t.date||'')+'</time><p>'+esc((fr&&t.textFr)||t.text||'')+'</p></li>').join('')+'</ul>':'<p class="small">'+esc(fr?'Pas encore de nouvelles.':'No news yet.')+'</p>';
  return '<div class="blrow"><button type="button" class="blcard" data-blship="'+esc(s.id)+'"><div class="pic">'+(typeof pic==='function'?pic(s):'')+'</div>'+(typeof mfrOf==='function'&&mfrOf(s)?'<div class="mk">'+mlgS(s)+'</div>':'')+'<div class="nm">'+esc(s.name)+'</div></button>'+
   '<div class="blinfo"><div class="blf"><h5>'+esc(fr?'Date de sortie prévue':'Scheduled release date')+'</h5><p><b>'+esc(rel)+'</b></p></div><div class="blf"><h5>'+esc(fr?'En concept depuis':'In concept since')+'</h5><p>'+sinceH+'</p></div><div class="blf bln"><h5>'+esc(fr?'Dernières nouvelles':'Latest news')+'</h5>'+news+'</div></div></div>'}
-function renderBL(){const el=document.getElementById('backlog');if(!el)return;const fr=lang==='fr';
+function renderBL(){const el=document.getElementById('backlog');if(!el)return;const OPEN=new Set([...el.querySelectorAll('details.blcat[open]')].map(d=>d.dataset.k));const fr=lang==='fr';
  const ML=(m)=>{const [y,mo]=m.split('-').map(Number);return new Date(y,mo-1,1).toLocaleDateString(fr?'fr-FR':'en-GB',{month:'long',year:'numeric'}).replace(/^./,c=>c.toUpperCase())};
  const SL={indev:['In Dev','En dev'],anticipated:['Anticipated','Sortie prévue'],paused:['Dev Paused','Dev en pause'],unreleased:['In Concept','En concept'],v10:['1.0 ship','Vaisseau 1.0']};
  const SC={indev:'var(--dev)',anticipated:'var(--ant)',paused:'var(--pau)',unreleased:'var(--con)',v10:'var(--v10)'};
- const ORD=['indev','anticipated','v10','paused','unreleased'];
+ const ORD=['indev','paused','unreleased'];
  el.innerHTML='<div class="blh"><h2>'+esc(fr?'Suivi du backlog':'Backlog tracker')+'</h2><p class="small">'+esc(fr?'Chaque mois, l’image des vaisseaux annoncés mais pas encore sortis (sans les vaisseaux Squadron 42).':'Every month, a picture of the ships that are announced but not released yet (no Squadron 42 ships).')+'</p></div>'+
- BACKLOG.slice().sort((a,b)=>b.m.localeCompare(a.m)).map((b,bi)=>{const L=b.ships.slice().sort((a,c)=>ORD.indexOf(a.st)-ORD.indexOf(c.st)||(a.y||0)-(c.y||0)||a.name.localeCompare(c.name));
-  const groups=ORD.filter(k=>L.some(s=>s.st===k)).map(k=>{const G=L.filter(s=>s.st===k);return '<details class="blcat" style="--bc:'+SC[k]+'"><summary><i></i><span>'+esc(SL[k][fr?1:0])+'</span><b>'+G.length+'</b><em class="blarr" aria-hidden="true"></em></summary><div class="blrows">'+G.map(e=>blRow(e,fr)).join('')+'</div></details>'}).join('');
+ BACKLOG.slice().sort((a,b)=>b.m.localeCompare(a.m)).map((b,bi)=>{const L=b.ships.map(e=>({...e,st:(e.st==='anticipated'||e.st==='v10')?'unreleased':e.st})).sort((a,c)=>ORD.indexOf(a.st)-ORD.indexOf(c.st)||(a.y||0)-(c.y||0)||a.name.localeCompare(c.name));
+  const groups=ORD.filter(k=>L.some(s=>s.st===k)).map(k=>{const G=L.filter(s=>s.st===k);return '<details class="blcat" data-k="'+b.m+k+'"'+(OPEN.has(b.m+k)?' open':'')+' style="--bc:'+SC[k]+'"><summary><i></i><span>'+esc(SL[k][fr?1:0])+'</span><b>'+G.length+'</b><em class="blarr" aria-hidden="true"></em></summary><div class="blrows">'+G.map(e=>blRow(e,fr)).join('')+'</div></details>'}).join('');
   return '<section class="blm"><div class="blmh"><h3>'+esc(ML(b.m))+'</h3><span class="small">'+L.length+' '+esc(fr?'vaisseaux non sortis':'ships not released')+'</span><a class="btn bldl" href="'+esc(b.full)+'" download="Star Citizen\'s Ship Backlog Tracker - '+esc(ML(b.m))+'.png">⭳ '+esc(fr?'Télécharger l’original':'Download original')+' ('+b.w+'×'+b.h+')</a></div>'+
    '<a class="blimg" href="'+esc(b.full)+'" target="_blank" rel="noopener"><img loading="'+(bi?'lazy':'eager')+'" src="'+esc(b.hd)+'" alt="'+esc((fr?'Suivi du backlog – ':'Backlog tracker – ')+ML(b.m))+'"></a><div class="blgs">'+groups+'</div></section>'}).join('')}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-blship]');if(!b)return;const s=(typeof ships!=='undefined'?ships:[]).find(x=>x.id===b.dataset.blship);if(s)openView(s)});
@@ -152,7 +152,7 @@ let noTL=false;try{noTL=localStorage.getItem('sct-notl')==='1'}catch{}
 let showMf=false,showVa=false;try{showMf=localStorage.getItem('sct-mf')==='1';showVa=localStorage.getItem('sct-va')==='1'}catch{}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#mftog,#vatog');if(!t)return;if(t.id==='mftog')showMf=!showMf;else showVa=!showVa;try{localStorage.setItem('sct-mf',showMf?'1':'0');localStorage.setItem('sct-va',showVa?'1':'0')}catch{}render()});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tltog')){noTL=!noTL;try{localStorage.setItem('sct-notl',noTL?'1':'0')}catch{}render()}});
-function render(){
+function render(){try{if(typeof view!=='undefined'&&view==='bl')setTimeout(renderBL,0)}catch{}
   if(noSq&&filter==='sq42')filter='all';document.body.classList.toggle('nosq',noSq);
   if(!showVa&&mf&&Object.values(EDK).includes(mf))mf='';
   const ships=allShips().filter(s=>!s.pipeOnly&&!(noSq&&stOf(s)==='sq42')&&(showVa||!s.edition));
