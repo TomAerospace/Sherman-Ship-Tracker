@@ -990,6 +990,8 @@ $('idlg').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('sct-lang',lang)}catch{};applyLang();render();if(view==='bl')renderBL();if($('dlg').open&&editing!==undefined){const s=editing;if(s){$('dt').textContent=tr($('save').hidden?'details':'edit');renderWiki(s)}}}));
 applyLang();
 if(hasSnap){ships=snap.ships.map(s=>({...s,year:Number(s.year)||0}));render()}
+function applyInfo(j){if(!j||!j.ships)return;for(const s of ships){const e=j.ships[s.id];if(!e)continue;const w=Object.assign({},e.wiki_extra||{});if(e.wiki_url)w.url=e.wiki_url;if(e.current_price&&Object.keys(e.current_price).length)w.current=e.current_price;if(Array.isArray(e.price_history))w.prices=e.price_history;if(Array.isArray(e.timeline))w.timeline=e.timeline.map(t=>({date:t.date||'',text:t.text||'',textFr:t.text_fr||''}));s.wiki=w;if(e.specs&&Object.keys(e.specs).length)s.specs=e.specs;if(e.ingame&&Object.keys(e.ingame).length)s.ingame=e.ingame}}
+if(hasSnap)fetch('data/ships_info.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{applyInfo(j);render();try{if($('vw').open&&vcur){vcur=ships.find(x=>x.id===vcur.id)||vcur;renderView()}}catch{}}).catch(()=>{});
 roKey='updated';roArg=snap&&snap.at||'';applyLang();$('imgctl').hidden=true;
 if(!hasSnap)$('list').innerHTML='<p class="note">No ships yet.</p>';
 }
