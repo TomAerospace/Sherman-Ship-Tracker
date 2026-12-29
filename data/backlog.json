@@ -6,7 +6,101 @@
     "sold: true or false. Prices are numbers without $, e.g. '250'. usd = cash only (warbond), credit = store credit (standalone). Dates are YYYY-MM-DD.",
     "blocker / blocker_fr: the feature or issue blocking the ship (English / French). blocker_cause / blocker_cause_fr: one or two lines explaining why. Leave empty to hide.",
     "news: the 'Latest news' shown on the page, newest first. Each item has date (YYYY-MM-DD), text (English) and text_fr (French, optional). Add, remove or edit items freely. Empty list = the ship's development history is used.",
+    "months: one entry per month, the newest is shown first and the others go under 'Previous months'. month is YYYY-MM. total and released are numbers, the site works out 'not released' and the percentages. image is the picture shown, original is the file to download (leave image empty to use the original for both). ships lists the ship ids in each category: in_dev, paused, concept.",
+    "New month: upload the picture to assets/img/backlog/ (for example 2027-01.png), then fill in total and released and update the ships lists. While total is 0 the month shows as 'Coming soon'. Once it is filled in, it becomes the main month and the one before moves to 'Previous months'.",
     "Edit this file on GitHub (data/backlog.json, pencil icon), commit, and the site picks it up in a minute or two."
+  ],
+  "months": [
+    {
+      "month": "2027-01",
+      "total": 0,
+      "released": 0,
+      "image": "",
+      "original": "assets/img/backlog/2027-01.png",
+      "original_size": "",
+      "ships": {
+        "in_dev": [
+          "merchantman",
+          "kraken"
+        ],
+        "paused": [
+          "pioneer",
+          "legionnaire"
+        ],
+        "concept": [
+          "orion",
+          "crucible",
+          "endeavor",
+          "genesis-starliner",
+          "hull-d",
+          "hull-e",
+          "kraken-privateer",
+          "vulcan",
+          "nautilus",
+          "ranger-cv",
+          "ranger-rc",
+          "ranger-tr",
+          "g12",
+          "g12a",
+          "g12r",
+          "odyssey",
+          "e1-spirit",
+          "expanse",
+          "arrastra",
+          "zeus-mk-ii-mr",
+          "zeus-mk-ii-st",
+          "csv-fm",
+          "forge",
+          "starlancer-bld",
+          "battlecruiser"
+        ]
+      }
+    },
+    {
+      "month": "2026-12",
+      "total": 276,
+      "released": 243,
+      "image": "assets/img/backlog/2026-12-hd.webp",
+      "original": "assets/img/backlog/2026-12.png",
+      "original_size": "8452×4978",
+      "ships": {
+        "in_dev": [
+          "merchantman",
+          "kraken"
+        ],
+        "paused": [
+          "pioneer",
+          "legionnaire"
+        ],
+        "concept": [
+          "orion",
+          "crucible",
+          "endeavor",
+          "genesis-starliner",
+          "hull-d",
+          "hull-e",
+          "kraken-privateer",
+          "vulcan",
+          "nautilus",
+          "ranger-cv",
+          "ranger-rc",
+          "ranger-tr",
+          "g12",
+          "g12a",
+          "g12r",
+          "odyssey",
+          "e1-spirit",
+          "expanse",
+          "arrastra",
+          "zeus-mk-ii-mr",
+          "zeus-mk-ii-st",
+          "csv-fm",
+          "forge",
+          "starlancer-bld",
+          "battlecruiser"
+        ]
+      }
+    }
   ],
   "ships": {
     "orion": {
