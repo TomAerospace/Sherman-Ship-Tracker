@@ -711,3 +711,4 @@ body .card.gold:hover .eta.ry,body .card.gold:focus-visible .eta.ry,body.goldf .
 @media(max-width:1100px){#fpanel .fchips,#fpanel .mtogs{position:relative}#fpanel .fchip[data-tip],#fpanel .mtogs>[data-tip]{position:static}#fpanel [data-tip]::after{max-width:min(340px,100%)!important;box-sizing:border-box}}
 
 :root{--lore:#f472b6}.d-lore{background:var(--lore)}.eta.lo{color:var(--lore)}body .card.lore{--c:var(--lore)}
+.qn{margin:0 0 14px;font:600 16px Inter,sans-serif;color:var(--acc)}

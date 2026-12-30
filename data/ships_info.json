@@ -12542,7 +12542,8 @@
         "mass": "13,526,320 kg",
         "size": "Large",
         "type": "Spacecraft",
-        "width": "72 m"
+        "width": "72 m",
+        "role": "Mine layer"
       },
       "current_price": {
         "availability": "Time-limited sales",
@@ -12586,7 +12587,8 @@
         "mass": "13,526,320 kg",
         "size": "Large",
         "type": "Spacecraft",
-        "width": "72 m"
+        "width": "72 m",
+        "role": "Mine layer"
       },
       "current_price": {
         "availability": "Time-limited sales",

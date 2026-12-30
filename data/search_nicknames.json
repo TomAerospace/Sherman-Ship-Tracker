@@ -1,8 +1,11 @@
 {
-  "_how_to": "Nicknames that work in the search bar. Left = a word from the ship's name, right = its nicknames. Every ship with that word in its name will be found.",
+  "_how_to": "Nicknames that work in the search bar. Left = a word from the ship's name, right = its nicknames. Every ship with that word in its name will be found. The roles part works the same way: left = the role, right = other words people may type for it.",
   "nicknames": {
     "Merchantman": ["BMM"],
     "Constellation": ["Connie", "Conie"],
     "Cutlass": ["Cutty"]
+  },
+  "roles": {
+    "Mine layer": ["Minelayer", "Mine laying", "Minelaying"]
   }
 }
