@@ -13017,7 +13017,7 @@
         "patch": ""
       },
       "specs": {
-        "career": "Multi-role",
+        "career": "Industrial",
         "cargo": "1,000 SCU",
         "crew": "4–8",
         "height": "53 m",
@@ -13025,7 +13025,8 @@
         "mass": "35,600,000 kg",
         "size": "Capital",
         "type": "Spacecraft",
-        "width": "133 m"
+        "width": "133 m",
+        "role": "Base building"
       },
       "current_price": {
         "availability": "Quantity-limited sales",
