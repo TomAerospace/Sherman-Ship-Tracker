@@ -709,3 +709,5 @@ body .card.gold:hover .eta.ry,body .card.gold:focus-visible .eta.ry,body.goldf .
 #fpanel #goldtog{min-height:46px;padding:0 14px;gap:8px;border-radius:10px;background:#070c12;font-size:15.5px;font-weight:600;flex:none}#fpanel #goldtog[aria-pressed=true]{background:#f7c9481f}#fpanel #goldtog i{font-size:17px}
 #fpanel [data-tip]::after{font:500 15px/1.45 Inter,sans-serif!important;max-width:340px!important}
 @media(max-width:1100px){#fpanel .fchips,#fpanel .mtogs{position:relative}#fpanel .fchip[data-tip],#fpanel .mtogs>[data-tip]{position:static}#fpanel [data-tip]::after{max-width:min(340px,100%)!important;box-sizing:border-box}}
+
+:root{--lore:#f472b6}.d-lore{background:var(--lore)}.eta.lo{color:var(--lore)}body .card.lore{--c:var(--lore)}

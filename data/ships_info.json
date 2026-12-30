@@ -800,6 +800,25 @@
       ],
       "ingame": {}
     },
+    "lore-anax": {
+      "name": "Anax",
+      "wiki_url": "https://starcitizen.tools/Anax",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Industrial",
+        "role": "Salvage"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
     "apollo-medivac": {
       "name": "Apollo Medivac",
       "wiki_url": "https://starcitizen.tools/Apollo_Medivac",
@@ -2393,6 +2412,27 @@
       "timeline": [],
       "ingame": {}
     },
+    "lore-bearcat": {
+      "name": "Bearcat",
+      "wiki_url": "https://starcitizen.tools/Bearcat",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Fighter",
+        "size": "Small",
+        "crew": "1"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
     "bengal": {
       "name": "Bengal",
       "wiki_url": "https://starcitizen.tools/Bengal",
@@ -2526,6 +2566,25 @@
       "price_history": [],
       "timeline": [],
       "ingame": {}
+    },
+    "lore-black-widow": {
+      "name": "Black Widow",
+      "wiki_url": "https://starcitizen.tools/Black_Widow",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Fighter"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
     },
     "blade": {
       "name": "Blade",
@@ -5337,6 +5396,42 @@
         "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
       }
     },
+    "lore-devastator": {
+      "name": "Devastator",
+      "wiki_url": "https://starcitizen.tools/Devastator",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
+    "lore-direhawk": {
+      "name": "DireHawk",
+      "wiki_url": "https://starcitizen.tools/DireHawk",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Light fighter"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
     "dragonfly": {
       "name": "Dragonfly",
       "wiki_url": "https://starcitizen.tools/Dragonfly",
@@ -5798,6 +5893,26 @@
         "standalone": "$175",
         "warbond": ""
       },
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
+    "lore-f7a-r": {
+      "name": "F7A-R Hornet Tracker",
+      "wiki_url": "https://starcitizen.tools/F7A-R_Hornet_Tracker",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Pathfinder",
+        "crew": "1"
+      },
+      "current_price": {},
       "price_history": [],
       "timeline": [],
       "ingame": {
@@ -7260,6 +7375,23 @@
           "text_fr": "Pendant le Star Citizen Live « Ship Showdown Q&A », John Crewe a expliqué que le G12 était souvent placé au planning de production des véhicules, puis repoussé. L'équipe veut le terminer pour son concept solide, et parce qu'il ferait d'Origin le premier constructeur à gamme entièrement terminée. Jared Hucka"
         }
       ],
+      "ingame": {
+        "none": true
+      }
+    },
+    "lore-gailforce": {
+      "name": "Gailforce",
+      "wiki_url": "https://starcitizen.tools/Gailforce",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
       "ingame": {
         "none": true
       }
@@ -9392,6 +9524,25 @@
       ],
       "ingame": {}
     },
+    "lore-indefatigable": {
+      "name": "Indefatigable",
+      "wiki_url": "https://starcitizen.tools/Indefatigable",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Battleship"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
     "intrepid": {
       "name": "Intrepid",
       "wiki_url": "https://starcitizen.tools/Intrepid",
@@ -9732,6 +9883,27 @@
       ],
       "ingame": {}
     },
+    "lore-jackal": {
+      "name": "Jackal",
+      "wiki_url": "https://starcitizen.tools/Jackal",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Fighter",
+        "size": "Small",
+        "crew": "2"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
     "javelin": {
       "name": "Javelin",
       "wiki_url": "https://starcitizen.tools/Javelin",
@@ -9790,6 +9962,25 @@
           "text_fr": "À la CitizenCon 2023, CIG a annoncé que les propriétaires recevraient le Javelin après la sortie de Squadron 42."
         }
       ],
+      "ingame": {
+        "none": true
+      }
+    },
+    "lore-jupiter": {
+      "name": "Jupiter",
+      "wiki_url": "https://starcitizen.tools/Jupiter_(ship)",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Transport",
+        "role": "Carrier"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
       "ingame": {
         "none": true
       }
@@ -10049,6 +10240,27 @@
         "standalone": "$2,000",
         "warbond": "$1,700"
       },
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
+    "lore-kuail-kaltu": {
+      "name": "Kuail Kal'tu",
+      "wiki_url": "https://starcitizen.tools/Kuail_Kal%27tu",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Light fighter",
+        "size": "Small",
+        "crew": "1"
+      },
+      "current_price": {},
       "price_history": [],
       "timeline": [],
       "ingame": {
@@ -10438,6 +10650,23 @@
       "price_history": [],
       "timeline": [],
       "ingame": {}
+    },
+    "lore-lobster": {
+      "name": "Lobster",
+      "wiki_url": "https://starcitizen.tools/Lobster",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
     },
     "lynx": {
       "name": "Lynx",
@@ -12749,6 +12978,25 @@
         "none": true
       }
     },
+    "lore-oracle": {
+      "name": "Oracle",
+      "wiki_url": "https://starcitizen.tools/Oracle",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Carrier"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
     "orion": {
       "name": "Orion",
       "wiki_url": "https://starcitizen.tools/Orion",
@@ -12773,6 +13021,41 @@
         "standalone": "$650 (was $325)",
         "warbond": "$575"
       },
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
+    "lore-osprey": {
+      "name": "Osprey",
+      "wiki_url": "https://starcitizen.tools/Osprey",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
+    "lore-ouc": {
+      "name": "OUC",
+      "wiki_url": "https://starcitizen.tools/OUC",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Support"
+      },
+      "current_price": {},
       "price_history": [],
       "timeline": [],
       "ingame": {
@@ -13232,6 +13515,23 @@
         }
       ],
       "ingame": {}
+    },
+    "lore-poby": {
+      "name": "Poby",
+      "wiki_url": "https://starcitizen.tools/Poby",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
     },
     "polaris": {
       "name": "Polaris",
@@ -14397,6 +14697,26 @@
           }
         ],
         "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
+      }
+    },
+    "lore-reaper": {
+      "name": "Reaper",
+      "wiki_url": "https://starcitizen.tools/Reaper_(ship)",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Capital ship",
+        "size": "Capital"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
       }
     },
     "reclaimer": {
@@ -16687,6 +17007,27 @@
       ],
       "ingame": {}
     },
+    "lore-t8a-gladiator": {
+      "name": "T8A Gladiator",
+      "wiki_url": "https://starcitizen.tools/T8A_Gladiator",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Light bomber",
+        "size": "Small",
+        "crew": "1–2"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
     "talon": {
       "name": "Talon",
       "wiki_url": "https://starcitizen.tools/Talon",
@@ -17047,6 +17388,25 @@
       ],
       "ingame": {}
     },
+    "lore-triptaker": {
+      "name": "Triptaker",
+      "wiki_url": "https://starcitizen.tools/Triptaker",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "size": "Medium",
+        "crew": "2"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
     "tylui": {
       "name": "Tylui",
       "wiki_url": "https://starcitizen.tools/Tyilui",
@@ -17080,6 +17440,58 @@
           "date": "2026-06-17",
           "text": "Announced in Alien Week 2956 and became flight ready in Alpha 4.8.2.",
           "text_fr": "Annoncé pendant l'Alien Week 2956 et devenu pilotable en Alpha 4.8.2."
+        }
+      ],
+      "ingame": {
+        "none": true
+      }
+    },
+    "vanduul-capital-ship": {
+      "name": "Unknown Vanduul Capital Ship",
+      "wiki_url": "https://starcitizen.tools/Vanduul_McTyphoonFace",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Capital ship",
+        "size": "Capital"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [
+        {
+          "date": "2024-10-19",
+          "text": "First shown in the Squadron 42 live gameplay reveal at CitizenCon 2954.",
+          "text_fr": "Montré pour la première fois dans la démo de gameplay de Squadron 42 à la CitizenCon 2954."
+        }
+      ],
+      "ingame": {
+        "none": true
+      }
+    },
+    "vanduul-gunboat": {
+      "name": "Unknown Vanduul Gunboat",
+      "wiki_url": "https://starcitizen.tools/Vanduul_Bob",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Gunboat",
+        "size": "Large"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [
+        {
+          "date": "2024-10-19",
+          "text": "First shown in the Squadron 42 live gameplay reveal at CitizenCon 2954.",
+          "text_fr": "Montré pour la première fois dans la démo de gameplay de Squadron 42 à la CitizenCon 2954."
         }
       ],
       "ingame": {
@@ -17676,6 +18088,25 @@
         "none": true
       }
     },
+    "lore-volper": {
+      "name": "Volper",
+      "wiki_url": "https://starcitizen.tools/Volper",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Light bomber"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
+    },
     "vulcan": {
       "name": "Vulcan",
       "wiki_url": "https://starcitizen.tools/Vulcan",
@@ -17834,6 +18265,25 @@
         }
       ],
       "ingame": {}
+    },
+    "lore-wildcat": {
+      "name": "Wildcat",
+      "wiki_url": "https://starcitizen.tools/Wildcat",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Combat",
+        "role": "Fighter"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
     },
     "x1": {
       "name": "X1",
@@ -18031,6 +18481,25 @@
       "price_history": [],
       "timeline": [],
       "ingame": {}
+    },
+    "lore-zeus-mk-i": {
+      "name": "Zeus Mk I",
+      "wiki_url": "https://starcitizen.tools/Zeus",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Exploration",
+        "role": "Short-range explorer"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {
+        "none": true
+      }
     },
     "zeus-mk-ii-cl": {
       "name": "Zeus Mk II CL",
