@@ -182,6 +182,8 @@ const RALIAS={interdictor:'Interdiction',salvaging:'Salvage'};
 const rolesOf=s=>{const r=String((s.specs&&s.specs.role)||'').trim();if(!r)return['?'];return[...new Set(r.split(/\s+\/\s+/).map(x=>{x=x.trim();return RALIAS[x.toLowerCase()]||x.charAt(0).toUpperCase()+x.slice(1)}))]};
 const fMatch=(s,noCat)=>(!goldF||!!goldOf(s))&&(noCat||((!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))));
 document.addEventListener('fpready',()=>render());
+let NICK=[];fetch('data/search_nicknames.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.nicknames){NICK=Object.entries(j.nicknames).map(([w,a])=>[w.toLowerCase(),[].concat(a).map(x=>String(x).toLowerCase()).filter(Boolean)]);if(q)render()}}).catch(()=>{});
+function qMatch(s,x){x=x.trim();const n=(s.name+' '+mfrOf(s)).toLowerCase();if(n.includes(x))return true;const a=NICK.filter(([w])=>n.includes(w)).flatMap(e=>e[1]);if(!a.length)return false;if(a.some(k=>k.includes(x)))return true;const p=x.split(/\s+/);return p.some(t=>a.includes(t))&&p.every(t=>a.includes(t)||n.includes(t))}
 let FTX={};fetch('data/filter_texts.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){FTX=j;render()}}).catch(()=>{});
 const ftip=o=>o?(o[lang]||o.en||''):'';
 function renderFilters(L,pre){if(!$('fbtn'))return;const fr=lang==='fr',T=(a,b)=>fr?b:a,F=L.filter(s=>pre(s)&&fMatch(s,true));
@@ -242,7 +244,7 @@ function render(){try{if(typeof view!=='undefined'&&view==='bl')setTimeout(rende
   const gk=s=>noTL?'all':sortMode==='rel'?(stOf(s)==='released'?(Number(ryOf(s))||'?'):stOf(s)==='sq42'?'sq':'zz'):s.year;
   const years=[...new Set(ships.map(gk))].sort((a,b)=>{const r=v=>typeof v==='number'?v:v==='?'?1e9:v==='sq'?3e9:2e9;return r(a)-r(b)});
   document.querySelectorAll('.sortby button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===sortMode));
-  const pre=s=>(filter==='all'||(filter==='nopic'?!s.img:filter==='unreleased'?stOf(s)!=='released':filter==='concept'?stOf(s)==='unreleased':stOf(s)===filter))&&(!mf||(mf==='?'?!mfrOf(s):EDK[mf]||Object.values(EDK).includes(mf)?edK(s)===mf:mfrOf(s)===mf))&&(!ql||(s.name+' '+mfrOf(s)).toLowerCase().includes(ql));
+  const pre=s=>(filter==='all'||(filter==='nopic'?!s.img:filter==='unreleased'?stOf(s)!=='released':filter==='concept'?stOf(s)==='unreleased':stOf(s)===filter))&&(!mf||(mf==='?'?!mfrOf(s):EDK[mf]||Object.values(EDK).includes(mf)?edK(s)===mf:mfrOf(s)===mf))&&(!ql||qMatch(s,ql));
   renderFilters(ships,pre);
   let html='';
   for(const y of years){
@@ -582,12 +584,12 @@ function pUI(){
 }
 function pExHTML(){const A=allShips();return [...pEx].map(id=>{const s=A.find(x=>x.id===id);return '<button type="button" data-pexr="'+esc(id)+'" title="'+esc(PT('Put back','Remettre'))+'">'+esc(s?s.name:id)+' <b>×</b></button>'}).join('')+(pEx.size>1?'<button type="button" data-pexall="1">'+esc(PT('Put all back','Tout remettre'))+'</button>':'')}
 function pSug(){const q=($('pexq').value||'').trim().toLowerCase();const box=$('psug');if(!q){box.innerHTML='';return}
-  const L=allShips().filter(s=>!s.pipeOnly&&!pEx.has(s.id)&&(String(s.name).toLowerCase().includes(q)||mfrOf(s).toLowerCase().includes(q))).slice(0,8);
+  const L=allShips().filter(s=>!s.pipeOnly&&!pEx.has(s.id)&&qMatch(s,q)).slice(0,8);
   box.innerHTML=L.map(s=>'<button type="button" data-pexa="'+esc(s.id)+'">'+esc(s.name)+'<small>'+esc(mfrOf(s))+(s.year?' · '+esc(s.year):'')+'</small></button>').join('')}
 function pIncHTML(){const A=allShips();return [...pInc].map(id=>{const s=A.find(x=>x.id===id);return '<button type="button" data-pincr="'+esc(id)+'" title="'+esc(PT('Take off','Retirer'))+'">'+esc(s?s.name:id)+' <b>×</b></button>'}).join('')}
 function pSugI(){const q=($('pincq').value||'').trim().toLowerCase();const box=$('psugi');if(!q){box.innerHTML='';return}
   const inL=new Set(pList().map(s=>s.id));
-  const L=allShips().filter(s=>!s.pipeOnly&&!inL.has(s.id)&&(String(s.name).toLowerCase().includes(q)||mfrOf(s).toLowerCase().includes(q))).slice(0,8);
+  const L=allShips().filter(s=>!s.pipeOnly&&!inL.has(s.id)&&qMatch(s,q)).slice(0,8);
   box.innerHTML=L.length?L.map(s=>'<button type="button" data-pinca="'+esc(s.id)+'">'+esc(s.name)+'<small>'+esc(mfrOf(s))+' · '+esc(PO.cats[stOf(s)]?pLabel(stOf(s)):'')+'</small></button>').join(''):'<button type="button" disabled>'+esc(PT('Already on the sheet or not found','Déjà sur la fiche ou introuvable'))+'</button>'}
 function pIncAdd(id){if(!id)return;pEx.delete(id);{const sh=allShips().find(x=>x.id===id);if(sh&&!PO.cats[stOf(sh)]?.on)pInc.add(id)}$('pincq').value='';$('psugi').innerHTML='';$('pinc').innerHTML=pIncHTML();$('pex').innerHTML=pExHTML();$('pincq').focus();pPreview()}
 function pExAdd(id){if(!id)return;pEx.add(id);$('pexq').value='';$('psug').innerHTML='';$('pex').innerHTML=pExHTML();$('pexq').focus();pPreview()}
