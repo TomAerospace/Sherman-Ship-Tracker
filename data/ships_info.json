@@ -2444,7 +2444,10 @@
         "date": "",
         "patch": ""
       },
-      "specs": {},
+      "specs": {
+        "career": "Combat",
+        "role": "Carrier"
+      },
       "current_price": {
         "availability": "Not available for sale"
       },
@@ -2478,7 +2481,10 @@
         "date": "",
         "patch": ""
       },
-      "specs": {},
+      "specs": {
+        "career": "Combat",
+        "role": "Carrier"
+      },
       "current_price": {
         "availability": "Not available for sale"
       },
@@ -2504,6 +2510,22 @@
       "wiki_extra": {
         "role": "Escort carrier (capital)"
       }
+    },
+    "big-guy-mx9idx4x": {
+      "name": "Big Guy",
+      "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "career": "Ground",
+        "role": "Heavy freight"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {}
     },
     "blade": {
       "name": "Blade",
@@ -7134,7 +7156,8 @@
         "max": "45 m/s",
         "size": "Vehicle",
         "type": "Ground vehicle",
-        "width": "5.8 m"
+        "width": "5.8 m",
+        "role": "Anti-air"
       },
       "current_price": {
         "availability": "Time-limited sales",
@@ -10363,6 +10386,22 @@
           "text_fr": "Modèle retravaillé dévoilé lors de la présentation de gameplay en direct de Squadron 42 à la CitizenCon 2954."
         }
       ],
+      "ingame": {}
+    },
+    "little-guy-mx9iddhj": {
+      "name": "Little Guy",
+      "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "career": "Ground",
+        "role": "Passenger"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
       "ingame": {}
     },
     "lynx": {
