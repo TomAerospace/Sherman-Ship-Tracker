@@ -708,8 +708,8 @@
       "name": "A2 Hercules Starlifter",
       "wiki_url": "https://starcitizen.tools/A2_Hercules_Starlifter",
       "gold_standard": {
-        "date": "2021-11",
-        "patch": "3.15.0"
+        "date": "",
+        "patch": ""
       },
       "specs": {
         "career": "Combat",
@@ -1003,8 +1003,8 @@
       "name": "Ares Inferno",
       "wiki_url": "https://starcitizen.tools/Ares_Star_Fighter_Inferno",
       "gold_standard": {
-        "date": "2021-11-18",
-        "patch": "3.15.1"
+        "date": "",
+        "patch": ""
       },
       "specs": {
         "career": "Combat",
@@ -1050,8 +1050,8 @@
       "name": "Ares Ion",
       "wiki_url": "https://starcitizen.tools/Ares_Star_Fighter_Ion",
       "gold_standard": {
-        "date": "2021-11-18",
-        "patch": "3.15.1"
+        "date": "",
+        "patch": ""
       },
       "specs": {
         "career": "Combat",
@@ -2377,6 +2377,22 @@
         "title": "Basher"
       }
     },
+    "greys-battleaxe": {
+      "name": "Battleaxe",
+      "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "career": "Combat",
+        "role": "Stealth fighter"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {}
+    },
     "bengal": {
       "name": "Bengal",
       "wiki_url": "https://starcitizen.tools/Bengal",
@@ -2595,7 +2611,10 @@
         "date": "",
         "patch": ""
       },
-      "specs": {},
+      "specs": {
+        "career": "Multi-role",
+        "role": "Starter"
+      },
       "current_price": {},
       "price_history": [],
       "timeline": [
@@ -2774,8 +2793,8 @@
       "name": "C2 Hercules Starlifter",
       "wiki_url": "https://starcitizen.tools/C2_Hercules_Starlifter",
       "gold_standard": {
-        "date": "2021-05",
-        "patch": "3.13.1"
+        "date": "",
+        "patch": ""
       },
       "specs": {
         "career": "Transport",
@@ -3935,7 +3954,8 @@
       },
       "specs": {
         "type": "Spacecraft",
-        "role": "Expedition"
+        "role": "Expedition",
+        "career": "Exploration"
       },
       "current_price": {},
       "price_history": [],
@@ -3995,7 +4015,8 @@
       },
       "specs": {
         "type": "Spacecraft",
-        "role": "Medium freight"
+        "role": "Medium freight",
+        "career": "Transport"
       },
       "current_price": {},
       "price_history": [],
@@ -4177,10 +4198,11 @@
         "crew": "1",
         "height": "2.81 m",
         "length": "5.44 m",
-        "role": "Ground construction",
+        "role": "Base building",
         "size": "Vehicle",
         "type": "Ground vehicle",
-        "width": "4.13 m"
+        "width": "4.13 m",
+        "career": "Industrial"
       },
       "current_price": {
         "availability": "",
@@ -6182,7 +6204,8 @@
         "crew": "1",
         "role": "Medium fighter",
         "size": "Small",
-        "type": "Spacecraft"
+        "type": "Spacecraft",
+        "career": "Combat"
       },
       "current_price": {},
       "price_history": [],
@@ -8052,7 +8075,10 @@
         "date": "",
         "patch": ""
       },
-      "specs": {},
+      "specs": {
+        "career": "Combat",
+        "role": "Light fighter"
+      },
       "current_price": {},
       "price_history": [],
       "timeline": [
@@ -8426,7 +8452,10 @@
         "date": "",
         "patch": ""
       },
-      "specs": {},
+      "specs": {
+        "career": "Combat",
+        "role": "Anti-air"
+      },
       "current_price": {
         "availability": "Not available for sale",
         "standalone": "$140",
@@ -8443,12 +8472,31 @@
         "date": "",
         "patch": ""
       },
-      "specs": {},
+      "specs": {
+        "career": "Combat",
+        "role": "Anti-air"
+      },
       "current_price": {
         "availability": "Not available for sale",
         "standalone": "$140",
         "warbond": "$120"
       },
+      "price_history": [],
+      "timeline": [],
+      "ingame": {}
+    },
+    "hm6-base-building-mxjemn5t": {
+      "name": "HM6 Base Building",
+      "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "career": "Industrial",
+        "role": "Base building"
+      },
+      "current_price": {},
       "price_history": [],
       "timeline": [],
       "ingame": {}
@@ -10391,8 +10439,8 @@
       "name": "M2 Hercules Starlifter",
       "wiki_url": "https://starcitizen.tools/M2_Hercules_Starlifter",
       "gold_standard": {
-        "date": "2021-05",
-        "patch": "3.13.1"
+        "date": "",
+        "patch": ""
       },
       "specs": {
         "career": "Combat",
@@ -15954,10 +16002,11 @@
         "cargo": "128 SCU",
         "height": "16 m",
         "length": "83 m",
-        "role": "Construction",
+        "role": "Base building",
         "size": "Large",
         "type": "Spacecraft",
-        "width": "52 m"
+        "width": "52 m",
+        "career": "Industrial"
       },
       "current_price": {
         "availability": "",
@@ -16652,6 +16701,22 @@
         ],
         "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
       }
+    },
+    "greys-terminator": {
+      "name": "Terminator",
+      "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "career": "Combat",
+        "role": "Modular gunship"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {}
     },
     "terrapin": {
       "name": "Terrapin",
