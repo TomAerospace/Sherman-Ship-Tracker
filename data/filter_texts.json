@@ -1,0 +1,49 @@
+{
+  "_how_to": "Texts shown when you hover a filter button. Edit the text between the quotes: en = English, fr = French. Leave it empty (\"\") to show nothing.",
+  "gold_standard": {
+    "en": "Ships already in-game that have received a Gold Standard pass, making sure they're up to current game standards.",
+    "fr": "Vaisseaux déjà en jeu qui ont reçu un passage Gold Standard, pour être au niveau des standards actuels du jeu."
+  },
+  "categories": {
+    "All": {
+      "en": "Ships and vehicles from every category.",
+      "fr": "Vaisseaux et véhicules de toutes les catégories."
+    },
+    "Combat": {
+      "en": "Ships and vehicles made to fight, from small fighters and bombers to gunships and large warships.",
+      "fr": "Vaisseaux et véhicules faits pour le combat, des petits chasseurs et bombardiers aux gunships et grands vaisseaux de guerre."
+    },
+    "Transport": {
+      "en": "Ships made to move cargo, passengers or data from one place to another.",
+      "fr": "Vaisseaux faits pour transporter du cargo, des passagers ou des données."
+    },
+    "Ground": {
+      "en": "Vehicles that drive on the ground, from small rovers and bikes to tanks.",
+      "fr": "Véhicules qui roulent au sol, des petits rovers et motos aux tanks."
+    },
+    "Exploration": {
+      "en": "Ships made for long trips and finding new places, plus touring ships made to travel in comfort.",
+      "fr": "Vaisseaux faits pour les longs voyages et la découverte, ainsi que les vaisseaux de tourisme pour voyager confortablement."
+    },
+    "Industrial": {
+      "en": "Ships and vehicles that gather resources or build things: mining, salvage, refining and base building.",
+      "fr": "Vaisseaux et véhicules qui récoltent des ressources ou construisent : minage, salvage, raffinage et construction de bases."
+    },
+    "Competition": {
+      "en": "Ships made for racing and competitions.",
+      "fr": "Vaisseaux faits pour la course et la compétition."
+    },
+    "Multi-role": {
+      "en": "Ships that can do several jobs, like carrying some cargo and fighting. Many starter ships are here.",
+      "fr": "Vaisseaux capables de plusieurs métiers, comme transporter un peu de cargo et combattre. Beaucoup de vaisseaux de départ sont ici."
+    },
+    "Support": {
+      "en": "Ships that help other players, with medical care, refueling or recovery.",
+      "fr": "Vaisseaux qui aident les autres joueurs : soins médicaux, ravitaillement ou récupération."
+    },
+    "Not specified": {
+      "en": "Ships with no known category yet.",
+      "fr": "Vaisseaux dont la catégorie n'est pas encore connue."
+    }
+  }
+}

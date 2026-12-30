@@ -182,6 +182,8 @@ const RALIAS={interdictor:'Interdiction',salvaging:'Salvage'};
 const rolesOf=s=>{const r=String((s.specs&&s.specs.role)||'').trim();if(!r)return['?'];return[...new Set(r.split(/\s+\/\s+/).map(x=>{x=x.trim();return RALIAS[x.toLowerCase()]||x.charAt(0).toUpperCase()+x.slice(1)}))]};
 const fMatch=(s,noCat)=>(!goldF||!!goldOf(s))&&(noCat||((!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))));
 document.addEventListener('fpready',()=>render());
+let FTX={};fetch('data/filter_texts.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j){FTX=j;render()}}).catch(()=>{});
+const ftip=o=>o?(o[lang]||o.en||''):'';
 function renderFilters(L,pre){if(!$('fbtn'))return;const fr=lang==='fr',T=(a,b)=>fr?b:a,F=L.filter(s=>pre(s)&&fMatch(s,true));
   const cc={},rc={};F.forEach(s=>{const c=catOf(s);cc[c]=(cc[c]||0)+1;if(cat&&c===cat)rolesOf(s).forEach(r=>rc[r]=(rc[r]||0)+1)});if(cat&&!cc[cat])cc[cat]=0;roles.forEach(r=>{if(!rc[r])rc[r]=0});
   const unk=T('Not specified','Non précisé'),btn=(a,v,n,c,on)=>'<button type="button" class="fchip" '+a+'="'+esc(v)+'" aria-pressed="'+on+'">'+esc(n)+(c===null?'':'<b>'+c+'</b>')+'</button>';
@@ -191,6 +193,7 @@ function renderFilters(L,pre){if(!$('fbtn'))return;const fr=lang==='fr',T=(a,b)=
   $('froles').innerHTML=cat?btn('data-role','',T('All','Tous'),cc[cat],!roles.size)+sorted(rc).map(r=>btn('data-role',r,r==='?'?unk:frv(r),rc[r],roles.has(r))).join(''):'';
   const n=(cat?1:0)+roles.size+(goldF?1:0)+(mf?1:0)+(noSq?1:0)+(noTL?1:0);
   $('fbtnt').textContent=T('Sort & filter','Trier et filtrer');$('fbtnn').textContent=n;$('fbtnn').hidden=!n;$('fclear').hidden=!n;$('fclear').textContent=T('Clear filters','Effacer les filtres');
+  document.querySelectorAll('#fcat [data-cat]').forEach(b=>{const k=b.dataset.cat,t=ftip((FTX.categories||{})[k===''?'All':k==='?'?'Not specified':k]);if(t)b.dataset.tip=t});{const t=ftip(FTX.gold_standard);if(t)$('goldtog').dataset.tip=t;else delete $('goldtog').dataset.tip}
   $('fbtn').setAttribute('aria-expanded',fpOpen);$('fpanel').hidden=!fpOpen;
   $('goldtog').setAttribute('aria-pressed',goldF);$('goldn').textContent=L.filter(s=>pre(s)&&(!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))&&goldOf(s)).length;
   $('fh-sort').textContent=T('Sort by','Trier par');$('fh-show').textContent=T('Show','Affichage');$('fh-cat').textContent=T('Category','Catégorie');
