@@ -4299,6 +4299,36 @@
         "none": true
       }
     },
+    "orison-transit-shuttle": {
+      "name": "Crusader Orison Transit Shuttle",
+      "wiki_url": "https://starcitizen.tools/Orison_Skyway_Shuttle_Services",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Spacecraft",
+        "career": "Transport",
+        "role": "Passenger"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [
+        {
+          "date": "",
+          "text": "Used as Orison's public transport. Players have asked John Crewe to make it an actual ship.",
+          "text_fr": "Utilisé comme transport en commun d'Orison. Des joueurs ont demandé à John Crewe d'en faire un vrai vaisseau."
+        },
+        {
+          "date": "",
+          "text": "The \"Crusader shuttle\" tied to John Crewe is a community meme and a wishlist request from players, not a confirmed, standalone flyable ship in the game.",
+          "text_fr": "La « Crusader shuttle » liée à John Crewe est un meme de la communauté et une demande des joueurs, pas un vaisseau pilotable confirmé en jeu."
+        }
+      ],
+      "ingame": {
+        "none": true
+      }
+    },
     "csv-fm": {
       "name": "CSV-FM",
       "wiki_url": "https://starcitizen.tools/CSV-FM",

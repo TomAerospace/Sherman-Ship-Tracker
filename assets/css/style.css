@@ -712,3 +712,5 @@ body .card.gold:hover .eta.ry,body .card.gold:focus-visible .eta.ry,body.goldf .
 
 :root{--lore:#f472b6}.d-lore{background:var(--lore)}.eta.lo{color:var(--lore)}body .card.lore{--c:var(--lore)}
 .qn{margin:20px 0 4px;font:600 16px Inter,sans-serif;color:var(--acc)}
+
+:root{--nofly:#c6f04a}.d-nofly{background:var(--nofly)}.eta.nf{color:var(--nofly)}body .card.nofly{--c:var(--nofly)}.tl li>b:empty{display:none}

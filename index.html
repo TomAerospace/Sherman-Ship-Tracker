@@ -6,7 +6,7 @@
 <title>Sherman's Ship Tracker</title><link rel="icon" type="image/png" href="assets/img/logos/sherman-mark.png"><link rel="apple-touch-icon" href="assets/img/logos/sherman-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700&family=Saira:wght@400;500;600&family=Inter:wght@400;500;600;700;800&family=Anonymous+Pro:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=1798601994">
+<link rel="stylesheet" href="assets/css/style.css?v=1798606685">
 </head>
 <body class="ui2">
 <div class="sitebar"><a class="sbrand" href="#" aria-label="Sherman's Ship Tracker"><img id="sblogo" alt=""><span>Sherman's Ship Tracker</span></a><span class="stag">Made by Angtom</span></div>
@@ -30,6 +30,7 @@
       <button class="chip" data-f="v10" aria-pressed="false"><i class="dot d-v10"></i><span data-i="v10">1.0 ship</span></button>
       <button class="chip" data-f="sq42" aria-pressed="false"><i class="sqi"></i><span data-i="sq42">SQ42 only</span></button>
       <button class="chip" data-f="lore" aria-pressed="false"><i class="dot d-lore"></i><span data-i="lore">Lore only</span></button>
+      <button class="chip" data-f="nofly" aria-pressed="false"><i class="dot d-nofly"></i><span data-i="nofly">Non-flyable</span></button>
     </div>
     <div class="sortby" role="group"><span data-i="sortby">Sort by</span><div class="seg"><button type="button" data-sort="rel" data-i="byrel">Year released</button><button type="button" data-sort="ann" data-i="byann">Year announced</button></div></div>
     
@@ -69,7 +70,7 @@
       <label><span data-i="fmfr">Manufacturer</span><input type="text" id="f-mfr" maxlength="40" list="mfrlist"><datalist id="mfrlist"></datalist></label>
     <div class="row2">
       <label><span data-i="fyear">Year first announced</span><input type="number" id="f-year" min="2012" max="2100" required></label>
-      <label><span data-i="fstatus">Status</span><select id="f-status"><option value="released" data-i="released">Released</option><option value="unreleased" data-i="concept">In Concept</option><option value="indev" data-i="indev">In Dev</option><option value="paused" data-i="paused">Dev Paused</option><option value="anticipated" data-i="anticipated">Anticipated</option><option value="v10" data-i="v10">1.0 ship</option><option value="sq42" data-i="sq42">SQ42 only</option><option value="lore" data-i="lore">Lore only</option></select></label>
+      <label><span data-i="fstatus">Status</span><select id="f-status"><option value="released" data-i="released">Released</option><option value="unreleased" data-i="concept">In Concept</option><option value="indev" data-i="indev">In Dev</option><option value="paused" data-i="paused">Dev Paused</option><option value="anticipated" data-i="anticipated">Anticipated</option><option value="v10" data-i="v10">1.0 ship</option><option value="sq42" data-i="sq42">SQ42 only</option><option value="lore" data-i="lore">Lore only</option><option value="nofly" data-i="nofly">Non-flyable</option></select></label>
     </div>
     <label id="rywrap" hidden><span data-i="fry">Year released</span><input type="number" id="f-ry" min="2012" max="2100" placeholder="e.g. 2025"></label>
     <details class="pipef" id="pipewrap"><summary data-i="fpipe">Dev pipeline</summary>
@@ -99,7 +100,7 @@
   </form>
 </dialog>
 
-<script src="data/ships.js?v=1798601916"></script>
+<script src="data/ships.js?v=1798606685"></script>
 <dialog id="zoom" aria-label="Picture"><button type="button" id="zx" aria-label="Close">×</button><button type="button" class="znav" id="zp" aria-label="Previous">‹</button><img id="zimg" alt=""><button type="button" class="znav" id="zn" aria-label="Next">›</button><p id="zcap"></p><button type="button" id="zdl" hidden>⤓</button></dialog>
 <dialog id="pstd" class="pstd" aria-labelledby="psth"><div class="pstwrap"><div class="pstpvw" id="pstpvw"><div class="pvbar"><span class="small" id="pstmsg"></span><span class="pvz"><button type="button" data-pz="fit" aria-pressed="true">Fit</button><button type="button" data-pz="100" aria-pressed="false">100%</button></span></div><div class="pvsc" id="pvsc"><canvas id="pstpv"></canvas></div></div><div class="pstin"><header class="psthd"><h3 id="psth">Poster</h3><button type="button" class="vx" id="pstx" aria-label="Close">×</button></header><div id="pstbody"></div><div class="pstft"><button type="button" class="btn primary" id="pstdl">Download PNG</button></div></div></div></dialog>
 <dialog id="vw" aria-labelledby="vwn"><button type="button" class="vnav" id="vprev" aria-label="Previous ship">‹</button><button type="button" class="vnav" id="vnext" aria-label="Next ship">›</button><div class="vwin" id="vwin"></div></dialog>
@@ -125,6 +126,6 @@
   </div>
 </dialog>
 
-<script src="assets/js/app.js?v=1798601980"></script>
+<script src="assets/js/app.js?v=1798606685"></script>
 </body>
 </html>
