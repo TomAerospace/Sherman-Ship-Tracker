@@ -2617,11 +2617,27 @@
       },
       "specs": {
         "type": "Watercraft",
-        "role": "Boat"
+        "role": "Boat",
+        "career": "Boat"
       },
       "current_price": {
         "availability": "Not available for sale"
       },
+      "price_history": [],
+      "timeline": [],
+      "ingame": {}
+    },
+    "argo-box-mover": {
+      "name": "Box Mover",
+      "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "career": "Support"
+      },
+      "current_price": {},
       "price_history": [],
       "timeline": [],
       "ingame": {}
@@ -3046,6 +3062,22 @@
         ],
         "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
       }
+    },
+    "unknown-cargo-barge-my16rqcc": {
+      "name": "Cargo Barge",
+      "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "career": "Transport",
+        "role": "Heavy freight"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {}
     },
     "carrack": {
       "name": "Carrack",
@@ -5215,7 +5247,8 @@
         "patch": ""
       },
       "specs": {
-        "type": "Spacecraft"
+        "type": "Spacecraft",
+        "career": "Combat"
       },
       "current_price": {},
       "price_history": [],
@@ -6567,7 +6600,9 @@
         "patch": ""
       },
       "specs": {
-        "type": "Spacecraft"
+        "type": "Spacecraft",
+        "career": "Transport",
+        "role": "Light freight"
       },
       "current_price": {
         "availability": "Not available for sale"
@@ -17980,6 +18015,22 @@
         ],
         "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
       }
+    },
+    "xian-ghostship": {
+      "name": "Xi'an Ghostship",
+      "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "career": "Transport",
+        "role": "Heavy freight"
+      },
+      "current_price": {},
+      "price_history": [],
+      "timeline": [],
+      "ingame": {}
     },
     "zeus-mk-ii-cl": {
       "name": "Zeus Mk II CL",

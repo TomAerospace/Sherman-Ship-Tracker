@@ -45,6 +45,10 @@
       "en": "Ships that help other players, with medical care, refueling or recovery.",
       "fr": "Vaisseaux qui aident les autres joueurs : soins médicaux, ravitaillement ou récupération."
     },
+    "Boat": {
+      "en": "Boats and other vehicles made to travel on water.",
+      "fr": "Bateaux et autres véhicules faits pour naviguer sur l'eau."
+    },
     "Not specified": {
       "en": "Ships with no known category yet.",
       "fr": "Vaisseaux dont la catégorie n'est pas encore connue."
