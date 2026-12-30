@@ -172,7 +172,7 @@ let showMf=false,showVa=false;try{showMf=localStorage.getItem('sct-mf')==='1';sh
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#mftog,#vatog');if(!t)return;if(t.id==='mftog')showMf=!showMf;else showVa=!showVa;try{localStorage.setItem('sct-mf',showMf?'1':'0');localStorage.setItem('sct-va',showVa?'1':'0')}catch{}render()});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tltog')){noTL=!noTL;try{localStorage.setItem('sct-notl',noTL?'1':'0')}catch{}render()}});
 /* Sort & filter panel, categories (career > role), Gold Standard */
-let goldF=false,cat='',roles=new Set(),fpOpen=false;try{goldF=localStorage.getItem('sct-gold')==='1';fpOpen=localStorage.getItem('sct-fp')==='1'}catch{}
+let goldF=false,cat='',roles=new Set(),fpOpen=false;try{goldF=localStorage.getItem('sct-gold')==='1';fpOpen=localStorage.getItem('sct-fp')==='1';if(fpOpen)showMf=true}catch{}
 const goldOf=s=>{const g=s.gold&&s.gold.date?s.gold:(s.edition&&s.base?((ships.find(x=>x.id===s.base)||{}).gold):null);return g&&g.date?g:null};
 const goldTxt=(g,fr)=>{const [y,m,d]=String(g.date).split('-').map(Number);const mo=m?new Date(y,m-1,1).toLocaleDateString(fr?'fr-FR':'en-GB',{month:'long'}):'';
   const o=d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th';
@@ -193,13 +193,13 @@ function renderFilters(L,pre){if(!$('fbtn'))return;const fr=lang==='fr',T=(a,b)=
   $('froles').innerHTML=cat?btn('data-role','',T('All','Tous'),cc[cat],!roles.size)+sorted(rc).map(r=>btn('data-role',r,r==='?'?unk:frv(r),rc[r],roles.has(r))).join(''):'';
   const n=(cat?1:0)+roles.size+(goldF?1:0)+(mf?1:0)+(noSq?1:0)+(noTL?1:0);
   $('fbtnt').textContent=T('Sort & filter','Trier et filtrer');$('fbtnn').textContent=n;$('fbtnn').hidden=!n;$('fclear').hidden=!n;$('fclear').textContent=T('Clear filters','Effacer les filtres');
-  document.querySelectorAll('#fcat [data-cat]').forEach(b=>{const k=b.dataset.cat,t=ftip((FTX.categories||{})[k===''?'All':k==='?'?'Not specified':k]);if(t)b.dataset.tip=t});{const t=ftip(FTX.gold_standard);if(t)$('goldtog').dataset.tip=t;else delete $('goldtog').dataset.tip}
+  document.querySelectorAll('#fcat [data-cat]').forEach(b=>{const k=b.dataset.cat,t=ftip((FTX.categories||{})[k===''?'All':k==='?'?'Not specified':k]);if(t)b.dataset.tip=t});[['goldtog','gold_standard'],['vatog','ingame_variants']].forEach(([i,k])=>{const t=ftip(FTX[k]);if(t)$(i).dataset.tip=t;else delete $(i).dataset.tip});
   $('fbtn').setAttribute('aria-expanded',fpOpen);$('fpanel').hidden=!fpOpen;
   $('goldtog').setAttribute('aria-pressed',goldF);$('goldn').textContent=L.filter(s=>pre(s)&&(!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))&&goldOf(s)).length;
   $('fh-sort').textContent=T('Sort by','Trier par');$('fh-show').textContent=T('Show','Affichage');$('fh-cat').textContent=T('Category','Catégorie');
   document.body.classList.toggle('goldf',goldF)}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#fbtn,#fclear,#goldtog,[data-cat],[data-role]');if(!t)return;
-  if(t.id==='fbtn')fpOpen=!fpOpen;
+  if(t.id==='fbtn'){fpOpen=!fpOpen;if(fpOpen)showMf=true}
   else if(t.id==='goldtog')goldF=!goldF;
   else if(t.id==='fclear'){cat='';roles.clear();goldF=false;mf='';noSq=false;noTL=false;try{localStorage.setItem('sct-nosq','0');localStorage.setItem('sct-notl','0')}catch{}}
   else if(t.dataset.cat!==undefined){cat=cat===t.dataset.cat?'':t.dataset.cat;roles.clear()}
