@@ -171,6 +171,40 @@ let noTL=false;try{noTL=localStorage.getItem('sct-notl')==='1'}catch{}
 let showMf=false,showVa=false;try{showMf=localStorage.getItem('sct-mf')==='1';showVa=localStorage.getItem('sct-va')==='1'}catch{}
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#mftog,#vatog');if(!t)return;if(t.id==='mftog')showMf=!showMf;else showVa=!showVa;try{localStorage.setItem('sct-mf',showMf?'1':'0');localStorage.setItem('sct-va',showVa?'1':'0')}catch{}render()});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tltog')){noTL=!noTL;try{localStorage.setItem('sct-notl',noTL?'1':'0')}catch{}render()}});
+/* Sort & filter panel, categories (career > role), Gold Standard */
+let goldF=false,cat='',roles=new Set(),fpOpen=false;try{goldF=localStorage.getItem('sct-gold')==='1';fpOpen=localStorage.getItem('sct-fp')==='1'}catch{}
+const goldOf=s=>{const g=s.gold&&s.gold.date?s.gold:(s.edition&&s.base?((ships.find(x=>x.id===s.base)||{}).gold):null);return g&&g.date?g:null};
+const goldTxt=(g,fr)=>{const [y,m,d]=String(g.date).split('-').map(Number);const mo=m?new Date(y,m-1,1).toLocaleDateString(fr?'fr-FR':'en-GB',{month:'long'}):'';
+  const o=d%10===1&&d!==11?'st':d%10===2&&d!==12?'nd':d%10===3&&d!==13?'rd':'th';
+  return(fr?'Gold Standard terminé '+(d?'le '+(d===1?'1er':d)+' '+mo+' '+y:'en '+(mo?mo+' ':'')+y):'Gold Standard done '+(d?'on '+d+o+' of '+mo+' '+y:'in '+(mo?mo+' ':'')+y))+(g.patch?' · Alpha '+g.patch:'')};
+const catOf=s=>String((s.specs&&s.specs.career)||'').trim()||'?';
+const RALIAS={interdictor:'Interdiction',salvaging:'Salvage'};
+const rolesOf=s=>{const r=String((s.specs&&s.specs.role)||'').trim();if(!r)return['?'];return[...new Set(r.split(/\s+\/\s+/).map(x=>{x=x.trim();return RALIAS[x.toLowerCase()]||x.charAt(0).toUpperCase()+x.slice(1)}))]};
+const fMatch=(s,noCat)=>(!goldF||!!goldOf(s))&&(noCat||((!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))));
+document.addEventListener('fpready',()=>render());
+function renderFilters(L,pre){if(!$('fbtn'))return;const fr=lang==='fr',T=(a,b)=>fr?b:a,F=L.filter(s=>pre(s)&&fMatch(s,true));
+  const cc={},rc={};F.forEach(s=>{const c=catOf(s);cc[c]=(cc[c]||0)+1;if(cat&&c===cat)rolesOf(s).forEach(r=>rc[r]=(rc[r]||0)+1)});if(cat&&!cc[cat])cc[cat]=0;roles.forEach(r=>{if(!rc[r])rc[r]=0});
+  const unk=T('Not specified','Non précisé'),btn=(a,v,n,c,on)=>'<button type="button" class="fchip" '+a+'="'+esc(v)+'" aria-pressed="'+on+'">'+esc(n)+(c===null?'':'<b>'+c+'</b>')+'</button>';
+  const sorted=o=>Object.keys(o).sort((a,b)=>(a==='?')-(b==='?')||o[b]-o[a]||a.localeCompare(b));
+  $('fcat').innerHTML=btn('data-cat','',T('All','Toutes'),F.length,!cat)+sorted(cc).map(c=>btn('data-cat',c,c==='?'?unk:frv(c),cc[c],cat===c)).join('');
+  $('frole').hidden=!cat;$('froleh').textContent=cat?(cat==='?'?unk:frv(cat))+' · '+T('Roles','Rôles'):'';
+  $('froles').innerHTML=cat?btn('data-role','',T('All','Tous'),cc[cat],!roles.size)+sorted(rc).map(r=>btn('data-role',r,r==='?'?unk:frv(r),rc[r],roles.has(r))).join(''):'';
+  const n=(cat?1:0)+roles.size+(goldF?1:0)+(mf?1:0)+(noSq?1:0)+(noTL?1:0);
+  $('fbtnt').textContent=T('Sort & filter','Trier et filtrer');$('fbtnn').textContent=n;$('fbtnn').hidden=!n;$('fclear').hidden=!n;$('fclear').textContent=T('Clear filters','Effacer les filtres');
+  $('fbtn').setAttribute('aria-expanded',fpOpen);$('fpanel').hidden=!fpOpen;
+  $('goldtog').setAttribute('aria-pressed',goldF);$('goldn').textContent=L.filter(s=>pre(s)&&(!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))&&goldOf(s)).length;
+  $('fh-sort').textContent=T('Sort by','Trier par');$('fh-show').textContent=T('Show','Affichage');$('fh-cat').textContent=T('Category','Catégorie');
+  document.body.classList.toggle('goldf',goldF)}
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#fbtn,#fclear,#goldtog,[data-cat],[data-role]');if(!t)return;
+  if(t.id==='fbtn')fpOpen=!fpOpen;
+  else if(t.id==='goldtog')goldF=!goldF;
+  else if(t.id==='fclear'){cat='';roles.clear();goldF=false;mf='';noSq=false;noTL=false;try{localStorage.setItem('sct-nosq','0');localStorage.setItem('sct-notl','0')}catch{}}
+  else if(t.dataset.cat!==undefined){cat=cat===t.dataset.cat?'':t.dataset.cat;roles.clear()}
+  else if(t.dataset.role)roles.has(t.dataset.role)?roles.delete(t.dataset.role):roles.add(t.dataset.role);
+  else roles.clear();
+  try{localStorage.setItem('sct-fp',fpOpen?'1':'0');localStorage.setItem('sct-gold',goldF?'1':'0')}catch{}
+  const a=t.dataset.cat!==undefined?['data-cat',t.dataset.cat]:t.dataset.role!==undefined?['data-role',t.dataset.role]:null;render();
+  if(a){const b=[...document.querySelectorAll('['+a[0]+']')].find(x=>x.getAttribute(a[0])===a[1]);if(b)b.focus({preventScroll:true})}});
 function render(){try{if(typeof view!=='undefined'&&view==='bl')setTimeout(renderBL,0)}catch{}
   if(noSq&&filter==='sq42')filter='all';document.body.classList.toggle('nosq',noSq);
   if(!showVa&&mf&&Object.values(EDK).includes(mf))mf='';
@@ -205,17 +239,19 @@ function render(){try{if(typeof view!=='undefined'&&view==='bl')setTimeout(rende
   const gk=s=>noTL?'all':sortMode==='rel'?(stOf(s)==='released'?(Number(ryOf(s))||'?'):stOf(s)==='sq42'?'sq':'zz'):s.year;
   const years=[...new Set(ships.map(gk))].sort((a,b)=>{const r=v=>typeof v==='number'?v:v==='?'?1e9:v==='sq'?3e9:2e9;return r(a)-r(b)});
   document.querySelectorAll('.sortby button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sort===sortMode));
+  const pre=s=>(filter==='all'||(filter==='nopic'?!s.img:filter==='unreleased'?stOf(s)!=='released':filter==='concept'?stOf(s)==='unreleased':stOf(s)===filter))&&(!mf||(mf==='?'?!mfrOf(s):EDK[mf]||Object.values(EDK).includes(mf)?edK(s)===mf:mfrOf(s)===mf))&&(!ql||(s.name+' '+mfrOf(s)).toLowerCase().includes(ql));
+  renderFilters(ships,pre);
   let html='';
   for(const y of years){
     const ys=ships.filter(s=>gk(s)===y);
     const rel=ys.filter(s=>stOf(s)==='released').length;
-    const shown=ys.filter(s=>(filter==='all'||(filter==='nopic'?!s.img:filter==='unreleased'?stOf(s)!=='released':filter==='concept'?stOf(s)==='unreleased':stOf(s)===filter))&&(!mf||(mf==='?'?!mfrOf(s):EDK[mf]||Object.values(EDK).includes(mf)?edK(s)===mf:mfrOf(s)===mf))&&(!ql||(s.name+' '+mfrOf(s)).toLowerCase().includes(ql)))
+    const shown=ys.filter(s=>pre(s)&&fMatch(s))
       .sort((a,b)=>y==='all'?((!mfrOf(a))-(!mfrOf(b))||String(mfrOf(a)||'').localeCompare(String(mfrOf(b)||''))||String(a.name).localeCompare(b.name)):sortMode==='rel'?((y==='zz'?(ZO[stOf(a)]-ZO[stOf(b)]||(stOf(a)==='anticipated'?(Number(a.eta)||9999)-(Number(b.eta)||9999):0)):y==='sq'?(MOI(a)-MOI(b)||String(mfrOf(a)).localeCompare(String(mfrOf(b)))):pv(a)-pv(b))||String(a.name).localeCompare(b.name)):(RANK[stOf(a)]-RANK[stOf(b)]||(a.order??0)-(b.order??0)));
     if(!shown.length) continue;
     const p=ys.length?Math.round(rel/ys.length*100):0;
     const lab=y==='sq'?tr('sqgrp'):y==='zz'?tr('notyet'):y==='?'?tr('unknownry'):y;
     html+='<section class="year'+(noTL?' notl':'')+'">'+(noTL?'':'<div class="yh"><div class="big'+(typeof y==='number'?'':' lbl')+'">'+esc(lab)+'</div><small>'+(sortMode==='rel'?tr('nships',ys.length):tr('yearline',ys.length,p))+'</small>'+(sortMode==='rel'?'':'<div class="meter"><i style="width:'+p+'%;background:var(--rel)"></i></div>')+'</div>')+'<div class="grid">'+
-      shown.map(s=>'<div class="card '+stOf(s)+'" tabindex="0" role="button" data-id="'+esc(s.id)+'" aria-label="'+esc(s.name)+', '+LBL[stOf(s)]+'"><i class="dot tag d-'+stOf(s)+'"></i>'+(stOf(s)==='sq42'?'<i class="sqb" title="Squadron 42"></i>':'')+'<div class="pic">'+pic(s)+'</div>'+(mfrOf(s)?'<div class="mk'+(isWk(s)?' wk':'')+'">'+mlgS(s)+'</div>':'')+'<div class="nm">'+esc(s.name)+'</div>'+(stOf(s)==='released'?(sortMode==='rel'&&!noTL?'<div class="eta ry">'+esc(tr('annyear',s.year))+'</div>':ryOf(s)?'<div class="eta ry">'+esc(tr('relyear',ryOf(s)))+'</div>':''):'')+(stOf(s)==='unreleased'?'<div class="eta un">'+esc(tr('unnote'))+'</div>':'')+(stOf(s)==='v10'?'<div class="eta v1">'+esc(tr('v10note'))+'</div>':'')+(stOf(s)==='indev'?'<div class="eta dv">'+esc(tr('devnote'))+'</div>':'')+(stOf(s)==='paused'?'<div class="eta pz">'+esc(tr('pnote'))+'</div>':'')+(stOf(s)==='sq42'?'<div class="eta sq">'+esc(tr('sqnote'))+'</div>':'')+(stOf(s)==='anticipated'&&s.eta?'<div class="eta">'+esc(tr('expected',s.eta))+'</div>':'')+(patchOf(s)?'<div class="pt">'+esc(patchOf(s))+'</div>':'')+'</div>').join('')+
+      shown.map(s=>'<div class="card '+stOf(s)+(goldOf(s)?' gold':'')+'"'+(goldOf(s)?' title="'+esc(goldTxt(goldOf(s),lang==='fr'))+'"':'')+' tabindex="0" role="button" data-id="'+esc(s.id)+'" aria-label="'+esc(s.name)+', '+LBL[stOf(s)]+'"><i class="dot tag d-'+stOf(s)+'"></i>'+(stOf(s)==='sq42'?'<i class="sqb" title="Squadron 42"></i>':'')+'<div class="pic">'+pic(s)+'</div>'+(mfrOf(s)?'<div class="mk'+(isWk(s)?' wk':'')+'">'+mlgS(s)+'</div>':'')+'<div class="nm">'+esc(s.name)+'</div>'+(stOf(s)==='released'?(sortMode==='rel'&&!noTL?'<div class="eta ry">'+esc(tr('annyear',s.year))+'</div>':ryOf(s)?'<div class="eta ry">'+esc(tr('relyear',ryOf(s)))+'</div>':''):'')+(stOf(s)==='unreleased'?'<div class="eta un">'+esc(tr('unnote'))+'</div>':'')+(stOf(s)==='v10'?'<div class="eta v1">'+esc(tr('v10note'))+'</div>':'')+(stOf(s)==='indev'?'<div class="eta dv">'+esc(tr('devnote'))+'</div>':'')+(stOf(s)==='paused'?'<div class="eta pz">'+esc(tr('pnote'))+'</div>':'')+(stOf(s)==='sq42'?'<div class="eta sq">'+esc(tr('sqnote'))+'</div>':'')+(stOf(s)==='anticipated'&&s.eta?'<div class="eta">'+esc(tr('expected',s.eta))+'</div>':'')+(patchOf(s)?'<div class="pt">'+esc(patchOf(s))+'</div>':'')+'</div>').join('')+
       '</div></section>';
   }
   $('list').innerHTML=html||'<p class="empty">'+tr(ships.length?'nomatch':'noships')+'</p>';
@@ -227,7 +263,7 @@ function openEdit(s){
   editing=s||null;pendingImg=undefined;pendingHi=undefined;delArm=false;
   $('dt').textContent=tr('details');
   $('f-name').value=s?.name||'';$('f-mfr').value=s?mfrOf(s):'';$('f-year').value=s?.year||new Date().getFullYear();
-  $('f-status').value=s?stOf(s):'unreleased';$('f-patch').value=s?patchOf(s):'';$('f-eta').value=s?.eta||'';$('f-eta').disabled=!canWrite;$('f-ry').value=s?ryOf(s):'';$('f-ry').disabled=!canWrite;etaVis();$('f-notes').value=s?.notes||'';$('f-blrel').value=s?.blRel||'';$('f-since').value=s?.since||'';['f-blrel','f-since'].forEach(i=>$(i).disabled=!canWrite);
+  $('f-status').value=s?stOf(s):'unreleased';$('f-patch').value=s?patchOf(s):'';$('f-eta').value=s?.eta||'';$('f-eta').disabled=!canWrite;$('f-ry').value=s?ryOf(s):'';$('f-ry').disabled=!canWrite;etaVis();$('f-notes').value=s?.notes||'';$('f-blrel').value=s?.blRel||'';$('f-since').value=s?.since||'';$('f-gold').value=s?.gold?.date||'';$('f-goldp').value=s?.gold?.patch||'';$('f-gold').disabled=$('f-goldp').disabled=!canWrite;['f-blrel','f-since'].forEach(i=>$(i).disabled=!canWrite);
   const so='<option value="">—</option>'+STG.map((x,i)=>'<option value="'+x[0]+'">'+esc(stgL(i))+'</option>').join('');$('f-stage').innerHTML=so;$('f-prev').innerHTML=so;
   $('f-stage').value=s?stK(s.stage||''):'';$('f-prev').value=s?stK(s.prevStage||''):'';$('f-pnote').value=s?.pipeNote||'';$('f-next').value=s?.nextLabel||'';$('f-out').checked=!!s?.stageOut;$('f-new').checked=!!s?.stageNew;$('f-mia').checked=!!s?.mia;$('f-gate').value=s?.gate||'';$('f-pat').value=s?.pipeAt||'';$('f-ponly').checked=!!s?.pipeOnly;$('pipewrap').open=!!(s&&(s.stage||s.mia||s.pipeOnly));
   ['f-stage','f-prev','f-pnote','f-next','f-out','f-new','f-mia','f-ponly','f-gate','f-pat'].forEach(i=>$(i).disabled=!canWrite);
@@ -294,7 +330,7 @@ function gItems(s,k){return (Array.isArray(s[k])?s[k]:[]).filter(x=>x&&x.img)}
 function renderView(){
   const s=vcur;if(!s)return;const st=stOf(s),m=mfrOf(s),w=s.wiki&&typeof s.wiki==='object'?s.wiki:{},C=w.current||{},sp=s.specs||{},ig=s.ingame||{},ins=s.insurance||{};
   const stl=st==='unreleased'?tr('concept'):LBL[st];
-  let h='<header class="vh"><div class="vt">'+(MLOGO.has(m)?'<i class="ml ml-'+m.replace(/[^A-Za-z]/g,'')+'" title="'+esc(m)+'"></i>':'')+(edK(s)?mlg(edK(s)):'')+'<div><small>'+esc(m||'')+(edK(s)?' · '+esc(edK(s)):'')+'</small><h2 id="vwn">'+esc(s.name)+'</h2><div class="vb"><span><i class="dot d-'+st+'"></i>'+esc(stl)+'</span>'+(s.year?'<span>'+esc(vt('vann'))+' '+esc(s.year)+'</span>':'')+(st==='released'&&(ryOf(s)||patchOf(s))?'<span>'+esc(vt('vrel'))+' '+esc([ryOf(s),patchOf(s)].filter(Boolean).join(' · '))+'</span>':'')+(st==='anticipated'&&s.eta?'<span>'+esc(vt('vexp'))+' '+esc(s.eta)+'</span>':'')+'</div></div></div><div class="vact">'+(canWrite?'<button type="button" class="btn" id="vedit">'+esc(vt('vedit'))+'</button>':'')+'<button type="button" class="vx" id="vx" aria-label="Close">×</button></div></header>';
+  let h='<header class="vh"><div class="vt">'+(MLOGO.has(m)?'<i class="ml ml-'+m.replace(/[^A-Za-z]/g,'')+'" title="'+esc(m)+'"></i>':'')+(edK(s)?mlg(edK(s)):'')+'<div><small>'+esc(m||'')+(edK(s)?' · '+esc(edK(s)):'')+'</small><h2 id="vwn">'+esc(s.name)+'</h2><div class="vb"><span><i class="dot d-'+st+'"></i>'+esc(stl)+'</span>'+(s.year?'<span>'+esc(vt('vann'))+' '+esc(s.year)+'</span>':'')+(st==='released'&&(ryOf(s)||patchOf(s))?'<span>'+esc(vt('vrel'))+' '+esc([ryOf(s),patchOf(s)].filter(Boolean).join(' · '))+'</span>':'')+(st==='anticipated'&&s.eta?'<span>'+esc(vt('vexp'))+' '+esc(s.eta)+'</span>':'')+(goldOf(s)?'<span class="gs">★ '+esc(goldTxt(goldOf(s),lang==='fr'))+'</span>':'')+'</div></div></div><div class="vact">'+(canWrite?'<button type="button" class="btn" id="vedit">'+esc(vt('vedit'))+'</button>':'')+'<button type="button" class="vx" id="vx" aria-label="Close">×</button></div></header>';
   const T=(Array.isArray(w.timeline)?w.timeline:[]).slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   h+='<div class="vtop"><div><div class="vimg" id="vimg">'+pic(s)+(s.img?'<div class="vtools"><button type="button" id="vzoom">⤢ '+esc(vt('vzoom'))+'</button>'+(dls?'<button type="button" id="vdl">⤓ '+esc(vt(s.imgHi?'vdlhd':'vdl'))+'</button>':'')+'</div>':'')+'</div></div>';
   h+='<aside class="vside"><h3>'+esc(vt('vhist'))+'</h3>'+(s.notes?'<p class="note">'+esc(s.notes)+'</p>':'')+(T.length?'<ul class="tl">'+T.map(t=>'<li><b>'+esc(t.date)+'</b>'+esc(tlText(t))+'</li>').join('')+'</ul>':'<p class="note">'+esc(vt('vnohist'))+'</p>')+'</aside></div>';
@@ -367,7 +403,7 @@ $('form').addEventListener('submit',async e=>{
   const body={name,mfr:$('f-mfr').value.trim()||null,year,status:$('f-status').value,patch:$('f-patch').value.trim(),notes:$('f-notes').value.trim(),eta:$('f-status').value==='anticipated'?(parseInt($('f-eta').value,10)||null):null,ry:$('f-status').value==='released'?(parseInt($('f-ry').value,10)||null):null,
     order:editing?.order??Date.now(),sprite:editing&&Number.isInteger(editing.sprite)?editing.sprite:null,
     img:pendingImg!==undefined?pendingImg:(editing?.img||null),imgHi:pendingHi!==undefined?pendingHi:(editing?.imgHi||null)};
-  for(const k of ['wiki','specs','ingame','insurance','paints','gallery','desc','edition','base'])if(editing&&editing[k]!=null)body[k]=editing[k];body.blRel=$('f-blrel').value.trim();body.since=$('f-since').value||'';
+  for(const k of ['wiki','specs','ingame','insurance','paints','gallery','desc','edition','base'])if(editing&&editing[k]!=null)body[k]=editing[k];body.blRel=$('f-blrel').value.trim();body.since=$('f-since').value||'';{const gd=$('f-gold').value.trim();if(gd)body.gold={date:gd,patch:$('f-goldp').value.trim()}}
   Object.assign(body,{stage:$('f-stage').value||null,prevStage:$('f-prev').value||null,pipeNote:$('f-pnote').value.trim(),nextLabel:$('f-next').value.trim(),stageOut:$('f-out').checked,stageNew:$('f-new').checked,mia:$('f-mia').checked,pipeOnly:$('f-ponly').checked,gate:$('f-gate').value||null,pipeAt:$('f-pat').value.trim()||null});
   const id=editing?editing.id:(name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'ship')+'-'+Date.now().toString(36);
   $('save').disabled=true;
@@ -997,7 +1033,7 @@ $('idlg').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('sct-lang',lang)}catch{};applyLang();render();if(view==='bl')renderBL();if($('dlg').open&&editing!==undefined){const s=editing;if(s){$('dt').textContent=tr($('save').hidden?'details':'edit');renderWiki(s)}}}));
 applyLang();
 if(hasSnap){ships=snap.ships.map(s=>({...s,year:Number(s.year)||0}));render()}
-function applyInfo(j){if(!j||!j.ships)return;for(const s of ships){const e=j.ships[s.id];if(!e)continue;const w=Object.assign({},e.wiki_extra||{});if(e.wiki_url)w.url=e.wiki_url;if(e.current_price&&Object.keys(e.current_price).length)w.current=e.current_price;if(Array.isArray(e.price_history))w.prices=e.price_history;if(Array.isArray(e.timeline))w.timeline=e.timeline.map(t=>({date:t.date||'',text:t.text||'',textFr:t.text_fr||''}));s.wiki=w;if(e.specs&&Object.keys(e.specs).length)s.specs=e.specs;if(e.ingame&&Object.keys(e.ingame).length)s.ingame=e.ingame}}
+function applyInfo(j){if(!j||!j.ships)return;for(const s of ships){const e=j.ships[s.id];if(!e)continue;const w=Object.assign({},e.wiki_extra||{});if(e.wiki_url)w.url=e.wiki_url;if(e.current_price&&Object.keys(e.current_price).length)w.current=e.current_price;if(Array.isArray(e.price_history))w.prices=e.price_history;if(Array.isArray(e.timeline))w.timeline=e.timeline.map(t=>({date:t.date||'',text:t.text||'',textFr:t.text_fr||''}));s.wiki=w;if(e.specs&&Object.keys(e.specs).length)s.specs=e.specs;if(e.gold_standard&&e.gold_standard.date)s.gold=e.gold_standard;if(e.ingame&&Object.keys(e.ingame).length)s.ingame=e.ingame}}
 if(hasSnap)fetch('data/ships_info.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{applyInfo(j);render();try{if($('vw').open&&vcur){vcur=ships.find(x=>x.id===vcur.id)||vcur;renderView()}}catch{}}).catch(()=>{});
 roKey='updated';roArg=snap&&snap.at||'';applyLang();$('imgctl').hidden=true;
 if(!hasSnap)$('list').innerHTML='<p class="note">No ships yet.</p>';
@@ -1009,10 +1045,11 @@ const bar=q('.bar'),chips=$('chips'),sortby=q('.sortby'),qrow=q('.qrow'),mfrs=q(
 if(!bar||q('.tbar'))return;
 bar.after(meter);
 const tb=document.createElement('div');tb.className='tbar';
-meter.after(tb);tb.append(qrow,sortby,mtogs);
+meter.after(tb);{const mk=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};const fb=mk('<button type="button" id="fbtn" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span id="fbtnt">Sort &amp; filter</span><span id="fbtnn" hidden></span><i class="car" aria-hidden="true">▾</i></button>'),gb=mk('<button type="button" id="goldtog" aria-pressed="false"><i aria-hidden="true">★</i>Gold Standard<b id="goldn"></b></button>'),cl=mk('<button type="button" id="fclear" hidden></button>'),fp=mk('<div id="fpanel" hidden><div class="frow"><div class="fgrp" id="fg-sort"><h3 id="fh-sort"></h3></div><div class="fgrp" id="fg-show"><h3 id="fh-show"></h3></div></div><div class="fgrp" id="fg-mf"></div><div class="fgrp"><h3 id="fh-cat"></h3><div class="fchips" id="fcat"></div></div><div class="fgrp" id="frole" hidden><h3 id="froleh"></h3><div class="fchips" id="froles"></div></div></div>');
+tb.append(qrow,fb,gb,cl,fp);fp.querySelector('#fg-sort').append(sortby);fp.querySelector('#fg-show').append(mtogs);fp.querySelector('#fg-mf').append(mfrs)}
 if(more)tb.append(more);if(add)tb.append(add);
-tb.after(mfrs);{const cs=[...chips.querySelectorAll(':scope > .chip')];const g1=document.createElement('div'),g2=document.createElement('div');g1.className='cg';g2.className='cg';cs.forEach((c,i)=>(i<3?g1:g2).append(c));chips.append(g1,g2)}
-document.body.classList.add('ui2','ui2r');
+{const cs=[...chips.querySelectorAll(':scope > .chip')];const g1=document.createElement('div'),g2=document.createElement('div');g1.className='cg';g2.className='cg';cs.forEach((c,i)=>(i<3?g1:g2).append(c));chips.append(g1,g2)}
+document.body.classList.add('ui2','ui2r');document.dispatchEvent(new Event('fpready'));
 function fill(){const bigs=[...document.querySelectorAll('#stats > .stat')].map(e=>{const b=e.querySelector('.big');return b?b.textContent.trim():''});const vl=document.querySelector('[data-i=vmk]');if(vl)$('vchips').dataset.label=vl.textContent;
  [...chips.querySelectorAll('.chip')].forEach((c,i)=>{let b=c.querySelector('.cnt');if(!b){b=document.createElement('b');b.className='cnt';c.append(b)}b.textContent=bigs[i]||''})}
 new MutationObserver(fill).observe($('stats'),{childList:true,subtree:true,characterData:true});fill();

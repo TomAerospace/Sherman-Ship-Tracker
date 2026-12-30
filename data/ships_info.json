@@ -2,7 +2,8 @@
   "_how_to": [
     "One entry per ship, by ship id (the id is also in the website address of the ship). 'name' only helps you find it, it is not used.",
     "wiki_url: the ship's starcitizen.tools page.",
-    "specs: the Specifications boxes (type, career, role, size, crew, cargo, length, width, height, mass...). Add, change or remove any line.",
+    "gold_standard: date the Gold Standard pass was released (YYYY-MM-DD, or YYYY-MM if you don't know the day) and its patch. Leave date empty if the ship isn't Gold Standard. Variants (Wikelo, Best In Show...) take it from their base ship.",
+    "specs: the Specifications boxes (type, career, role, size, crew, cargo, length, width, height, mass...). Add, change or remove any line. career is the Category filter on the site, role is the sub-category. Separate two roles with ' / ' and the ship shows up under both.",
     "current_price: availability, standalone (store credit) and warbond (cash only), as shown in Cost > Real money.",
     "price_history: every sale: date (YYYY-MM-DD), sale, cost, insurance, availability.",
     "timeline: the Development history: date (YYYY-MM-DD), text (English), text_fr (French). Order doesn't matter, the site sorts by date.",
@@ -13,6 +14,10 @@
     "100i": {
       "name": "100i",
       "wiki_url": "https://starcitizen.tools/100i",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "2 SCU",
@@ -61,6 +66,10 @@
     "125a": {
       "name": "125a",
       "wiki_url": "https://starcitizen.tools/125a",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "2 SCU",
@@ -99,6 +108,10 @@
     "135c": {
       "name": "135c",
       "wiki_url": "https://starcitizen.tools/135c",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "6 SCU",
@@ -137,6 +150,10 @@
     "300i": {
       "name": "300i",
       "wiki_url": "https://starcitizen.tools/300i",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "8 SCU",
@@ -191,6 +208,10 @@
     "315p": {
       "name": "315p",
       "wiki_url": "https://starcitizen.tools/315p",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "12 SCU",
@@ -229,6 +250,10 @@
     "325a": {
       "name": "325a",
       "wiki_url": "https://starcitizen.tools/325a",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "4 SCU",
@@ -272,6 +297,10 @@
     "350r": {
       "name": "350r",
       "wiki_url": "https://starcitizen.tools/350r",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "cargo": "4 SCU",
@@ -310,6 +339,10 @@
     "400i": {
       "name": "400i",
       "wiki_url": "https://starcitizen.tools/400i",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "42 SCU",
@@ -374,6 +407,10 @@
     "600i-executive-edition": {
       "name": "600i Executive Edition",
       "wiki_url": "https://starcitizen.tools/600i_Executive_Edition",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "44 SCU",
@@ -403,6 +440,10 @@
     "600i-explorer": {
       "name": "600i Explorer",
       "wiki_url": "https://starcitizen.tools/600i_Explorer",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "44 SCU",
@@ -446,6 +487,10 @@
     "600i-touring": {
       "name": "600i Touring",
       "wiki_url": "https://starcitizen.tools/600i_Touring",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "20 SCU",
@@ -500,6 +545,10 @@
     "85x": {
       "name": "85X",
       "wiki_url": "https://starcitizen.tools/85X",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "crew": "1–2",
@@ -537,6 +586,10 @@
     "890-jump": {
       "name": "890 Jump",
       "wiki_url": "https://starcitizen.tools/890_Jump",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "388 SCU",
@@ -613,6 +666,10 @@
     "a1-spirit": {
       "name": "A1 Spirit",
       "wiki_url": "https://starcitizen.tools/A1_Spirit",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -650,6 +707,10 @@
     "a2-hercules-starlifter": {
       "name": "A2 Hercules Starlifter",
       "wiki_url": "https://starcitizen.tools/A2_Hercules_Starlifter",
+      "gold_standard": {
+        "date": "2021-11",
+        "patch": "3.15.0"
+      },
       "specs": {
         "career": "Combat",
         "cargo": "216 SCU",
@@ -709,6 +770,10 @@
     "a2-hercules-starlifter-wikelo-war-special": {
       "name": "A2 Hercules Starlifter Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "216 SCU",
@@ -738,6 +803,10 @@
     "apollo-medivac": {
       "name": "Apollo Medivac",
       "wiki_url": "https://starcitizen.tools/Apollo_Medivac",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "cargo": "32 SCU",
@@ -817,6 +886,10 @@
     "apollo-triage": {
       "name": "Apollo Triage",
       "wiki_url": "https://starcitizen.tools/Apollo_Triage",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "cargo": "32 SCU",
@@ -896,6 +969,10 @@
     "apollo-triage-wikelo-sneak-special": {
       "name": "Apollo Triage Wikelo Sneak Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "cargo": "32 SCU",
@@ -925,6 +1002,10 @@
     "ares-inferno": {
       "name": "Ares Inferno",
       "wiki_url": "https://starcitizen.tools/Ares_Star_Fighter_Inferno",
+      "gold_standard": {
+        "date": "2021-11-18",
+        "patch": "3.15.1"
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -968,6 +1049,10 @@
     "ares-ion": {
       "name": "Ares Ion",
       "wiki_url": "https://starcitizen.tools/Ares_Star_Fighter_Ion",
+      "gold_standard": {
+        "date": "2021-11-18",
+        "patch": "3.15.1"
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -1011,6 +1096,10 @@
     "ares-star-fighter-inferno-wikelo-war-special": {
       "name": "Ares Star Fighter Inferno Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -1039,6 +1128,10 @@
     "ares-star-fighter-ion-wikelo-sneak-special": {
       "name": "Ares Star Fighter Ion Wikelo Sneak Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -1067,6 +1160,10 @@
     "arrastra": {
       "name": "Arrastra",
       "wiki_url": "https://starcitizen.tools/Arrastra",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "576 SCU",
@@ -1092,6 +1189,10 @@
     "arrow": {
       "name": "Arrow",
       "wiki_url": "https://starcitizen.tools/Arrow",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -1145,6 +1246,10 @@
     "asgard": {
       "name": "Asgard",
       "wiki_url": "https://starcitizen.tools/Asgard",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "180 SCU",
@@ -1194,6 +1299,10 @@
     "asgard-wikelo-war-special": {
       "name": "Asgard Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "180 SCU",
@@ -1223,6 +1332,10 @@
     "atls": {
       "name": "ATLS",
       "wiki_url": "https://starcitizen.tools/ATLS",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -1303,6 +1416,10 @@
     "atls-cool-metal-color": {
       "name": "ATLS Cool Metal Color",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "0.1 SCU",
@@ -1323,6 +1440,10 @@
     "atls-geo": {
       "name": "ATLS GEO",
       "wiki_url": "https://starcitizen.tools/ATLS_GEO",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "0.1 SCU",
@@ -1399,6 +1520,10 @@
     "atls-geo-ikti": {
       "name": "ATLS GEO IKTI",
       "wiki_url": "https://starcitizen.tools/ATLS_GEO_IKTI",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -1432,6 +1557,10 @@
     "atls-ikti": {
       "name": "ATLS IKTI",
       "wiki_url": "https://starcitizen.tools/ATLS_IKTI",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -1465,6 +1594,10 @@
     "atls-ikti-akuma": {
       "name": "ATLS IKTI Akuma",
       "wiki_url": "https://starcitizen.tools/ATLS_IKTI_Akuma",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "0.01 SCU",
@@ -1497,6 +1630,10 @@
     "atls-ikti-rad": {
       "name": "ATLS IKTI RAD",
       "wiki_url": "https://starcitizen.tools/ATLS_IKTI_RAD",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Ground vehicle",
         "career": "Combat",
@@ -1524,6 +1661,10 @@
     "atls-orange-line": {
       "name": "ATLS Orange Line",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "0.1 SCU",
@@ -1544,6 +1685,10 @@
     "atls-snowland-color": {
       "name": "ATLS Snowland Color",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "0.1 SCU",
@@ -1564,6 +1709,10 @@
     "aurora-cl": {
       "name": "Aurora Mk I CL",
       "wiki_url": "https://starcitizen.tools/Aurora_Mk_I_CL",
+      "gold_standard": {
+        "date": "2026-01-28",
+        "patch": "4.6.0"
+      },
       "specs": {
         "career": "Transport",
         "cargo": "6 SCU",
@@ -1593,6 +1742,10 @@
     "aurora-es": {
       "name": "Aurora Mk I ES",
       "wiki_url": "https://starcitizen.tools/Aurora_Mk_I_ES",
+      "gold_standard": {
+        "date": "2026-01-28",
+        "patch": "4.6.0"
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "3 SCU",
@@ -1622,6 +1775,10 @@
     "aurora-ln": {
       "name": "Aurora Mk I LN",
       "wiki_url": "https://starcitizen.tools/Aurora_Mk_I_LN",
+      "gold_standard": {
+        "date": "2026-01-28",
+        "patch": "4.6.0"
+      },
       "specs": {
         "career": "Combat",
         "cargo": "3 SCU",
@@ -1682,6 +1839,10 @@
     "aurora-lx": {
       "name": "Aurora Mk I LX",
       "wiki_url": "https://starcitizen.tools/Aurora_Mk_I_LX",
+      "gold_standard": {
+        "date": "2026-01-28",
+        "patch": "4.6.0"
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "3 SCU",
@@ -1737,6 +1898,10 @@
     "aurora-mr": {
       "name": "Aurora Mk I MR",
       "wiki_url": "https://starcitizen.tools/Aurora_Mk_I_MR",
+      "gold_standard": {
+        "date": "2026-01-28",
+        "patch": "4.6.0"
+      },
       "specs": {
         "career": "Combat",
         "cargo": "3 SCU",
@@ -1807,6 +1972,10 @@
     "aurora-mk-i-se": {
       "name": "Aurora Mk I SE",
       "wiki_url": "https://starcitizen.tools/Aurora_Mk_I_SE",
+      "gold_standard": {
+        "date": "2026-01-28",
+        "patch": "4.6.0"
+      },
       "specs": {
         "career": "Combat",
         "cargo": "6 SCU",
@@ -1852,6 +2021,10 @@
     "aurora-mk-ii": {
       "name": "Aurora Mk II",
       "wiki_url": "https://starcitizen.tools/Aurora_Mk_II",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "2.244 SCU",
@@ -1926,6 +2099,10 @@
     "avenger-stalker": {
       "name": "Avenger Stalker",
       "wiki_url": "https://starcitizen.tools/Avenger_Stalker",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -1971,6 +2148,10 @@
     "avenger-titan": {
       "name": "Avenger Titan",
       "wiki_url": "https://starcitizen.tools/Avenger_Titan",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "8 SCU",
@@ -2029,6 +2210,10 @@
     "avenger-titan-renegade": {
       "name": "Avenger Titan Renegade",
       "wiki_url": "https://starcitizen.tools/Avenger_Titan_Renegade",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "8 SCU",
@@ -2075,6 +2260,10 @@
     "avenger-warlock": {
       "name": "Avenger Warlock",
       "wiki_url": "https://starcitizen.tools/Avenger_Warlock",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -2120,6 +2309,10 @@
     "basher": {
       "name": "Basher",
       "wiki_url": "https://starcitizen.tools/Basher",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -2187,6 +2380,10 @@
     "bengal": {
       "name": "Bengal",
       "wiki_url": "https://starcitizen.tools/Bengal",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft",
         "career": "Combat",
@@ -2227,6 +2424,10 @@
     "bengal-pew-pew": {
       "name": "Bengal variant 1",
       "wiki_url": "https://starcitizen.tools/Bengal_with_pew_pew",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {},
       "current_price": {
         "availability": "Not available for sale"
@@ -2257,6 +2458,10 @@
     "bengal-at-home": {
       "name": "Bengal variant 2",
       "wiki_url": "https://starcitizen.tools/Bengal_at_home",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {},
       "current_price": {
         "availability": "Not available for sale"
@@ -2287,6 +2492,10 @@
     "blade": {
       "name": "Blade",
       "wiki_url": "https://starcitizen.tools/Blade",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -2319,6 +2528,10 @@
     "vanduul-blade-v2": {
       "name": "Blade (V2)",
       "wiki_url": "https://starcitizen.tools/Blade",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -2360,6 +2573,10 @@
     "sq42-boat": {
       "name": "Boat",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Watercraft",
         "role": "Boat"
@@ -2374,6 +2591,10 @@
     "greys-bronc": {
       "name": "Bronc",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {},
       "current_price": {},
       "price_history": [],
@@ -2389,6 +2610,10 @@
     "buccaneer": {
       "name": "Buccaneer",
       "wiki_url": "https://starcitizen.tools/Buccaneer",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -2457,6 +2682,10 @@
     "c1-spirit": {
       "name": "C1 Spirit",
       "wiki_url": "https://starcitizen.tools/C1_Spirit",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "64 SCU",
@@ -2511,6 +2740,10 @@
     "c1-spirit-wikelo-special": {
       "name": "C1 Spirit Wikelo Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "64 SCU",
@@ -2540,6 +2773,10 @@
     "c2-hercules-starlifter": {
       "name": "C2 Hercules Starlifter",
       "wiki_url": "https://starcitizen.tools/C2_Hercules_Starlifter",
+      "gold_standard": {
+        "date": "2021-05",
+        "patch": "3.13.1"
+      },
       "specs": {
         "career": "Transport",
         "cargo": "696 SCU",
@@ -2599,6 +2836,10 @@
     "c8-pisces": {
       "name": "C8 Pisces",
       "wiki_url": "https://starcitizen.tools/C8_Pisces",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "4 SCU",
@@ -2658,6 +2899,10 @@
     "c8r-pisces-rescue": {
       "name": "C8R Pisces Rescue",
       "wiki_url": "https://starcitizen.tools/C8R_Pisces_Rescue",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "crew": "1–2",
@@ -2711,6 +2956,10 @@
     "c8x-pisces-expedition": {
       "name": "C8X Pisces Expedition",
       "wiki_url": "https://starcitizen.tools/C8X_Pisces_Expedition",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "4 SCU",
@@ -2760,6 +3009,10 @@
     "carrack": {
       "name": "Carrack",
       "wiki_url": "https://starcitizen.tools/Carrack",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "456 SCU",
@@ -2844,6 +3097,10 @@
     "carrack-2950-best-in-show-edition": {
       "name": "Carrack 2950 Best In Show Edition",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "456 SCU",
@@ -2873,6 +3130,10 @@
     "carrack-expedition": {
       "name": "Carrack Expedition",
       "wiki_url": "https://starcitizen.tools/Carrack_Expedition",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "456 SCU",
@@ -2913,6 +3174,10 @@
     "caterpillar": {
       "name": "Caterpillar",
       "wiki_url": "https://starcitizen.tools/Caterpillar",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "576 SCU",
@@ -3012,6 +3277,10 @@
     "caterpillar-2949-best-in-show-edition": {
       "name": "Caterpillar 2949 Best In Show Edition",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "576 SCU",
@@ -3041,6 +3310,10 @@
     "caterpillar-pirate-edition": {
       "name": "Caterpillar Pirate Edition",
       "wiki_url": "https://starcitizen.tools/Caterpillar",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "576 SCU",
@@ -3140,6 +3413,10 @@
     "vanduul-cleaver": {
       "name": "Cleaver",
       "wiki_url": "https://starcitizen.tools/Cleaver",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft",
         "career": "Combat",
@@ -3168,6 +3445,10 @@
     "clipper": {
       "name": "Clipper",
       "wiki_url": "https://starcitizen.tools/Clipper",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "12 SCU",
@@ -3252,6 +3533,10 @@
     "clipper-wikelo-war-special": {
       "name": "Clipper Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "12 SCU",
@@ -3281,6 +3566,10 @@
     "command-module": {
       "name": "Command Module",
       "wiki_url": "https://starcitizen.tools/Command_Module",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft",
         "career": "Transport",
@@ -3321,6 +3610,10 @@
     "command-module-wikelo-special": {
       "name": "Command Module Wikelo Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {},
       "current_price": {},
       "price_history": [],
@@ -3336,6 +3629,10 @@
     "constellation-andromeda": {
       "name": "Constellation Mk IV Andromeda",
       "wiki_url": "https://starcitizen.tools/Constellation_Mk_IV_Andromeda",
+      "gold_standard": {
+        "date": "2026-10-09",
+        "patch": "4.10.2"
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "96 SCU",
@@ -3376,6 +3673,10 @@
     "constellation-aquila": {
       "name": "Constellation Mk IV Aquila",
       "wiki_url": "https://starcitizen.tools/Constellation_Mk_IV_Aquila",
+      "gold_standard": {
+        "date": "2026-10-09",
+        "patch": "4.10.2"
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "96 SCU",
@@ -3416,6 +3717,10 @@
     "constellation-phoenix": {
       "name": "Constellation Mk IV Phoenix",
       "wiki_url": "https://starcitizen.tools/Constellation_Mk_IV_Phoenix",
+      "gold_standard": {
+        "date": "2026-10-09",
+        "patch": "4.10.2"
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "80 SCU",
@@ -3470,6 +3775,10 @@
     "constellation-mk-iv-phoenix-emerald": {
       "name": "Constellation Mk IV Phoenix Emerald",
       "wiki_url": "https://starcitizen.tools/Constellation_Mk_IV_Phoenix",
+      "gold_standard": {
+        "date": "2026-10-09",
+        "patch": "4.10.2"
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "80 SCU",
@@ -3524,6 +3833,10 @@
     "constellation-taurus": {
       "name": "Constellation Mk IV Taurus",
       "wiki_url": "https://starcitizen.tools/Constellation_Mk_IV_Taurus",
+      "gold_standard": {
+        "date": "2026-10-09",
+        "patch": "4.10.2"
+      },
       "specs": {
         "career": "Transport",
         "cargo": "174 SCU",
@@ -3583,6 +3896,10 @@
     "constellation-mk-iv-taurus-wikelo-war-special": {
       "name": "Constellation Mk IV Taurus Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "174 SCU",
@@ -3612,6 +3929,10 @@
     "constellation-mk-v-aquila": {
       "name": "Constellation Mk V Aquila",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft",
         "role": "Expedition"
@@ -3624,6 +3945,10 @@
     "constellation-mk-ii-centaurus": {
       "name": "Constellation Mk V Centaurus",
       "wiki_url": "https://starcitizen.tools/Constellation_Mk_V_Centaurus",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "240 SCU",
@@ -3664,6 +3989,10 @@
     "constellation-mk-v-taurus": {
       "name": "Constellation Mk V Taurus",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft",
         "role": "Medium freight"
@@ -3676,6 +4005,10 @@
     "corsair": {
       "name": "Corsair",
       "wiki_url": "https://starcitizen.tools/Corsair",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "72 SCU",
@@ -3740,6 +4073,10 @@
     "corsair-pyam-exec-military": {
       "name": "Corsair PYAM Exec Military",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "72 SCU",
@@ -3769,6 +4106,10 @@
     "corsair-pyam-exec-stealth-industrial": {
       "name": "Corsair PYAM Exec Stealth Industrial",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "72 SCU",
@@ -3798,6 +4139,10 @@
     "crucible": {
       "name": "Crucible",
       "wiki_url": "https://starcitizen.tools/Crucible",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "cargo": "230 SCU",
@@ -3823,6 +4168,10 @@
     "csv-fm": {
       "name": "CSV-FM",
       "wiki_url": "https://starcitizen.tools/CSV-FM",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "cargo": "4 SCU",
         "crew": "1",
@@ -3847,6 +4196,10 @@
     "csv-sm": {
       "name": "CSV-SM",
       "wiki_url": "https://starcitizen.tools/CSV-SM",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "4 SCU",
@@ -3909,6 +4262,10 @@
     "cutlass-black": {
       "name": "Cutlass Black",
       "wiki_url": "https://starcitizen.tools/Cutlass_Black",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "46 SCU",
@@ -4013,6 +4370,10 @@
     "cutlass-black-2949-best-in-show-edition": {
       "name": "Cutlass Black 2949 Best In Show Edition",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "46 SCU",
@@ -4042,6 +4403,10 @@
     "cutlass-black-2950-best-in-show-edition": {
       "name": "Cutlass Black 2950 Best In Show Edition",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "46 SCU",
@@ -4071,6 +4436,10 @@
     "cutlass-black-pyam-exec-military": {
       "name": "Cutlass Black PYAM Exec Military",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "46 SCU",
@@ -4100,6 +4469,10 @@
     "cutlass-black-pyam-exec-stealth": {
       "name": "Cutlass Black PYAM Exec Stealth",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "46 SCU",
@@ -4129,6 +4502,10 @@
     "cutlass-blue": {
       "name": "Cutlass Blue",
       "wiki_url": "https://starcitizen.tools/Cutlass_Blue",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "12 SCU",
@@ -4182,6 +4559,10 @@
     "cutlass-red": {
       "name": "Cutlass Red",
       "wiki_url": "https://starcitizen.tools/Cutlass_Red",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "cargo": "12 SCU",
@@ -4240,6 +4621,10 @@
     "cutlass-steel": {
       "name": "Cutlass Steel",
       "wiki_url": "https://starcitizen.tools/Cutlass_Steel",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–3",
@@ -4277,6 +4662,10 @@
     "cutter": {
       "name": "Cutter",
       "wiki_url": "https://starcitizen.tools/Cutter",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "4 SCU",
@@ -4361,6 +4750,10 @@
     "cutter-rambler": {
       "name": "Cutter Rambler",
       "wiki_url": "https://starcitizen.tools/Cutter_Rambler",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "2 SCU",
@@ -4399,6 +4792,10 @@
     "cutter-scout": {
       "name": "Cutter Scout",
       "wiki_url": "https://starcitizen.tools/Cutter_Scout",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "2 SCU",
@@ -4437,6 +4834,10 @@
     "cyclone": {
       "name": "Cyclone",
       "wiki_url": "https://starcitizen.tools/Cyclone",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "1 SCU",
@@ -4509,6 +4910,10 @@
     "cyclone-aa": {
       "name": "Cyclone AA",
       "wiki_url": "https://starcitizen.tools/Cyclone_AA",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1–2",
@@ -4551,6 +4956,10 @@
     "cyclone-mt": {
       "name": "Cyclone MT",
       "wiki_url": "https://starcitizen.tools/Cyclone_MT",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1–3",
@@ -4598,6 +5007,10 @@
     "cyclone-rc": {
       "name": "Cyclone RC",
       "wiki_url": "https://starcitizen.tools/Cyclone_RC",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1–2",
@@ -4634,6 +5047,10 @@
     "cyclone-rn": {
       "name": "Cyclone RN",
       "wiki_url": "https://starcitizen.tools/Cyclone_RN",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1–2",
@@ -4670,6 +5087,10 @@
     "cyclone-tr": {
       "name": "Cyclone TR",
       "wiki_url": "https://starcitizen.tools/Cyclone_TR",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1–3",
@@ -4706,6 +5127,10 @@
     "greycat-cydnus": {
       "name": "Cydnus",
       "wiki_url": "https://starcitizen.tools/Cydnus",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "crew": "1–2",
@@ -4741,6 +5166,10 @@
     "kruger-d10-komet": {
       "name": "D10-Komet",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft"
       },
@@ -4752,6 +5181,10 @@
     "defender": {
       "name": "Defender",
       "wiki_url": "https://starcitizen.tools/Defender",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -4830,6 +5263,10 @@
     "dragonfly": {
       "name": "Dragonfly",
       "wiki_url": "https://starcitizen.tools/Dragonfly",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1–2",
@@ -4892,6 +5329,10 @@
     "dragonfly-star-kitten": {
       "name": "Dragonfly Star Kitten",
       "wiki_url": "https://starcitizen.tools/Dragonfly_Star_Kitten",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1–2",
@@ -4931,6 +5372,10 @@
     "dragonfly-yellowjacket": {
       "name": "Dragonfly Yellowjacket",
       "wiki_url": "https://starcitizen.tools/Dragonfly_Yellowjacket",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1–2",
@@ -4959,6 +5404,10 @@
     "vanduul-driller": {
       "name": "Driller",
       "wiki_url": "https://starcitizen.tools/Driller",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft",
         "career": "Combat",
@@ -5006,6 +5455,10 @@
     "e1-spirit": {
       "name": "E1 Spirit",
       "wiki_url": "https://starcitizen.tools/E1_Spirit",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "crew": "1–2",
@@ -5030,6 +5483,10 @@
     "eclipse": {
       "name": "Eclipse",
       "wiki_url": "https://starcitizen.tools/Eclipse",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5075,6 +5532,10 @@
     "eclipse-2950-best-in-show-edition": {
       "name": "Eclipse 2950 Best In Show Edition",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5103,6 +5564,10 @@
     "endeavor": {
       "name": "Endeavor",
       "wiki_url": "https://starcitizen.tools/Endeavor",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "500 SCU",
@@ -5128,6 +5593,10 @@
     "expanse": {
       "name": "Expanse",
       "wiki_url": "https://starcitizen.tools/Expanse",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "64 SCU",
@@ -5159,6 +5628,10 @@
     "f7-hornet-mk-wikelo": {
       "name": "F7 Hornet Mk Wikelo",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -5187,6 +5660,10 @@
     "hornet-f7a": {
       "name": "F7A Hornet Mk I",
       "wiki_url": "https://starcitizen.tools/F7A_Hornet_Mk_I",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5221,6 +5698,10 @@
     "f7a-mk-ii": {
       "name": "F7A Hornet Mk II",
       "wiki_url": "https://starcitizen.tools/F7A_Hornet_Mk_II",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "2 SCU",
@@ -5249,6 +5730,10 @@
     "hornet-f7c": {
       "name": "F7C Hornet Mk I",
       "wiki_url": "https://starcitizen.tools/F7C_Hornet_Mk_I",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "2 SCU",
@@ -5294,6 +5779,10 @@
     "hornet-f7c-mk-ii": {
       "name": "F7C Hornet Mk II",
       "wiki_url": "https://starcitizen.tools/F7C_Hornet_Mk_II",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "2 SCU",
@@ -5337,6 +5826,10 @@
     "f7c-hornet-wildfire-mk-i": {
       "name": "F7C Hornet Wildfire Mk I",
       "wiki_url": "https://starcitizen.tools/F7C_Hornet_Wildfire_Mk_I",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5371,6 +5864,10 @@
     "f7c-m-hornet-heartseeker-mk-ii": {
       "name": "F7C-M Hornet Heartseeker Mk II",
       "wiki_url": "https://starcitizen.tools/F7C-M_Hornet_Heartseeker_Mk_II",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -5399,6 +5896,10 @@
     "f7c-m-super-hornet-heartseeker-mk-i": {
       "name": "F7C-M Super Hornet Heartseeker Mk I",
       "wiki_url": "https://starcitizen.tools/F7C-M_Super_Hornet_Heartseeker_Mk_I",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -5427,6 +5928,10 @@
     "hornet-f7c-m": {
       "name": "F7C-M Super Hornet Mk I",
       "wiki_url": "https://starcitizen.tools/F7C-M_Super_Hornet_Mk_I",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -5455,6 +5960,10 @@
     "hornet-f7c-m-mk-ii": {
       "name": "F7C-M Super Hornet Mk II",
       "wiki_url": "https://starcitizen.tools/F7C-M_Super_Hornet_Mk_II",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -5489,6 +5998,10 @@
     "hornet-f7c-r": {
       "name": "F7C-R Hornet Tracker Mk I",
       "wiki_url": "https://starcitizen.tools/F7C-R_Hornet_Tracker_Mk_I",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5517,6 +6030,10 @@
     "hornet-f7c-r-mk-ii": {
       "name": "F7C-R Hornet Tracker Mk II",
       "wiki_url": "https://starcitizen.tools/F7C-R_Hornet_Tracker_Mk_II",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5569,6 +6086,10 @@
     "hornet-f7c-s": {
       "name": "F7C-S Hornet Ghost Mk I",
       "wiki_url": "https://starcitizen.tools/F7C-S_Hornet_Ghost_Mk_I",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5597,6 +6118,10 @@
     "hornet-f7c-s-mk-ii": {
       "name": "F7C-S Hornet Ghost Mk II",
       "wiki_url": "https://starcitizen.tools/F7C-S_Hornet_Ghost_Mk_II",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5649,6 +6174,10 @@
     "anvil-f7x-hornet": {
       "name": "F7X Hornet",
       "wiki_url": "https://starcitizen.tools/F7X_Hornet",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "crew": "1",
         "role": "Medium fighter",
@@ -5679,6 +6208,10 @@
     "anvil-f8-lightning": {
       "name": "F8 Lightning",
       "wiki_url": "https://starcitizen.tools/F8_Lightning",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5705,6 +6238,10 @@
     "anvil-f8a-lightning": {
       "name": "F8A Lightning",
       "wiki_url": "https://starcitizen.tools/F8A_Lightning",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5746,6 +6283,10 @@
     "f8c-lightning": {
       "name": "F8C Lightning",
       "wiki_url": "https://starcitizen.tools/F8C_Lightning",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5800,6 +6341,10 @@
     "f8c-lightning-executive-edition": {
       "name": "F8C Lightning Executive Edition",
       "wiki_url": "https://starcitizen.tools/F8C_Lightning_Executive_Edition",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5844,6 +6389,10 @@
     "f8c-lightning-pyam-exec-military": {
       "name": "F8C Lightning PYAM Exec Military",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5872,6 +6421,10 @@
     "f8c-lightning-pyam-exec-stealth": {
       "name": "F8C Lightning PYAM Exec Stealth",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5900,6 +6453,10 @@
     "f8c-lightning-wikelo-sneak-special": {
       "name": "F8C Lightning Wikelo Sneak Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5928,6 +6485,10 @@
     "f8c-lightning-wikelo-war-special": {
       "name": "F8C Lightning Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -5956,6 +6517,10 @@
     "sq42-flying-dump": {
       "name": "Flying Dump",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft"
       },
@@ -5969,6 +6534,10 @@
     "forge": {
       "name": "Forge",
       "wiki_url": "https://starcitizen.tools/Forge",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "crew": "1",
         "role": "Crafting / Refining / Mining",
@@ -6000,6 +6569,10 @@
     "fortune": {
       "name": "Fortune",
       "wiki_url": "https://starcitizen.tools/Fortune",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "16 SCU",
@@ -6069,6 +6642,10 @@
     "fortune-teach-s-special": {
       "name": "Fortune Teach's Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "16 SCU",
@@ -6098,6 +6675,10 @@
     "fortune-wikelo-special": {
       "name": "Fortune Wikelo Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "16 SCU",
@@ -6127,6 +6708,10 @@
     "freelancer": {
       "name": "Freelancer",
       "wiki_url": "https://starcitizen.tools/Freelancer",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "66 SCU",
@@ -6170,6 +6755,10 @@
     "freelancer-dur": {
       "name": "Freelancer DUR",
       "wiki_url": "https://starcitizen.tools/Freelancer_DUR",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "36 SCU",
@@ -6213,6 +6802,10 @@
     "freelancer-max": {
       "name": "Freelancer MAX",
       "wiki_url": "https://starcitizen.tools/Freelancer_MAX",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "120 SCU",
@@ -6271,6 +6864,10 @@
     "freelancer-mis": {
       "name": "Freelancer MIS",
       "wiki_url": "https://starcitizen.tools/Freelancer_MIS",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "36 SCU",
@@ -6309,6 +6906,10 @@
     "fury": {
       "name": "Fury",
       "wiki_url": "https://starcitizen.tools/Fury",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -6357,6 +6958,10 @@
     "fury-lx": {
       "name": "Fury LX",
       "wiki_url": "https://starcitizen.tools/Fury_LX",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -6400,6 +7005,10 @@
     "fury-mx": {
       "name": "Fury MX",
       "wiki_url": "https://starcitizen.tools/Fury_MX",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -6443,6 +7052,10 @@
     "g12": {
       "name": "G12",
       "wiki_url": "https://starcitizen.tools/G12",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "2 SCU",
@@ -6485,6 +7098,10 @@
     "g12a": {
       "name": "G12a",
       "wiki_url": "https://starcitizen.tools/G12a",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1–2",
@@ -6525,6 +7142,10 @@
     "g12r": {
       "name": "G12r",
       "wiki_url": "https://starcitizen.tools/G12r",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1–2",
@@ -6564,6 +7185,10 @@
     "galaxy": {
       "name": "Galaxy",
       "wiki_url": "https://starcitizen.tools/Galaxy",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "64 SCU",
@@ -6599,6 +7224,10 @@
     "genesis-starliner": {
       "name": "Genesis Starliner",
       "wiki_url": "https://starcitizen.tools/Genesis_Starliner",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "300 SCU",
@@ -6625,6 +7254,10 @@
     "gladiator": {
       "name": "Gladiator",
       "wiki_url": "https://starcitizen.tools/Gladiator",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -6688,6 +7321,10 @@
     "gladius": {
       "name": "Gladius",
       "wiki_url": "https://starcitizen.tools/Gladius",
+      "gold_standard": {
+        "date": "2021-04-22",
+        "patch": "3.13.0"
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -6754,6 +7391,10 @@
     "gladius-dunlevy": {
       "name": "Gladius Dunlevy",
       "wiki_url": "https://starcitizen.tools/Gladius_Dunlevy",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -6782,6 +7423,10 @@
     "gladius-pirate": {
       "name": "Gladius Pirate",
       "wiki_url": "https://starcitizen.tools/Gladius_Pirate",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -6810,6 +7455,10 @@
     "gladius-valiant": {
       "name": "Gladius Valiant",
       "wiki_url": "https://starcitizen.tools/Gladius_Valiant",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -6846,6 +7495,10 @@
     "glaive": {
       "name": "Glaive",
       "wiki_url": "https://starcitizen.tools/Glaive",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -6870,6 +7523,10 @@
     "vanduul-glaive-v2": {
       "name": "Glaive (V2)",
       "wiki_url": "https://starcitizen.tools/Glaive",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -6898,6 +7555,10 @@
     "golem": {
       "name": "Golem",
       "wiki_url": "https://starcitizen.tools/Golem",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -6972,6 +7633,10 @@
     "golem-alliance": {
       "name": "Golem Alliance",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -7001,6 +7666,10 @@
     "golem-ox": {
       "name": "Golem OX",
       "wiki_url": "https://starcitizen.tools/Golem_OX",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "64 SCU",
@@ -7050,6 +7719,10 @@
     "golem-teach-s-special": {
       "name": "Golem Teach's Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -7079,6 +7752,10 @@
     "golem-wikelo-work-special": {
       "name": "Golem Wikelo Work Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -7108,6 +7785,10 @@
     "guardian": {
       "name": "Guardian",
       "wiki_url": "https://starcitizen.tools/Guardian",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -7171,6 +7852,10 @@
     "guardian-mx": {
       "name": "Guardian MX",
       "wiki_url": "https://starcitizen.tools/Guardian_MX",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -7229,6 +7914,10 @@
     "guardian-mx-wikelo-war-special": {
       "name": "Guardian MX Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -7257,6 +7946,10 @@
     "guardian-qi": {
       "name": "Guardian QI",
       "wiki_url": "https://starcitizen.tools/Guardian_QI",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -7291,6 +7984,10 @@
     "guardian-qi-wikelo-special": {
       "name": "Guardian QI Wikelo Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -7319,6 +8016,10 @@
     "guardian-wikelo-war-special": {
       "name": "Guardian Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -7347,6 +8048,10 @@
     "greys-halo": {
       "name": "Halo",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {},
       "current_price": {},
       "price_history": [],
@@ -7362,6 +8067,10 @@
     "hammerhead": {
       "name": "Hammerhead",
       "wiki_url": "https://starcitizen.tools/Hammerhead",
+      "gold_standard": {
+        "date": "2026-05-14",
+        "patch": "4.8.0"
+      },
       "specs": {
         "career": "Combat",
         "cargo": "64 SCU",
@@ -7415,6 +8124,10 @@
     "hammerhead-2949-best-in-show-edition": {
       "name": "Hammerhead 2949 Best In Show Edition",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "64 SCU",
@@ -7444,6 +8157,10 @@
     "vanduul-harvester": {
       "name": "Harvester",
       "wiki_url": "https://starcitizen.tools/Harvester",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Vehicle",
         "career": "Industrial",
@@ -7460,6 +8177,10 @@
     "hawk": {
       "name": "Hawk",
       "wiki_url": "https://starcitizen.tools/Hawk",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -7497,6 +8218,10 @@
     "herald": {
       "name": "Herald",
       "wiki_url": "https://starcitizen.tools/Herald",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "crew": "1",
@@ -7550,6 +8275,10 @@
     "hermes": {
       "name": "Hermes",
       "wiki_url": "https://starcitizen.tools/Hermes",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "288 SCU",
@@ -7614,6 +8343,10 @@
     "anvil-auxilia": {
       "name": "HM6 Auxilia",
       "wiki_url": "https://starcitizen.tools/Auxilia",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -7644,6 +8377,10 @@
     "ballista": {
       "name": "HM6 Ballista",
       "wiki_url": "https://starcitizen.tools/Ballista",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -7685,6 +8422,10 @@
     "ballista-dunestalker": {
       "name": "HM6 Ballista Dunestalker",
       "wiki_url": "https://starcitizen.tools/Ballista_Dunestalker",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {},
       "current_price": {
         "availability": "Not available for sale",
@@ -7698,6 +8439,10 @@
     "ballista-snowblind": {
       "name": "HM6 Ballista Snowblind",
       "wiki_url": "https://starcitizen.tools/Ballista_Snowblind",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {},
       "current_price": {
         "availability": "Not available for sale",
@@ -7711,6 +8456,10 @@
     "centurion": {
       "name": "HM6 Centurion",
       "wiki_url": "https://starcitizen.tools/Centurion",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1–2",
@@ -7747,6 +8496,10 @@
     "spartan": {
       "name": "HM6 Spartan",
       "wiki_url": "https://starcitizen.tools/Spartan",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -7794,6 +8547,10 @@
     "hornet-f7a-mk-ii-pyam-exec-military": {
       "name": "Hornet F7A Mk II PYAM Exec Military",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "2 SCU",
@@ -7822,6 +8579,10 @@
     "hornet-f7a-mk-ii-pyam-exec-stealth": {
       "name": "Hornet F7A Mk II PYAM Exec Stealth",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "2 SCU",
@@ -7850,6 +8611,10 @@
     "hoverquad": {
       "name": "HoverQuad",
       "wiki_url": "https://starcitizen.tools/HoverQuad",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -7903,6 +8668,10 @@
     "hull-a": {
       "name": "Hull A",
       "wiki_url": "https://starcitizen.tools/Hull_A",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "64 SCU",
@@ -7977,6 +8746,10 @@
     "hull-b": {
       "name": "Hull B",
       "wiki_url": "https://starcitizen.tools/Hull_B",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "512 SCU",
@@ -8066,6 +8839,10 @@
     "hull-c": {
       "name": "Hull C",
       "wiki_url": "https://starcitizen.tools/Hull_C",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "4,608 SCU",
@@ -8115,6 +8892,10 @@
     "hull-d": {
       "name": "Hull D",
       "wiki_url": "https://starcitizen.tools/Hull_D",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "6,912 SCU",
@@ -8157,6 +8938,10 @@
     "hull-e": {
       "name": "Hull E",
       "wiki_url": "https://starcitizen.tools/Hull_E",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "12,288 SCU",
@@ -8199,6 +8984,10 @@
     "vanduul-hunter": {
       "name": "Hunter",
       "wiki_url": "https://starcitizen.tools/Hunter",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "crew": "35",
         "height": "98 m",
@@ -8234,6 +9023,10 @@
     "hurricane": {
       "name": "Hurricane",
       "wiki_url": "https://starcitizen.tools/Hurricane",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "2",
@@ -8300,6 +9093,10 @@
     "hyon": {
       "name": "Hyun",
       "wiki_url": "https://starcitizen.tools/Hy%C5%ABn",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -8345,6 +9142,10 @@
     "idris-m": {
       "name": "Idris-M",
       "wiki_url": "https://starcitizen.tools/Idris-M",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "1,326 SCU",
@@ -8390,6 +9191,10 @@
     "idris-p": {
       "name": "Idris-P",
       "wiki_url": "https://starcitizen.tools/Idris-P",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "1,374 SCU",
@@ -8450,6 +9255,10 @@
     "idris-p-wikelo-war-special": {
       "name": "Idris-P Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "1,374 SCU",
@@ -8479,6 +9288,10 @@
     "intrepid": {
       "name": "Intrepid",
       "wiki_url": "https://starcitizen.tools/Intrepid",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "8 SCU",
@@ -8543,6 +9356,10 @@
     "intrepid-wikelo-work-special": {
       "name": "Intrepid Wikelo Work Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "8 SCU",
@@ -8572,6 +9389,10 @@
     "ironclad": {
       "name": "Ironclad",
       "wiki_url": "https://starcitizen.tools/Ironclad",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "2,200 SCU",
@@ -8658,6 +9479,10 @@
     "ironclad-assault": {
       "name": "Ironclad Assault",
       "wiki_url": "https://starcitizen.tools/Ironclad_Assault",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "1,440 SCU",
@@ -8737,6 +9562,10 @@
     "ironclad-assault-wikelo-war-special": {
       "name": "Ironclad Assault Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "1,440 SCU",
@@ -8766,6 +9595,10 @@
     "ironclad-wikelo-work-special": {
       "name": "Ironclad Wikelo Work Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "2,200 SCU",
@@ -8795,6 +9628,10 @@
     "javelin": {
       "name": "Javelin",
       "wiki_url": "https://starcitizen.tools/Javelin",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "5,400 SCU",
@@ -8853,6 +9690,10 @@
     "khartu-al": {
       "name": "Khartu-Al",
       "wiki_url": "https://starcitizen.tools/Khartu-al",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -8938,6 +9779,10 @@
     "vanduul-kingship": {
       "name": "Kingship",
       "wiki_url": "https://starcitizen.tools/Kingship",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "crew": "1,400",
         "height": "670 m",
@@ -8962,6 +9807,10 @@
     "kraken": {
       "name": "Kraken",
       "wiki_url": "https://starcitizen.tools/Kraken",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "3,792 SCU",
@@ -9073,6 +9922,10 @@
     "kraken-privateer": {
       "name": "Kraken Privateer",
       "wiki_url": "https://starcitizen.tools/Kraken_Privateer",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "768 SCU",
@@ -9098,6 +9951,10 @@
     "l-21-wolf": {
       "name": "L-21 Wolf",
       "wiki_url": "https://starcitizen.tools/L-21_Wolf",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -9161,6 +10018,10 @@
     "l-21-wolf-wikelo-sneak-special": {
       "name": "L-21 Wolf Wikelo Sneak Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -9189,6 +10050,10 @@
     "l-21-wolf-wikelo-war-special": {
       "name": "L-21 Wolf Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -9217,6 +10082,10 @@
     "l-22-alpha-wolf": {
       "name": "L-22 Alpha Wolf",
       "wiki_url": "https://starcitizen.tools/L-22_Alpha_Wolf",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -9260,6 +10129,10 @@
     "l-22-alpha-wolf-wikelo-war-special": {
       "name": "L-22 Alpha Wolf Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -9288,6 +10161,10 @@
     "legionnaire": {
       "name": "Legionnaire",
       "wiki_url": "https://starcitizen.tools/Legionnaire",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -9322,6 +10199,10 @@
     "liberator": {
       "name": "Liberator",
       "wiki_url": "https://starcitizen.tools/Liberator",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "400 SCU",
@@ -9397,6 +10278,10 @@
     "vanduul-lightfire": {
       "name": "Lightfire",
       "wiki_url": "https://starcitizen.tools/Lightfire",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft",
         "career": "Support",
@@ -9434,6 +10319,10 @@
     "lynx": {
       "name": "Lynx",
       "wiki_url": "https://starcitizen.tools/Lynx",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1–2",
@@ -9501,6 +10390,10 @@
     "m2-hercules-starlifter": {
       "name": "M2 Hercules Starlifter",
       "wiki_url": "https://starcitizen.tools/M2_Hercules_Starlifter",
+      "gold_standard": {
+        "date": "2021-05",
+        "patch": "3.13.1"
+      },
       "specs": {
         "career": "Combat",
         "cargo": "522 SCU",
@@ -9560,6 +10453,10 @@
     "m50": {
       "name": "M50",
       "wiki_url": "https://starcitizen.tools/M50",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -9607,6 +10504,10 @@
     "m60-mxympmyr": {
       "name": "M60",
       "wiki_url": "https://starcitizen.tools/M60",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -9650,6 +10551,10 @@
     "m80": {
       "name": "M80",
       "wiki_url": "https://starcitizen.tools/M80",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "2.366 SCU",
@@ -9709,6 +10614,10 @@
     "m80-wikelo-sneak-special": {
       "name": "M80 Wikelo Sneak Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "2.366 SCU",
@@ -9738,6 +10647,10 @@
     "mantis": {
       "name": "Mantis",
       "wiki_url": "https://starcitizen.tools/Mantis",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -9781,6 +10694,10 @@
     "marauder": {
       "name": "Marauder",
       "wiki_url": "https://starcitizen.tools/Marauder",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -9820,6 +10737,10 @@
     "vanduul-mauler": {
       "name": "Mauler",
       "wiki_url": "https://starcitizen.tools/Mauler",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "19",
@@ -9847,6 +10768,10 @@
     "mdc": {
       "name": "MDC",
       "wiki_url": "https://starcitizen.tools/MDC",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "0.25 SCU",
@@ -9905,6 +10830,10 @@
     "merchantman": {
       "name": "Merchantman",
       "wiki_url": "https://starcitizen.tools/Merchantman",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "2,880 SCU",
@@ -10061,6 +10990,10 @@
     "mercury-star-runner": {
       "name": "Mercury Star Runner",
       "wiki_url": "https://starcitizen.tools/Mercury_Star_Runner",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "114 SCU",
@@ -10099,6 +11032,10 @@
     "meteor": {
       "name": "Meteor",
       "wiki_url": "https://starcitizen.tools/Meteor",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -10152,6 +11089,10 @@
     "meteor-pyam-exec": {
       "name": "Meteor PYAM Exec",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -10180,6 +11121,10 @@
     "meteor-wikelo-sneak-special": {
       "name": "Meteor Wikelo Sneak Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -10208,6 +11153,10 @@
     "mfc": {
       "name": "MFC",
       "wiki_url": "https://starcitizen.tools/MFC",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "2 SCU",
@@ -10246,6 +11195,10 @@
     "mole": {
       "name": "MOLE",
       "wiki_url": "https://starcitizen.tools/MOLE",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -10330,6 +11283,10 @@
     "mole-alliance": {
       "name": "MOLE Alliance",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -10359,6 +11316,10 @@
     "mole-carbon-edition": {
       "name": "MOLE Carbon Edition",
       "wiki_url": "https://starcitizen.tools/MOLE",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -10443,6 +11404,10 @@
     "mole-talus-edition": {
       "name": "MOLE Talus Edition",
       "wiki_url": "https://starcitizen.tools/MOLE",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -10527,6 +11492,10 @@
     "mole-teach-s-special": {
       "name": "MOLE Teach's Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -10556,6 +11525,10 @@
     "moth": {
       "name": "MOTH",
       "wiki_url": "https://starcitizen.tools/MOTH",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "224 SCU",
@@ -10615,6 +11588,10 @@
     "mpuv-cargo": {
       "name": "MPUV Cargo",
       "wiki_url": "https://starcitizen.tools/MPUV_Cargo",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "2 SCU",
@@ -10664,6 +11641,10 @@
     "mpuv-personnel": {
       "name": "MPUV Personnel",
       "wiki_url": "https://starcitizen.tools/MPUV_Personnel",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "crew": "1",
@@ -10707,6 +11688,10 @@
     "mpuv-tractor": {
       "name": "MPUV Tractor",
       "wiki_url": "https://starcitizen.tools/MPUV_Tractor",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "16 SCU",
@@ -10776,6 +11761,10 @@
     "mtc": {
       "name": "MTC",
       "wiki_url": "https://starcitizen.tools/MTC",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "0.5 SCU",
@@ -10839,6 +11828,10 @@
     "mule": {
       "name": "Mule",
       "wiki_url": "https://starcitizen.tools/Mule",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "1 SCU",
@@ -10892,6 +11885,10 @@
     "mustang-alpha": {
       "name": "Mustang Alpha",
       "wiki_url": "https://starcitizen.tools/Mustang_Alpha",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "4 SCU",
@@ -10951,6 +11948,10 @@
     "mustang-alpha-vindicator": {
       "name": "Mustang Alpha Vindicator",
       "wiki_url": "https://starcitizen.tools/Mustang_Alpha_Vindicator",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "4 SCU",
@@ -10986,6 +11987,10 @@
     "mustang-beta": {
       "name": "Mustang Beta",
       "wiki_url": "https://starcitizen.tools/Mustang_Beta",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "crew": "1",
@@ -11029,6 +12034,10 @@
     "mustang-delta": {
       "name": "Mustang Delta",
       "wiki_url": "https://starcitizen.tools/Mustang_Delta",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -11072,6 +12081,10 @@
     "mustang-gamma": {
       "name": "Mustang Gamma",
       "wiki_url": "https://starcitizen.tools/Mustang_Gamma",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -11120,6 +12133,10 @@
     "mustang-omega": {
       "name": "Mustang Omega",
       "wiki_url": "https://starcitizen.tools/Mustang_Omega",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -11159,6 +12176,10 @@
     "nautilus": {
       "name": "Nautilus",
       "wiki_url": "https://starcitizen.tools/Nautilus",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "64 SCU",
@@ -11199,6 +12220,10 @@
     "nautilus-solstice-edition": {
       "name": "Nautilus Solstice Edition",
       "wiki_url": "https://starcitizen.tools/Nautilus",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "64 SCU",
@@ -11239,6 +12264,10 @@
     "nomad": {
       "name": "Nomad",
       "wiki_url": "https://starcitizen.tools/Nomad",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "24 SCU",
@@ -11308,6 +12337,10 @@
     "nomad-teach-s-special": {
       "name": "Nomad Teach's Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "24 SCU",
@@ -11337,6 +12370,10 @@
     "nova": {
       "name": "Nova",
       "wiki_url": "https://starcitizen.tools/Nova",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1–3",
@@ -11377,6 +12414,10 @@
     "nox": {
       "name": "Nox",
       "wiki_url": "https://starcitizen.tools/Nox",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -11430,6 +12471,10 @@
     "nox-kue": {
       "name": "Nox Kue",
       "wiki_url": "https://starcitizen.tools/Nox_Kue",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -11469,6 +12514,10 @@
     "nox-wikelo-special": {
       "name": "Nox Wikelo Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -11497,6 +12546,10 @@
     "battlecruiser": {
       "name": "Odin Battlecruiser",
       "wiki_url": "https://starcitizen.tools/Odin",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "8,000 SCU",
@@ -11547,6 +12600,10 @@
     "odyssey": {
       "name": "Odyssey",
       "wiki_url": "https://starcitizen.tools/Odyssey",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "252 SCU",
@@ -11571,6 +12628,10 @@
     "orion": {
       "name": "Orion",
       "wiki_url": "https://starcitizen.tools/Orion",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "384 SCU",
@@ -11597,6 +12658,10 @@
     "p-52-merlin": {
       "name": "P-52 Merlin",
       "wiki_url": "https://starcitizen.tools/P-52_Merlin",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -11640,6 +12705,10 @@
     "p-72-archimedes": {
       "name": "P-72 Archimedes",
       "wiki_url": "https://starcitizen.tools/P-72_Archimedes",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -11677,6 +12746,10 @@
     "p-72-archimedes-emerald": {
       "name": "P-72 Archimedes Emerald",
       "wiki_url": "https://starcitizen.tools/P-72_Archimedes_Emerald",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -11711,6 +12784,10 @@
     "paladin": {
       "name": "Paladin",
       "wiki_url": "https://starcitizen.tools/Paladin",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "4 SCU",
@@ -11765,6 +12842,10 @@
     "pegasus": {
       "name": "Pegasus",
       "wiki_url": "https://starcitizen.tools/Pegasus",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft",
         "career": "Combat",
@@ -11797,6 +12878,10 @@
     "pelican-mxi62pli": {
       "name": "PELICAN",
       "wiki_url": "https://starcitizen.tools/Pelican",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {},
       "current_price": {
         "availability": "Not on sale yet",
@@ -11816,6 +12901,10 @@
     "perseus": {
       "name": "Perseus",
       "wiki_url": "https://starcitizen.tools/Perseus",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "96 SCU",
@@ -11875,6 +12964,10 @@
     "pioneer": {
       "name": "Pioneer",
       "wiki_url": "https://starcitizen.tools/Pioneer",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "1,000 SCU",
@@ -11921,6 +13014,10 @@
     "pitbull": {
       "name": "Pitbull",
       "wiki_url": "https://starcitizen.tools/Pitbull",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -11979,6 +13076,10 @@
     "pitbull-wikelo-sneak-special": {
       "name": "Pitbull Wikelo Sneak Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -12007,6 +13108,10 @@
     "polaris": {
       "name": "Polaris",
       "wiki_url": "https://starcitizen.tools/Polaris",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "576 SCU",
@@ -12107,6 +13212,10 @@
     "polaris-wikelo-special": {
       "name": "Polaris Wikelo Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "576 SCU",
@@ -12136,6 +13245,10 @@
     "prospector": {
       "name": "Prospector",
       "wiki_url": "https://starcitizen.tools/Prospector",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -12194,6 +13307,10 @@
     "prospector-alliance": {
       "name": "Prospector Alliance",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -12223,6 +13340,10 @@
     "prospector-wikelo-work-special": {
       "name": "Prospector Wikelo Work Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "32 SCU",
@@ -12252,6 +13373,10 @@
     "prowler": {
       "name": "Prowler",
       "wiki_url": "https://starcitizen.tools/Prowler",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "2",
@@ -12331,6 +13456,10 @@
     "prowler-utility": {
       "name": "Prowler Utility",
       "wiki_url": "https://starcitizen.tools/Prowler_Utility",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "32 SCU",
@@ -12405,6 +13534,10 @@
     "prowler-utility-wikelo-work-special": {
       "name": "Prowler Utility Wikelo Work Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "32 SCU",
@@ -12434,6 +13567,10 @@
     "ptv": {
       "name": "PTV",
       "wiki_url": "https://starcitizen.tools/PTV",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1–2",
@@ -12491,6 +13628,10 @@
     "pulse": {
       "name": "Pulse",
       "wiki_url": "https://starcitizen.tools/Pulse",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -12539,6 +13680,10 @@
     "pulse-lx": {
       "name": "Pulse LX",
       "wiki_url": "https://starcitizen.tools/Pulse_LX",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -12587,6 +13732,10 @@
     "pulse-wikelo-special": {
       "name": "Pulse Wikelo Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -12615,6 +13764,10 @@
     "raft": {
       "name": "Raft",
       "wiki_url": "https://starcitizen.tools/RAFT",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "192 SCU",
@@ -12684,6 +13837,10 @@
     "raft-wikelo-work-special": {
       "name": "RAFT Wikelo Work Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "192 SCU",
@@ -12713,6 +13870,10 @@
     "railen": {
       "name": "Railen",
       "wiki_url": "https://starcitizen.tools/Railen",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "640 SCU",
@@ -12828,6 +13989,10 @@
     "ranger-cv": {
       "name": "Ranger CV",
       "wiki_url": "https://starcitizen.tools/Ranger_CV",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "0.375 SCU",
@@ -12853,6 +14018,10 @@
     "ranger-rc": {
       "name": "Ranger RC",
       "wiki_url": "https://starcitizen.tools/Ranger_RC",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -12877,6 +14046,10 @@
     "ranger-tr": {
       "name": "Ranger TR",
       "wiki_url": "https://starcitizen.tools/Ranger_TR",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -12901,6 +14074,10 @@
     "raptor-mxi627qv": {
       "name": "RAPTOR",
       "wiki_url": "https://starcitizen.tools/RAPTOR",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {},
       "current_price": {
         "availability": "Referral reward",
@@ -12935,6 +14112,10 @@
     "razor": {
       "name": "Razor",
       "wiki_url": "https://starcitizen.tools/Razor",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -12998,6 +14179,10 @@
     "razor-ex": {
       "name": "Razor EX",
       "wiki_url": "https://starcitizen.tools/Razor_EX",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -13040,6 +14225,10 @@
     "razor-lx": {
       "name": "Razor LX",
       "wiki_url": "https://starcitizen.tools/Razor_LX",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -13082,6 +14271,10 @@
     "reclaimer": {
       "name": "Reclaimer",
       "wiki_url": "https://starcitizen.tools/Reclaimer",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "420 SCU",
@@ -13156,6 +14349,10 @@
     "reclaimer-2949-best-in-show-edition": {
       "name": "Reclaimer 2949 Best In Show Edition",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "420 SCU",
@@ -13185,6 +14382,10 @@
     "reclaimer-teach-s-special": {
       "name": "Reclaimer Teach's Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "420 SCU",
@@ -13214,6 +14415,10 @@
     "redeemer": {
       "name": "Redeemer",
       "wiki_url": "https://starcitizen.tools/Redeemer",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "2 SCU",
@@ -13281,6 +14486,10 @@
     "reliant-kore": {
       "name": "Reliant Kore",
       "wiki_url": "https://starcitizen.tools/Reliant_Kore",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "6 SCU",
@@ -13335,6 +14544,10 @@
     "reliant-mako": {
       "name": "Reliant Mako",
       "wiki_url": "https://starcitizen.tools/Reliant_Mako",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "crew": "1–2",
@@ -13372,6 +14585,10 @@
     "reliant-sen": {
       "name": "Reliant Sen",
       "wiki_url": "https://starcitizen.tools/Reliant_Sen",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "crew": "1–2",
@@ -13409,6 +14626,10 @@
     "reliant-tana": {
       "name": "Reliant Tana",
       "wiki_url": "https://starcitizen.tools/Reliant_Tana",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "1 SCU",
@@ -13447,6 +14668,10 @@
     "retaliator": {
       "name": "Retaliator",
       "wiki_url": "https://starcitizen.tools/Retaliator",
+      "gold_standard": {
+        "date": "2024-09",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "4–7",
@@ -13508,6 +14733,10 @@
     "rsi-retribution": {
       "name": "Retribution",
       "wiki_url": "https://starcitizen.tools/Retribution",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft",
         "career": "Combat",
@@ -13527,6 +14756,10 @@
     "roc": {
       "name": "ROC",
       "wiki_url": "https://starcitizen.tools/ROC",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "1.2 SCU",
@@ -13600,6 +14833,10 @@
     "roc-ds": {
       "name": "ROC-DS",
       "wiki_url": "https://starcitizen.tools/ROC-DS",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "3.4 SCU",
@@ -13648,6 +14885,10 @@
     "s65-stingray": {
       "name": "S65 Stingray",
       "wiki_url": "https://starcitizen.tools/S-65_Stingray",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -13707,6 +14948,10 @@
     "sabre": {
       "name": "Sabre",
       "wiki_url": "https://starcitizen.tools/Sabre",
+      "gold_standard": {
+        "date": "2021-08-06",
+        "patch": "3.14.0"
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -13765,6 +15010,10 @@
     "sabre-comet": {
       "name": "Sabre Comet",
       "wiki_url": "https://starcitizen.tools/Sabre_Comet",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -13802,6 +15051,10 @@
     "sabre-firebird": {
       "name": "Sabre Firebird",
       "wiki_url": "https://starcitizen.tools/Sabre_Firebird",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -13845,6 +15098,10 @@
     "sabre-firebird-wikelo-war-special": {
       "name": "Sabre Firebird Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -13873,6 +15130,10 @@
     "sabre-peregrine": {
       "name": "Sabre Peregrine",
       "wiki_url": "https://starcitizen.tools/Sabre_Peregrine",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -13910,6 +15171,10 @@
     "sabre-peregrine-wikelo-speedy-special": {
       "name": "Sabre Peregrine Wikelo Speedy Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -13938,6 +15203,10 @@
     "sabre-raven": {
       "name": "Sabre Raven",
       "wiki_url": "https://starcitizen.tools/Sabre_Raven",
+      "gold_standard": {
+        "date": "2024-05-16",
+        "patch": "3.23.1"
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -13966,6 +15235,10 @@
     "sabre-raven-ex": {
       "name": "Sabre Raven EX",
       "wiki_url": "https://starcitizen.tools/Sabre_Raven_EX",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Spacecraft",
         "career": "Combat",
@@ -14016,6 +15289,10 @@
     "salvation": {
       "name": "Salvation",
       "wiki_url": "https://starcitizen.tools/Salvation",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "6 SCU",
@@ -14085,6 +15362,10 @@
     "san-tok-yai": {
       "name": "San'tok.yāi",
       "wiki_url": "https://starcitizen.tools/San%27tok.y%C4%81i",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -14163,6 +15444,10 @@
     "scorpius": {
       "name": "Scorpius",
       "wiki_url": "https://starcitizen.tools/Scorpius",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -14216,6 +15501,10 @@
     "scorpius-antares": {
       "name": "Scorpius Antares",
       "wiki_url": "https://starcitizen.tools/Scorpius_Antares",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -14259,6 +15548,10 @@
     "scorpius-wikelo-sneak-special": {
       "name": "Scorpius Wikelo Sneak Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -14287,6 +15580,10 @@
     "scythe": {
       "name": "Scythe",
       "wiki_url": "https://starcitizen.tools/Scythe",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -14311,6 +15608,10 @@
     "vanduul-scythe-v2": {
       "name": "Scythe (V2)",
       "wiki_url": "https://starcitizen.tools/Scythe",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -14349,6 +15650,10 @@
     "shiv": {
       "name": "Shiv",
       "wiki_url": "https://starcitizen.tools/Shiv",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "32 SCU",
@@ -14403,6 +15708,10 @@
     "skylark": {
       "name": "Skylark",
       "wiki_url": "https://starcitizen.tools/Skylark",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -14452,6 +15761,10 @@
     "srv": {
       "name": "SRV",
       "wiki_url": "https://starcitizen.tools/SRV",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "cargo": "12 SCU",
@@ -14495,6 +15808,10 @@
     "starfarer": {
       "name": "Starfarer",
       "wiki_url": "https://starcitizen.tools/Starfarer",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "cargo": "291 SCU",
@@ -14554,6 +15871,10 @@
     "starfarer-gemini": {
       "name": "Starfarer Gemini",
       "wiki_url": "https://starcitizen.tools/Starfarer_Gemini",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "cargo": "291 SCU",
@@ -14592,6 +15913,10 @@
     "starfarer-teach-s-special": {
       "name": "Starfarer Teach's Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "cargo": "291 SCU",
@@ -14621,6 +15946,10 @@
     "starlancer-bld": {
       "name": "Starlancer BLD",
       "wiki_url": "https://starcitizen.tools/Starlancer_BLD",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "cargo": "128 SCU",
         "height": "16 m",
@@ -14650,6 +15979,10 @@
     "starlancer-max": {
       "name": "Starlancer MAX",
       "wiki_url": "https://starcitizen.tools/Starlancer_MAX",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "224 SCU",
@@ -14704,6 +16037,10 @@
     "starlancer-max-wikelo-work-special": {
       "name": "Starlancer MAX Wikelo Work Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "224 SCU",
@@ -14733,6 +16070,10 @@
     "starlancer-tac": {
       "name": "Starlancer TAC",
       "wiki_url": "https://starcitizen.tools/Starlancer_TAC",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "96 SCU",
@@ -14802,6 +16143,10 @@
     "starlancer-tac-wikelo-war-special": {
       "name": "Starlancer TAC Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "96 SCU",
@@ -14831,6 +16176,10 @@
     "starlite": {
       "name": "Starlite",
       "wiki_url": "https://starcitizen.tools/Starlite",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "cargo": "40 SCU",
@@ -14890,6 +16239,10 @@
     "starlite-wikelo-work-special": {
       "name": "Starlite Wikelo Work Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "cargo": "40 SCU",
@@ -14919,6 +16272,10 @@
     "stinger": {
       "name": "Stinger",
       "wiki_url": "https://starcitizen.tools/Stinger",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -14945,6 +16302,10 @@
     "storm": {
       "name": "Storm",
       "wiki_url": "https://starcitizen.tools/Storm",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -14981,6 +16342,10 @@
     "storm-aa": {
       "name": "Storm AA",
       "wiki_url": "https://starcitizen.tools/Storm_AA",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1",
@@ -15017,6 +16382,10 @@
     "stv": {
       "name": "STV",
       "wiki_url": "https://starcitizen.tools/STV",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "0.2 SCU",
@@ -15075,6 +16444,10 @@
     "syulen": {
       "name": "Syulen",
       "wiki_url": "https://starcitizen.tools/Syulen",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "6 SCU",
@@ -15119,6 +16492,10 @@
     "syulen-pyam-exec-military": {
       "name": "Syulen PYAM Exec Military",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "6 SCU",
@@ -15148,6 +16525,10 @@
     "syulen-pyam-exec-stealth": {
       "name": "Syulen PYAM Exec Stealth",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "6 SCU",
@@ -15177,6 +16558,10 @@
     "talon": {
       "name": "Talon",
       "wiki_url": "https://starcitizen.tools/Talon",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -15230,6 +16615,10 @@
     "talon-shrike": {
       "name": "Talon Shrike",
       "wiki_url": "https://starcitizen.tools/Talon_Shrike",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -15267,6 +16656,10 @@
     "terrapin": {
       "name": "Terrapin",
       "wiki_url": "https://starcitizen.tools/Terrapin",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "crew": "1–2",
@@ -15309,6 +16702,10 @@
     "terrapin-medic": {
       "name": "Terrapin Medic",
       "wiki_url": "https://starcitizen.tools/Terrapin_Medic",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "crew": "1",
@@ -15346,6 +16743,10 @@
     "terrapin-medic-wikelo-savior-special": {
       "name": "Terrapin Medic Wikelo Savior Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "crew": "1",
@@ -15374,6 +16775,10 @@
     "tiburon": {
       "name": "Tiburon",
       "wiki_url": "https://starcitizen.tools/Tiburon",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "64 SCU",
@@ -15423,6 +16828,10 @@
     "tiburon-wikelo-war-special": {
       "name": "Tiburon Wikelo War Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "64 SCU",
@@ -15452,6 +16861,10 @@
     "titan-suit": {
       "name": "Titan Suit",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "type": "Ground vehicle",
         "career": "Combat",
@@ -15489,6 +16902,10 @@
     "tylui": {
       "name": "Tylui",
       "wiki_url": "https://starcitizen.tools/Tyilui",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "96 SCU",
@@ -15524,6 +16941,10 @@
     "ursa": {
       "name": "Ursa",
       "wiki_url": "https://starcitizen.tools/Ursa",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "crew": "1–2",
@@ -15581,6 +17002,10 @@
     "ursa-medivac": {
       "name": "Ursa Medivac",
       "wiki_url": "https://starcitizen.tools/Ursa_Medivac",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "crew": "1–3",
@@ -15626,6 +17051,10 @@
     "ursa-medivac-wikelo-special": {
       "name": "Ursa Medivac Wikelo Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Support",
         "crew": "1–3",
@@ -15652,6 +17081,10 @@
     "ursa-rover-fortuna": {
       "name": "Ursa Rover Fortuna",
       "wiki_url": "https://starcitizen.tools/Ursa_Fortuna",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "2 SCU",
@@ -15686,6 +17119,10 @@
     "utv": {
       "name": "UTV",
       "wiki_url": "https://starcitizen.tools/UTV",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Ground",
         "cargo": "1 SCU",
@@ -15744,6 +17181,10 @@
     "valkyrie": {
       "name": "Valkyrie",
       "wiki_url": "https://starcitizen.tools/Valkyrie",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "90 SCU",
@@ -15801,6 +17242,10 @@
     "valkyrie-2950-best-in-show-edition": {
       "name": "Valkyrie 2950 Best In Show Edition",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "90 SCU",
@@ -15830,6 +17275,10 @@
     "valkyrie-liberator-edition": {
       "name": "Valkyrie Liberator Edition",
       "wiki_url": "https://starcitizen.tools/Valkyrie_Liberator",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "90 SCU",
@@ -15866,6 +17315,10 @@
     "vanguard-harbinger": {
       "name": "Vanguard Harbinger",
       "wiki_url": "https://starcitizen.tools/Vanguard_Harbinger",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "2",
@@ -15903,6 +17356,10 @@
     "vanguard-hoplite": {
       "name": "Vanguard Hoplite",
       "wiki_url": "https://starcitizen.tools/Vanguard_Hoplite",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1–2",
@@ -15948,6 +17405,10 @@
     "vanguard-sentinel": {
       "name": "Vanguard Sentinel",
       "wiki_url": "https://starcitizen.tools/Vanguard_Sentinel",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "2",
@@ -15985,6 +17446,10 @@
     "vanguard-warden": {
       "name": "Vanguard Warden",
       "wiki_url": "https://starcitizen.tools/Vanguard_Warden",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "2",
@@ -16033,6 +17498,10 @@
     "vanduul-void": {
       "name": "Void",
       "wiki_url": "https://starcitizen.tools/Void",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "height": "33 m",
         "length": "124 m",
@@ -16062,6 +17531,10 @@
     "vulcan": {
       "name": "Vulcan",
       "wiki_url": "https://starcitizen.tools/Vulcan",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Multi-role",
         "cargo": "12 SCU",
@@ -16096,6 +17569,10 @@
     "vulture": {
       "name": "Vulture",
       "wiki_url": "https://starcitizen.tools/Vulture",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "12 SCU",
@@ -16180,6 +17657,10 @@
     "vulture-teach-s-special": {
       "name": "Vulture Teach's Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Industrial",
         "cargo": "12 SCU",
@@ -16209,6 +17690,10 @@
     "x1": {
       "name": "X1",
       "wiki_url": "https://starcitizen.tools/X1",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "crew": "1",
@@ -16262,6 +17747,10 @@
     "x1-force": {
       "name": "X1 Force",
       "wiki_url": "https://starcitizen.tools/X1_Force",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "crew": "1",
@@ -16320,6 +17809,10 @@
     "x1-velocity": {
       "name": "X1 Velocity",
       "wiki_url": "https://starcitizen.tools/X1_Velocity",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Competition",
         "crew": "1",
@@ -16378,6 +17871,10 @@
     "zeus-mk-ii-cl": {
       "name": "Zeus Mk II CL",
       "wiki_url": "https://starcitizen.tools/Zeus_Mk_II_CL",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "128 SCU",
@@ -16416,6 +17913,10 @@
     "zeus-mk-ii-cl-wikelo-work-special": {
       "name": "Zeus Mk II CL Wikelo Work Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Transport",
         "cargo": "128 SCU",
@@ -16445,6 +17946,10 @@
     "zeus-mk-ii-es": {
       "name": "Zeus Mk II ES",
       "wiki_url": "https://starcitizen.tools/Zeus_Mk_II_ES",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "32 SCU",
@@ -16483,6 +17988,10 @@
     "zeus-mk-ii-es-wikelo-work-special": {
       "name": "Zeus Mk II ES Wikelo Work Special",
       "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Exploration",
         "cargo": "32 SCU",
@@ -16512,6 +18021,10 @@
     "zeus-mk-ii-mr": {
       "name": "Zeus Mk II MR",
       "wiki_url": "https://starcitizen.tools/Zeus_Mk_II_MR",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "career": "Combat",
         "cargo": "16 SCU",
@@ -16537,6 +18050,10 @@
     "zeus-mk-ii-st": {
       "name": "Zeus Mk II ST",
       "wiki_url": "https://starcitizen.tools/Zeus_Mk_II_ST",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
       "specs": {
         "crew": "1–3",
         "height": "8 m",

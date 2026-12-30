@@ -676,3 +676,32 @@ body.ui2 .lang button[aria-pressed=true] {
 #backlog .bloldc p{display:flex;flex-wrap:wrap;gap:6px;margin:0}#backlog .bloldc button{background:#0b131c;border:1px solid var(--line);border-radius:8px;padding:7px 11px;color:var(--ink);font:500 14.5px Inter,sans-serif;cursor:pointer}#backlog .bloldc button:hover{border-color:var(--bc)}
 @media(max-width:600px){#backlog .blmo>summary{position:relative;padding:14px 44px 14px 14px}#backlog .blmo>summary .blarr{position:absolute;right:18px;top:20px}#backlog .blmt{flex:0 0 100%;font-size:19px}#backlog .blst{flex-direction:column}#backlog .blprev>summary{font-size:18px;padding:14px}#backlog .blmb{padding:4px 10px 12px}#backlog .blmb .bldl{display:block}}
 #backlog .blsoon{display:flex;align-items:center;flex-wrap:wrap;gap:6px 22px;border:1px dashed var(--line);border-radius:12px;padding:14px 18px;margin:0 0 14px;color:var(--mute);font:500 15.5px Inter,sans-serif}#backlog .blsoon .blmt{font-weight:700;font-size:20px}
+
+/* Sort & filter panel + Gold Standard */
+:root{--gold:#f7c948}
+body.ui2 .tbar .search{height:54px;font-size:16px}
+#fbtn,#goldtog{display:inline-flex;align-items:center;gap:10px;min-height:54px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:#0a1118;color:var(--ink);font:700 17px Inter,sans-serif;cursor:pointer}
+#fbtn{border-color:#4fe3ff66;background:#4fe3ff14}#fbtn:hover{background:#4fe3ff24}#fbtn[aria-expanded=true]{border-color:var(--acc);color:var(--acc)}
+#fbtn svg{width:20px;height:20px}#fbtn .car{transition:transform .2s;font-style:normal}#fbtn[aria-expanded=true] .car{transform:rotate(180deg)}
+#fbtnn{background:var(--acc);color:#04121a;border-radius:99px;font-size:14px;padding:1px 9px}
+#goldtog i{color:var(--gold);font-style:normal;font-size:19px}#goldtog b{font-size:14px;background:#ffffff14;border-radius:99px;padding:2px 9px}
+#goldtog:hover{border-color:var(--gold)}#goldtog[aria-pressed=true]{border-color:var(--gold);background:#f7c9481f;color:var(--gold)}
+#fbtn:focus-visible,#goldtog:focus-visible,.fchip:focus-visible,#fclear:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#fpanel{flex:1 1 100%;min-width:0;display:grid;gap:20px;padding:20px;border:1px solid var(--line);border-radius:14px;background:#0a1118}#fpanel[hidden]{display:none}
+.fgrp{min-width:0}.fgrp[hidden]{display:none}.fgrp>h3{margin:0 0 10px;font:700 15px Inter,sans-serif;color:#b9c7d9;letter-spacing:0;text-transform:none}
+.frow{display:flex;flex-wrap:wrap;gap:20px 44px}
+body.ui2 #fpanel .sortby{flex:none}body.ui2 #fpanel .sortby>span{display:none}
+body.ui2 #fpanel .seg button,body.ui2 #fpanel .mtog,body.ui2 #fpanel .sqtog{font-size:15.5px!important;min-height:46px!important}
+body.ui2 #fpanel .mtogs{flex-wrap:wrap;margin:0;padding:0;overflow:visible}
+body.ui2 #fpanel .mfrs{margin:0;padding:0}
+.fchips{display:flex;flex-wrap:wrap;gap:8px}
+.fchip{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px;border-radius:10px;border:1px solid var(--line);background:#070c12;color:var(--ink);font:600 15.5px Inter,sans-serif;cursor:pointer}
+.fchip b{font-size:13px;color:var(--mute);font-weight:600}.fchip:hover{border-color:#4fe3ff88}.fchip[aria-pressed=true]{border-color:var(--acc);background:#4fe3ff1f;color:var(--acc)}.fchip[aria-pressed=true] b{color:var(--acc)}
+#frole{border-left:3px solid var(--acc);padding-left:16px}
+#fclear{min-height:54px;padding:0 14px;border:0;background:transparent;color:var(--acc);font:600 15px Inter,sans-serif;text-decoration:underline;cursor:pointer}#fclear[hidden]{display:none}
+body .card.gold:hover,body .card.gold:focus-visible,body.goldf .card.gold{--c:var(--gold);border-color:var(--gold)!important}
+body .card.gold:hover,body .card.gold:focus-visible{background:linear-gradient(180deg,#2a210a,#0c0a05)!important}
+body .card.gold:hover .eta.ry,body .card.gold:focus-visible .eta.ry,body.goldf .card.gold .eta.ry{color:var(--gold)!important}
+.vb .gs,body.ui2 .vt .vb .gs{color:var(--gold)!important;border-color:#f7c94880!important;background:#f7c9481a!important}
+@media(max-width:600px){#fbtn,#goldtog{flex:1 1 auto;justify-content:center;font-size:16px;padding:0 12px}#fpanel{padding:14px;gap:18px}body.ui2 #fpanel .sortby{width:100%}.frow>.fgrp{flex:1 1 100%}}
+@media(max-width:600px){.vb .gs,body.ui2 .vt .vb .gs{white-space:normal!important;height:auto!important;line-height:1.35;padding-top:5px;padding-bottom:5px}}
