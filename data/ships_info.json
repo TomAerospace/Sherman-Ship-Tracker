@@ -6565,7 +6565,8 @@
         "crew": "1",
         "role": "Crafting / Refining / Mining",
         "size": "Medium",
-        "type": "Spacecraft"
+        "type": "Spacecraft",
+        "career": "Industrial"
       },
       "current_price": {
         "availability": "Time-limited sales",
@@ -10883,7 +10884,7 @@
         "patch": ""
       },
       "specs": {
-        "career": "Transport",
+        "career": "Multi-role",
         "cargo": "2,880 SCU",
         "crew": "1–8",
         "height": "80 m",
@@ -10891,7 +10892,8 @@
         "mass": "9,635,000 kg",
         "size": "Large",
         "type": "Spacecraft",
-        "width": "203 m"
+        "width": "203 m",
+        "role": "Player trading"
       },
       "current_price": {
         "availability": "Time-limited sales",
@@ -12930,7 +12932,10 @@
         "date": "",
         "patch": ""
       },
-      "specs": {},
+      "specs": {
+        "career": "Transport",
+        "role": "Light freight"
+      },
       "current_price": {
         "availability": "Not on sale yet",
         "standalone": "",
@@ -14127,7 +14132,10 @@
         "date": "",
         "patch": ""
       },
-      "specs": {},
+      "specs": {
+        "career": "Support",
+        "role": "Street cleaning"
+      },
       "current_price": {
         "availability": "Referral reward",
         "standalone": "",
