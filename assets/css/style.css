@@ -594,11 +594,11 @@ body.bv .stats,body.bv .meter,body.bv .bar,body.bv .mfrs,body.bv .legend,body.bv
   color: #8fa6b8 !important;
 }
 
-/* 2. Balanced 9-Column Manufacturer Grid on Desktop */
+/* 2. Balanced 10-Column Manufacturer Grid on Desktop */
 @media (min-width: 901px) {
   body.ui2 #mchips:not([hidden]),
   body.ui2 #vchips:not([hidden]) {
-    grid-template-columns: repeat(9, minmax(0, 1fr)) !important;
+    grid-template-columns: repeat(10, minmax(0, 1fr)) !important;
   }
 }
 
