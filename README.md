@@ -15,8 +15,11 @@ Last export: 2026-12-25 · 306 ships
 | `assets/js/` | Page code |
 | `assets/img/logos/` | Star Citizen, Squadron 42, community and Sherman logos |
 | `assets/img/logos/manufacturers/` | Manufacturer logos |
-| `data/ships.js` | Ship list (names, status, specs, prices, paint names) |
+| `data/ships.js` | Ship list (names, status, years, patch) |
+| `data/ships_info.json` | Specs, prices, history, Gold Standard, release type: the file to edit by hand |
+| `data/paints.json` | Paint names and in-game descriptions |
 | `images/ships/` | One picture per ship, named `Manufacturer Ship` |
+| `images/ships/thumb/` | Small card pictures, made automatically |
 | `images/paints/<ship>/` | Paint pictures, one folder per ship |
 | `images/promo/<ship>/` | Promotional pictures, one folder per ship |
 

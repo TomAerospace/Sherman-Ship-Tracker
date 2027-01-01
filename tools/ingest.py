@@ -14,7 +14,9 @@ from PIL import Image, ImageOps
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 EXT = ('.png', '.jpg', '.jpeg', '.webp')
-DATA = 'data/ships.js'
+DATA = 'data/ships.js'      # ship list
+PAINTS = 'data/paints.json'  # paints, promo pictures, descriptions and their files
+EXTRA = ('paints', 'gallery', 'desc')
 
 
 def norm(s):
@@ -30,10 +32,25 @@ def load():
     s = open(DATA, encoding='utf-8').read()
     i = s.index('{')
     j = s.rstrip().rstrip(';').rfind('}')
-    return json.loads(s[i:j + 1])
+    S = json.loads(s[i:j + 1])
+    if os.path.exists(PAINTS):
+        P = json.load(open(PAINTS, encoding='utf-8'))
+        for k, v in P.get('files', {}).items():
+            S['files'].setdefault(k, v)
+        for x in S['ships']:
+            for k, v in P.get('ships', {}).get(x['id'], {}).items():
+                x.setdefault(k, v)
+    return S
 
 
 def save(S):
+    main = {x.get(k) for x in S['ships'] for k in ('img', 'imgHi')}
+    P = {'files': {k: v for k, v in S['files'].items() if k not in main},
+         'ships': {x['id']: {k: x[k] for k in EXTRA if x.get(k)} for x in S['ships'] if any(x.get(k) for k in EXTRA)}}
+    with open(PAINTS, 'w', encoding='utf-8') as f:
+        f.write(json.dumps(P, ensure_ascii=False, separators=(',', ':')) + '\n')
+    S = {**S, 'files': {k: v for k, v in S['files'].items() if k in main},
+         'ships': [{k: v for k, v in x.items() if k not in EXTRA} for x in S['ships']]}
     with open(DATA, 'w', encoding='utf-8') as f:
         f.write('window.SNAP=' + json.dumps(S, ensure_ascii=False, separators=(',', ':')) + ';\n')
 

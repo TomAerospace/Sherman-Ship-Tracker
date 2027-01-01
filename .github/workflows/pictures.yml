@@ -6,6 +6,7 @@ on:
     paths:
       - 'incoming/ships/**'
       - 'incoming/paints/**'
+      - 'images/ships/*.webp'
   workflow_dispatch:
 
 permissions:
@@ -30,6 +31,7 @@ jobs:
         run: |
           pip install --quiet pillow
           python tools/ingest.py
+          python tools/thumbs.py
 
       - name: Save to the website
         run: |
@@ -40,7 +42,7 @@ jobs:
             echo "Nothing to save"
             exit 0
           fi
-          git commit -m "Pictures added from incoming/"
+          git commit -m "Pictures updated"
           git push
 
       - name: Rebuild the website
