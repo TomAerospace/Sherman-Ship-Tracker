@@ -1,5 +1,5 @@
 {
-  "_how_to": "Ships that went straight to flyable, by ship id (the same ids as in ships_info.json). Rule: a ship is an old concept only if it was SOLD before it was flyable. Only shown, teased, leaked or given as a reward doesn't count. Every released ship that is not in this list counts as an old concept release. So when a new ship goes straight to flyable, add its id here; when an old concept releases, do nothing. Special editions (Wikelo, Best In Show...) follow their base ship.",
+  "_how_to": "Ships that went straight to flyable, by ship id (the same ids as in ships_info.json). Rule: a ship is \"Sold as a concept\" only if it was SOLD before it was flyable. Only shown, teased, leaked or given as a reward doesn't count. Every released ship that is not in this list counts as sold as a concept. So when a new ship goes straight to flyable, add its id here; when a ship that was sold as a concept releases, do nothing. Special editions (Wikelo, Best In Show...) follow their base ship.",
   "straight_to_flyable": [
     "400i",
     "600i-executive-edition",
