@@ -256,6 +256,7 @@ function render(){try{if(typeof view!=='undefined'&&view==='bl')setTimeout(rende
   const pre=s=>(filter==='all'||(filter==='nopic'?!s.img:filter==='unreleased'?stOf(s)!=='released':filter==='concept'?stOf(s)==='unreleased':stOf(s)===filter))&&(!mf||(mf==='?'?!mfrOf(s):EDK[mf]||Object.values(EDK).includes(mf)?edK(s)===mf:mfrOf(s)===mf))&&(!ql||qMatch(s,ql)||rMatch(s,ql,loose));
   renderFilters(vis,pre);
   let html='';
+  const sp2=rt==='both'&&!noTL;let oy=null;
   for(const y of years)for(const part of rt==='both'?['straight','concept']:[rt]){
     const ys=vis.filter(s=>gk(s)===y);
     const rel=ys.filter(s=>stOf(s)==='released').length;
@@ -264,10 +265,12 @@ function render(){try{if(typeof view!=='undefined'&&view==='bl')setTimeout(rende
     if(!shown.length) continue;
     const p=ys.length?Math.round(rel/ys.length*100):0;
     const lab=OFF.has(y)?tr(y):y==='sq'?tr('sqgrp'):y==='zz'?tr('notyet'):y==='?'?tr('unknownry'):y;
-    html+='<section class="year'+(noTL?' notl':'')+'">'+(noTL?(part?'<h2 class="rth">'+esc(rtTxt(part))+'<small>'+tr('nships',shown.length)+'</small></h2>':''):'<div class="yh"><div class="big'+(typeof y==='number'?'':' lbl')+'">'+esc(lab)+'</div><small>'+(rt?tr('nships',shown.length):sortMode==='rel'||OFF.has(y)?tr('nships',ys.length):tr('yearline',ys.length,p))+'</small>'+(part?'<b class="rtl">'+esc(rtTxt(part))+'</b>':'')+(rt||sortMode==='rel'||OFF.has(y)?'':'<div class="meter"><i style="width:'+p+'%;background:var(--rel)"></i></div>')+'</div>')+'<div class="grid">'+
+    if(sp2&&oy!==y){if(oy!==null)html+='</div></section>';oy=y;html+='<section class="year ysplit"><div class="yh"><div class="big'+(typeof y==='number'?'':' lbl')+'">'+esc(lab)+'</div><small>'+tr('nships',ys.filter(s=>pre(s)&&fMatch(s)).length)+'</small></div><div class="yparts">'}
+    html+=(sp2?'<div class="ypart p-'+part+'"><h3>'+esc(rtTxt(part))+'<small>'+tr('nships',shown.length)+'</small></h3>':'<section class="year'+(noTL?' notl':'')+'">')+(sp2?'':noTL?(part?'<h2 class="rth">'+esc(rtTxt(part))+'<small>'+tr('nships',shown.length)+'</small></h2>':''):'<div class="yh"><div class="big'+(typeof y==='number'?'':' lbl')+'">'+esc(lab)+'</div><small>'+(rt?tr('nships',shown.length):sortMode==='rel'||OFF.has(y)?tr('nships',ys.length):tr('yearline',ys.length,p))+'</small>'+(part?'<b class="rtl">'+esc(rtTxt(part))+'</b>':'')+(rt||sortMode==='rel'||OFF.has(y)?'':'<div class="meter"><i style="width:'+p+'%;background:var(--rel)"></i></div>')+'</div>')+'<div class="grid">'+
       shown.map(s=>'<div class="card '+stOf(s)+(goldOf(s)?' gold':'')+'"'+(goldOf(s)?' title="'+esc(goldTxt(goldOf(s),lang==='fr'))+'"':'')+' tabindex="0" role="button" data-id="'+esc(s.id)+'" aria-label="'+esc(s.name)+', '+LBL[stOf(s)]+'"><i class="dot tag d-'+stOf(s)+'"></i>'+(stOf(s)==='sq42'?'<i class="sqb" title="Squadron 42"></i>':'')+'<div class="pic">'+pic(s)+'</div>'+(mfrOf(s)?'<div class="mk'+(isWk(s)?' wk':'')+'">'+mlgS(s)+'</div>':'')+'<div class="nm">'+esc(s.name)+'</div>'+(stOf(s)==='released'?(sortMode==='rel'&&!noTL?'<div class="eta ry">'+esc(tr('annyear',s.year))+'</div>':ryOf(s)?'<div class="eta ry">'+esc(tr('relyear',ryOf(s)))+'</div>':''):'')+(stOf(s)==='unreleased'?'<div class="eta un">'+esc(tr('unnote'))+'</div>':'')+(stOf(s)==='v10'?'<div class="eta v1">'+esc(tr('v10note'))+'</div>':'')+(stOf(s)==='indev'?'<div class="eta dv">'+esc(tr('devnote'))+'</div>':'')+(stOf(s)==='paused'?'<div class="eta pz">'+esc(tr('pnote'))+'</div>':'')+(stOf(s)==='sq42'?'<div class="eta sq">'+esc(tr('sqnote'))+'</div>':'')+(stOf(s)==='lore'?'<div class="eta lo">'+esc(tr('lorenote'))+'</div>':stOf(s)==='nofly'?'<div class="eta nf">'+esc(tr('noflynote'))+'</div>':'')+(stOf(s)==='anticipated'&&s.eta?'<div class="eta">'+esc(tr('expected',s.eta))+'</div>':'')+(patchOf(s)?'<div class="pt">'+esc(patchOf(s))+'</div>':'')+'</div>').join('')+
-      '</div></section>';
+      '</div>'+(sp2?'</div>':'</section>');
   }
+  if(oy!==null)html+='</div></section>';
   if(ql&&html){const n=vis.filter(s=>pre(s)&&fMatch(s)).length;html='<p class="qn">'+esc(lang==='fr'?n+(n===1?' vaisseau trouvé':' vaisseaux trouvés'):n+(n===1?' ship found':' ships found'))+'</p>'+html}
   $('list').innerHTML=html||'<p class="empty">'+tr(ships.length?'nomatch':'noships')+'</p>';
   renderPipe();
