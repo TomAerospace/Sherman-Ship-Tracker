@@ -717,3 +717,5 @@ body .card.gold:hover .eta.ry,body .card.gold:focus-visible .eta.ry,body.goldf .
 
 body .yh .rtl{display:block;margin-top:8px;font:700 15px/1.25 Inter,sans-serif;letter-spacing:0;color:var(--ink)}.notl>.rth{margin:0 0 14px;font:800 24px Inter,sans-serif;color:var(--ink)}.rth small{font:500 15px Inter,sans-serif;color:var(--mute);margin-left:10px}
 @media(max-width:600px){body .yh .rtl{margin-top:0}}
+
+#rtwrap{margin:12px 0}#rtwrap>span{display:block;margin-bottom:6px;color:var(--mute);font-size:15px}#rtbox{display:flex;gap:8px;flex-wrap:wrap}#rtbox button{flex:1 1 180px;min-height:46px;padding:0 14px;border:1px solid var(--line);border-radius:10px;background:#070c12;color:var(--ink);font:600 16px Inter,sans-serif;cursor:pointer}#rtbox button:hover{border-color:#4fe3ff88}#rtbox button[aria-pressed=true]{border-color:var(--acc);background:#4fe3ff1f;color:var(--acc)}#rtbox button:disabled{cursor:default;opacity:.7}

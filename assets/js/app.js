@@ -172,9 +172,10 @@ let showMf=false,showVa=false;try{showMf=localStorage.getItem('sct-mf')==='1';sh
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#mftog,#vatog');if(!t)return;if(t.id==='mftog')showMf=!showMf;else showVa=!showVa;try{localStorage.setItem('sct-mf',showMf?'1':'0');localStorage.setItem('sct-va',showVa?'1':'0')}catch{}render()});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tltog')){noTL=!noTL;try{localStorage.setItem('sct-notl',noTL?'1':'0')}catch{}render()}});
 /* Sort & filter panel, categories (career > role), Gold Standard */
-let rt='',STF=null;fetch('data/release_types.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.straight_to_flyable)){STF=new Set(j.straight_to_flyable);render();try{if($('vw').open&&vcur)renderView()}catch{}}}).catch(()=>{});
+let rt='',STF=new Set();
 const rtTxt=k=>k==='straight'?'Straight to Flyable':lang==='fr'?'Vendu en concept':'Sold as a concept';
-const rtOf=s=>!STF||stOf(s)!=='released'?'':STF.has(s.id)||(s.edition&&s.base&&STF.has(s.base))?'straight':'concept';
+const rtDef=s=>{if(s&&s.edition&&s.base&&!STF.has(s.id)){const b=ships.find(x=>x.id===s.base);if(b)return b.rtype||rtDef(b)}return s&&STF.has(s.id)?'straight':''};
+const rtOf=s=>stOf(s)!=='released'?'':s.rtype||(STF?rtDef(s):'');
 let goldF=false,cat='',roles=new Set(),fpOpen=false;try{goldF=localStorage.getItem('sct-gold')==='1';fpOpen=localStorage.getItem('sct-fp')==='1';if(fpOpen)showMf=true}catch{}
 const goldOf=s=>{const g=s.gold&&s.gold.date?s.gold:(s.edition&&s.base?((ships.find(x=>x.id===s.base)||{}).gold):null);return g&&g.date?g:null};
 const goldTxt=(g,fr)=>{const [y,m,d]=String(g.date).split('-').map(Number);const mo=m?new Date(y,m-1,1).toLocaleDateString(fr?'fr-FR':'en-GB',{month:'long'}):'';
@@ -277,7 +278,7 @@ function openEdit(s){
   editing=s||null;pendingImg=undefined;pendingHi=undefined;delArm=false;
   $('dt').textContent=tr('details');
   $('f-name').value=s?.name||'';$('f-mfr').value=s?mfrOf(s):'';$('f-year').value=s?.year||new Date().getFullYear();
-  $('f-status').value=s?stOf(s):'unreleased';$('f-patch').value=s?patchOf(s):'';$('f-eta').value=s?.eta||'';$('f-eta').disabled=!canWrite;$('f-ry').value=s?ryOf(s):'';$('f-ry').disabled=!canWrite;etaVis();$('f-notes').value=s?.notes||'';$('f-blrel').value=s?.blRel||'';$('f-since').value=s?.since||'';$('f-gold').value=s?.gold?.date||'';$('f-goldp').value=s?.gold?.patch||'';$('f-gold').disabled=$('f-goldp').disabled=!canWrite;['f-blrel','f-since'].forEach(i=>$(i).disabled=!canWrite);
+  $('f-status').value=s?stOf(s):'unreleased';$('f-patch').value=s?patchOf(s):'';$('f-eta').value=s?.eta||'';$('f-eta').disabled=!canWrite;$('f-ry').value=s?ryOf(s):'';$('f-ry').disabled=!canWrite;etaVis();$('f-notes').value=s?.notes||'';$('f-blrel').value=s?.blRel||'';$('f-since').value=s?.since||'';rtSet(s?(s.rtype||(STF?rtDef(s):'')):'');$('f-gold').value=s?.gold?.date||'';$('f-goldp').value=s?.gold?.patch||'';$('f-gold').disabled=$('f-goldp').disabled=!canWrite;['f-blrel','f-since'].forEach(i=>$(i).disabled=!canWrite);
   const so='<option value="">—</option>'+STG.map((x,i)=>'<option value="'+x[0]+'">'+esc(stgL(i))+'</option>').join('');$('f-stage').innerHTML=so;$('f-prev').innerHTML=so;
   $('f-stage').value=s?stK(s.stage||''):'';$('f-prev').value=s?stK(s.prevStage||''):'';$('f-pnote').value=s?.pipeNote||'';$('f-next').value=s?.nextLabel||'';$('f-out').checked=!!s?.stageOut;$('f-new').checked=!!s?.stageNew;$('f-mia').checked=!!s?.mia;$('f-gate').value=s?.gate||'';$('f-pat').value=s?.pipeAt||'';$('f-ponly').checked=!!s?.pipeOnly;$('pipewrap').open=!!(s&&(s.stage||s.mia||s.pipeOnly));
   ['f-stage','f-prev','f-pnote','f-next','f-out','f-new','f-mia','f-ponly','f-gate','f-pat'].forEach(i=>$(i).disabled=!canWrite);
@@ -310,7 +311,9 @@ function showPrev(){
   $('prev').innerHTML=pic(base);
   $('clrimg').hidden=!canWrite||!base.img;
 }
-function etaVis(){$('etawrap').hidden=$('f-status').value!=='anticipated';$('rywrap').hidden=$('f-status').value!=='released'}
+function etaVis(){$('etawrap').hidden=$('f-status').value!=='anticipated';$('rywrap').hidden=$('f-status').value!=='released';if($('rtwrap'))$('rtwrap').hidden=$('f-status').value!=='released'}
+let fRt='';function rtSet(v){fRt=v;document.querySelectorAll('#rtbox button').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.rtv===v);b.textContent=rtTxt(b.dataset.rtv);b.disabled=!canWrite});if($('rtlab'))$('rtlab').textContent=lang==='fr'?'Type de sortie':'How it was released'}
+{const x=$('rtbox');if(x)x.addEventListener('click',e=>{const b=e.target.closest('button');if(b)rtSet(b.dataset.rtv)})}
 $('f-status').addEventListener('change',etaVis);
 $('f-img').addEventListener('change',async e=>{
   const f=e.target.files[0];if(!f||!assets)return;
@@ -417,7 +420,7 @@ $('form').addEventListener('submit',async e=>{
   const body={name,mfr:$('f-mfr').value.trim()||null,year,status:$('f-status').value,patch:$('f-patch').value.trim(),notes:$('f-notes').value.trim(),eta:$('f-status').value==='anticipated'?(parseInt($('f-eta').value,10)||null):null,ry:$('f-status').value==='released'?(parseInt($('f-ry').value,10)||null):null,
     order:editing?.order??Date.now(),sprite:editing&&Number.isInteger(editing.sprite)?editing.sprite:null,
     img:pendingImg!==undefined?pendingImg:(editing?.img||null),imgHi:pendingHi!==undefined?pendingHi:(editing?.imgHi||null)};
-  for(const k of ['wiki','specs','ingame','insurance','paints','gallery','desc','edition','base'])if(editing&&editing[k]!=null)body[k]=editing[k];body.blRel=$('f-blrel').value.trim();body.since=$('f-since').value||'';{const gd=$('f-gold').value.trim();if(gd)body.gold={date:gd,patch:$('f-goldp').value.trim()}}
+  for(const k of ['wiki','specs','ingame','insurance','paints','gallery','desc','edition','base'])if(editing&&editing[k]!=null)body[k]=editing[k];body.blRel=$('f-blrel').value.trim();body.since=$('f-since').value||'';if(fRt&&body.status==='released'&&(!STF||fRt!==rtDef(editing)))body.rtype=fRt;{const gd=$('f-gold').value.trim();if(gd)body.gold={date:gd,patch:$('f-goldp').value.trim()}}
   Object.assign(body,{stage:$('f-stage').value||null,prevStage:$('f-prev').value||null,pipeNote:$('f-pnote').value.trim(),nextLabel:$('f-next').value.trim(),stageOut:$('f-out').checked,stageNew:$('f-new').checked,mia:$('f-mia').checked,pipeOnly:$('f-ponly').checked,gate:$('f-gate').value||null,pipeAt:$('f-pat').value.trim()||null});
   const id=editing?editing.id:(name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'ship')+'-'+Date.now().toString(36);
   $('save').disabled=true;
@@ -1047,7 +1050,7 @@ $('idlg').addEventListener('cancel',e=>{if(busy)e.preventDefault()});
 document.querySelectorAll('.lang button').forEach(b=>b.addEventListener('click',()=>{lang=b.dataset.lang;try{localStorage.setItem('sct-lang',lang)}catch{};applyLang();render();if(view==='bl')renderBL();if($('dlg').open&&editing!==undefined){const s=editing;if(s){$('dt').textContent=tr($('save').hidden?'details':'edit');renderWiki(s)}}}));
 applyLang();
 if(hasSnap){ships=snap.ships.map(s=>({...s,year:Number(s.year)||0}));render()}
-function applyInfo(j){if(!j||!j.ships)return;for(const s of ships){const e=j.ships[s.id];if(!e)continue;const w=Object.assign({},e.wiki_extra||{});if(e.wiki_url)w.url=e.wiki_url;if(e.current_price&&Object.keys(e.current_price).length)w.current=e.current_price;if(Array.isArray(e.price_history))w.prices=e.price_history;if(Array.isArray(e.timeline))w.timeline=e.timeline.map(t=>({date:t.date||'',text:t.text||'',textFr:t.text_fr||''}));s.wiki=w;if(e.specs&&Object.keys(e.specs).length)s.specs=e.specs;if(e.gold_standard&&e.gold_standard.date)s.gold=e.gold_standard;if(e.ingame&&Object.keys(e.ingame).length)s.ingame=e.ingame}}
+function applyInfo(j){if(!j||!j.ships)return;for(const s of ships){const e=j.ships[s.id];if(!e)continue;const w=Object.assign({},e.wiki_extra||{});if(e.wiki_url)w.url=e.wiki_url;if(e.current_price&&Object.keys(e.current_price).length)w.current=e.current_price;if(Array.isArray(e.price_history))w.prices=e.price_history;if(Array.isArray(e.timeline))w.timeline=e.timeline.map(t=>({date:t.date||'',text:t.text||'',textFr:t.text_fr||''}));s.wiki=w;if(e.specs&&Object.keys(e.specs).length)s.specs=e.specs;if(e.gold_standard&&e.gold_standard.date)s.gold=e.gold_standard;{const r=String(e.release_type||'').toLowerCase();if(r)s.rtype=r.includes('concept')?'concept':r.includes('straight')||r==='stf'?'straight':s.rtype}if(e.ingame&&Object.keys(e.ingame).length)s.ingame=e.ingame}}
 if(hasSnap)fetch('data/ships_info.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{applyInfo(j);render();try{if($('vw').open&&vcur){vcur=ships.find(x=>x.id===vcur.id)||vcur;renderView()}}catch{}}).catch(()=>{});
 roKey='updated';roArg=snap&&snap.at||'';applyLang();$('imgctl').hidden=true;
 if(!hasSnap)$('list').innerHTML='<p class="note">No ships yet.</p>';
