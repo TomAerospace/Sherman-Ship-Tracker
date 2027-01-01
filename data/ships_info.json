@@ -2646,7 +2646,7 @@
       },
       "current_price": {
         "availability": "Not available for sale",
-        "standalone": "",
+        "standalone": "$275",
         "warbond": ""
       },
       "price_history": [
@@ -2660,7 +2660,16 @@
       ],
       "timeline": [],
       "ingame": {
-        "none": true
+        "buy": "7,796,250 aUEC",
+        "rent": "No",
+        "shops": [
+          {
+            "kind": "buy",
+            "name": "Astro Armada, Area18 (Stanton)",
+            "price": "7,796,250"
+          }
+        ],
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "vanduul-blade-v2": {
@@ -3853,7 +3862,16 @@
         }
       ],
       "ingame": {
-        "none": true
+        "buy": "9,652,610 aUEC",
+        "rent": "No",
+        "shops": [
+          {
+            "kind": "buy",
+            "name": "New Deal, Lorville (Stanton)",
+            "price": "9,652,610"
+          }
+        ],
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "constellation-aquila": {
@@ -3898,7 +3916,16 @@
         }
       ],
       "ingame": {
-        "none": true
+        "buy": "11,577,400 aUEC",
+        "rent": "No",
+        "shops": [
+          {
+            "kind": "buy",
+            "name": "New Deal, Lorville (Stanton)",
+            "price": "11,577,400"
+          }
+        ],
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "constellation-phoenix": {
@@ -7869,7 +7896,7 @@
       },
       "current_price": {
         "availability": "Not available for sale",
-        "standalone": "",
+        "standalone": "$350",
         "warbond": ""
       },
       "price_history": [],
@@ -8485,7 +8512,16 @@
         }
       ],
       "ingame": {
-        "none": true
+        "buy": "34,466,600 aUEC",
+        "rent": "No",
+        "shops": [
+          {
+            "kind": "buy",
+            "name": "New Deal, Lorville (Stanton)",
+            "price": "34,466,600"
+          }
+        ],
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "hammerhead-2949-best-in-show-edition": {
@@ -8884,10 +8920,21 @@
         }
       ],
       "ingame": {
-        "buy": "~1,135,135 aUEC",
+        "buy": "1,106,030–1,164,240 aUEC",
         "rent": "No",
-        "shops": [],
-        "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
+        "shops": [
+          {
+            "kind": "buy",
+            "name": "New Deal, Lorville (Stanton)",
+            "price": "1,106,030"
+          },
+          {
+            "kind": "buy",
+            "name": "Astro Armada, Area18 (Stanton)",
+            "price": "1,164,240"
+          }
+        ],
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "spartan": {
@@ -11345,21 +11392,31 @@
         }
       ],
       "ingame": {
-        "buy": "121,197 aUEC",
+        "buy": "121,197–127,575 aUEC",
         "rent": "No",
         "shops": [
           {
             "kind": "buy",
-            "name": "New Deal, Lorville (Stanton)",
+            "name": "Buy and Fly, Ruin Station (Pyro)",
             "price": "121,197"
           },
           {
             "kind": "buy",
-            "name": "Buy and Fly, Orbituary, Ruin Station & Checkmate (Pyro)",
+            "name": "Buy and Fly, Orbituary (Pyro)",
             "price": "121,197"
+          },
+          {
+            "kind": "buy",
+            "name": "Buy and Fly, Checkmate (Pyro)",
+            "price": "121,197"
+          },
+          {
+            "kind": "buy",
+            "name": "New Deal, Lorville (Stanton)",
+            "price": "127,575"
           }
         ],
-        "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "merchantman": {
@@ -12170,16 +12227,16 @@
         }
       ],
       "ingame": {
-        "buy": "~49,850 aUEC",
+        "buy": "314,213 aUEC",
         "rent": "No",
         "shops": [
           {
             "kind": "buy",
-            "name": "Teach's, Levski (Nyx)",
-            "price": "49,850"
+            "name": "New Deal, Lorville (Stanton)",
+            "price": "314,213"
           }
         ],
-        "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "mpuv-personnel": {
@@ -12272,13 +12329,18 @@
         }
       ],
       "ingame": {
-        "buy": "395,010 aUEC",
+        "buy": "395,010–415,800 aUEC",
         "rent": "9,875–10,395 aUEC",
         "shops": [
           {
             "kind": "buy",
             "name": "New Deal, Lorville (Stanton)",
             "price": "395,010"
+          },
+          {
+            "kind": "buy",
+            "name": "Teach's, Levski (Nyx)",
+            "price": "415,800"
           },
           {
             "kind": "rent",
@@ -12301,7 +12363,7 @@
             "price": "9,875"
           }
         ],
-        "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "mtc": {
@@ -12355,21 +12417,31 @@
         }
       ],
       "ingame": {
-        "buy": "71,820 aUEC",
+        "buy": "71,820–75,600 aUEC",
         "rent": "No",
         "shops": [
           {
             "kind": "buy",
-            "name": "New Deal, Lorville (Stanton)",
+            "name": "Buy and Fly, Checkmate (Pyro)",
             "price": "71,820"
           },
           {
             "kind": "buy",
-            "name": "Buy and Fly, Orbituary, Ruin Station & Checkmate (Pyro)",
+            "name": "Buy and Fly, Ruin Station (Pyro)",
             "price": "71,820"
+          },
+          {
+            "kind": "buy",
+            "name": "Buy and Fly, Orbituary (Pyro)",
+            "price": "71,820"
+          },
+          {
+            "kind": "buy",
+            "name": "New Deal, Lorville (Stanton)",
+            "price": "75,600"
           }
         ],
-        "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "mule": {
@@ -13383,7 +13455,7 @@
       },
       "current_price": {
         "availability": "Time-limited sales",
-        "standalone": "$35 (was $30)",
+        "standalone": "$40 (was $30)",
         "warbond": "$30"
       },
       "price_history": [],
@@ -14095,7 +14167,16 @@
         }
       ],
       "ingame": {
-        "none": true
+        "buy": "18,711,000 aUEC",
+        "rent": "No",
+        "shops": [
+          {
+            "kind": "buy",
+            "name": "Astro Armada, Area18 (Stanton)",
+            "price": "18,711,000"
+          }
+        ],
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "prowler-utility": {
@@ -14145,13 +14226,13 @@
         }
       ],
       "ingame": {
-        "buy": "18,711,000 aUEC",
+        "buy": "16,839,000 aUEC",
         "rent": "336,780 aUEC",
         "shops": [
           {
             "kind": "buy",
             "name": "Astro Armada, Area18 (Stanton)",
-            "price": "18,711,000"
+            "price": "16,839,000"
           },
           {
             "kind": "rent",
@@ -14174,7 +14255,7 @@
             "price": "336,780"
           }
         ],
-        "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "prowler-utility-wikelo-work-special": {
@@ -16830,13 +16911,13 @@
         }
       ],
       "ingame": {
-        "buy": "~13,046,650 aUEC",
+        "buy": "13,381,200 aUEC",
         "rent": "No",
         "shops": [
           {
             "kind": "buy",
             "name": "New Deal, Lorville (Stanton)",
-            "price": "12,712,100"
+            "price": "13,381,200"
           },
           {
             "kind": "buy",
@@ -16844,7 +16925,7 @@
             "price": "13,381,200"
           }
         ],
-        "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "starlancer-tac-wikelo-war-special": {
@@ -16927,13 +17008,13 @@
         }
       ],
       "ingame": {
-        "buy": "~1,031,940 aUEC",
+        "buy": "1,058,400 aUEC",
         "rent": "No",
         "shops": [
           {
             "kind": "buy",
             "name": "New Deal, Lorville (Stanton)",
-            "price": "1,005,480"
+            "price": "1,058,400"
           },
           {
             "kind": "buy",
@@ -16941,7 +17022,7 @@
             "price": "1,058,400"
           }
         ],
-        "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "starlite-wikelo-work-special": {
@@ -16999,13 +17080,22 @@
       },
       "current_price": {
         "availability": "Not available for sale",
-        "standalone": "",
+        "standalone": "$315",
         "warbond": ""
       },
       "price_history": [],
       "timeline": [],
       "ingame": {
-        "none": true
+        "buy": "8,930,250 aUEC",
+        "rent": "No",
+        "shops": [
+          {
+            "kind": "buy",
+            "name": "Teach's, Levski (Nyx)",
+            "price": "8,930,250"
+          }
+        ],
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "storm": {
@@ -17568,16 +17658,16 @@
         }
       ],
       "ingame": {
-        "buy": "~35,151,600 aUEC",
+        "buy": "37,001,700 aUEC",
         "rent": "No",
         "shops": [
           {
             "kind": "buy",
             "name": "New Deal, Lorville (Stanton)",
-            "price": "35,151,600"
+            "price": "37,001,700"
           }
         ],
-        "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "tiburon-wikelo-war-special": {
@@ -17710,7 +17800,16 @@
         }
       ],
       "ingame": {
-        "none": true
+        "buy": "9,436,330 aUEC",
+        "rent": "No",
+        "shops": [
+          {
+            "kind": "buy",
+            "name": "Astro Armada, Area18 (Stanton)",
+            "price": "9,436,330"
+          }
+        ],
+        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
       }
     },
     "vanduul-capital-ship": {
