@@ -2717,25 +2717,6 @@
         "none": true
       }
     },
-    "sq42-boat": {
-      "name": "Boat",
-      "wiki_url": "",
-      "gold_standard": {
-        "date": "",
-        "patch": ""
-      },
-      "specs": {
-        "type": "Watercraft",
-        "role": "Boat",
-        "career": "Boat"
-      },
-      "current_price": {
-        "availability": "Not available for sale"
-      },
-      "price_history": [],
-      "timeline": [],
-      "ingame": {}
-    },
     "argo-box-mover": {
       "name": "Box Mover",
       "wiki_url": "",
@@ -13528,6 +13509,25 @@
         ],
         "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
       }
+    },
+    "sq42-boat": {
+      "name": "Patrol Boat",
+      "wiki_url": "",
+      "gold_standard": {
+        "date": "",
+        "patch": ""
+      },
+      "specs": {
+        "type": "Watercraft",
+        "role": "Boat",
+        "career": "Boat"
+      },
+      "current_price": {
+        "availability": "Not available for sale"
+      },
+      "price_history": [],
+      "timeline": [],
+      "ingame": {}
     },
     "pegasus": {
       "name": "Pegasus",
