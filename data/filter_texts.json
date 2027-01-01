@@ -9,12 +9,12 @@
     "fr": "Variantes de vaisseaux déjà existants, à obtenir en jeu (chez Wikelo par exemple) ou lors d'anciennes ventes sur la boutique RSI."
   },
   "straight_to_flyable": {
-    "en": "New ships you could fly as soon as they were sold or added to the game, without a concept sale first.",
-    "fr": "Nouveaux vaisseaux pilotables dès leur vente ou leur arrivée en jeu, sans concept sale avant."
+    "en": "Ships that were never sold as a concept before you could fly them. Some were shown or teased earlier.",
+    "fr": "Vaisseaux jamais vendus en concept avant d'être pilotables. Certains ont été montrés ou teasés avant."
   },
   "old_concept": {
-    "en": "Ships first shown or sold as a concept, then released later.",
-    "fr": "Vaisseaux d'abord montrés ou vendus en concept, puis sortis plus tard."
+    "en": "Ships sold as a concept first, then released later.",
+    "fr": "Vaisseaux d'abord vendus en concept, puis sortis plus tard."
   },
   "categories": {
     "All": {
