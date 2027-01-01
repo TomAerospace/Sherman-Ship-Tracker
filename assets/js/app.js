@@ -198,7 +198,7 @@ function renderFilters(L,pre){if(!$('fbtn'))return;const fr=lang==='fr',T=(a,b)=
   $('fcat').innerHTML=btn('data-cat','',T('All','Toutes'),F.length,!cat)+sorted(cc).map(c=>btn('data-cat',c,c==='?'?unk:frv(c),cc[c],cat===c)).join('');
   $('frole').hidden=!cat;$('froleh').textContent=cat?(cat==='?'?unk:frv(cat))+' · '+T('Roles','Rôles'):'';
   $('froles').innerHTML=cat?btn('data-role','',T('All','Tous'),cc[cat],!roles.size)+sorted(rc).map(r=>btn('data-role',r,r==='?'?unk:frv(r),rc[r],roles.has(r))).join(''):'';
-  {const B=L.filter(s=>pre(s)&&(!goldF||goldOf(s))&&(!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))),c=k=>B.filter(s=>rtOf(s)===k).length;$('frt').hidden=!STF;$('fh-rt').textContent=T('How it was released','Type de sortie');$('frts').innerHTML=btn('data-rt','',T('All','Tous'),null,!rt)+btn('data-rt','straight','Straight to Flyable',c('straight'),rt==='straight')+btn('data-rt','concept',rtTxt('concept'),c('concept'),rt==='concept')+btn('data-rt','both',T('See both but separated','Voir les deux séparément'),null,rt==='both');[['straight','straight_to_flyable'],['concept','old_concept']].forEach(([v,k])=>{const t=ftip(FTX[k]);if(t)document.querySelector('[data-rt='+v+']').dataset.tip=t})}
+  {const B=L.filter(s=>pre(s)&&(!goldF||goldOf(s))&&(!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))),c=k=>B.filter(s=>rtOf(s)===k).length;$('frt').hidden=!STF;$('fh-rt').textContent=T('How it was released','Type de sortie');$('frts').innerHTML=btn('data-rt','',T('All','Tous'),null,!rt)+btn('data-rt','concept',rtTxt('concept'),c('concept'),rt==='concept')+btn('data-rt','straight','Straight to Flyable',c('straight'),rt==='straight')+btn('data-rt','both',T('See both but separated','Voir les deux séparément'),null,rt==='both');[['straight','straight_to_flyable'],['concept','old_concept']].forEach(([v,k])=>{const t=ftip(FTX[k]);if(t)document.querySelector('[data-rt='+v+']').dataset.tip=t})}
   const n=(rt?1:0)+(cat?1:0)+roles.size+(goldF?1:0)+(mf?1:0)+(noSq?1:0)+(noTL?1:0);
   $('fbtnt').textContent=T('Sort & filter','Trier et filtrer');$('fbtnn').textContent=n;$('fbtnn').hidden=!n;$('fclear').hidden=!n;$('fclear').textContent=T('Clear filters','Effacer les filtres');
   document.querySelectorAll('#fcat [data-cat]').forEach(b=>{const k=b.dataset.cat,t=ftip((FTX.categories||{})[k===''?'All':k==='?'?'Not specified':k]);if(t)b.dataset.tip=t});[['goldtog','gold_standard'],['vatog','ingame_variants']].forEach(([i,k])=>{const t=ftip(FTX[k]);if(t)$(i).dataset.tip=t;else delete $(i).dataset.tip});
@@ -257,7 +257,7 @@ function render(){try{if(typeof view!=='undefined'&&view==='bl')setTimeout(rende
   renderFilters(vis,pre);
   let html='';
   const sp2=rt==='both'&&!noTL;let oy=null;
-  for(const y of years)for(const part of rt==='both'?['straight','concept']:[rt]){
+  for(const y of years)for(const part of rt==='both'?['concept','straight']:[rt]){
     const ys=vis.filter(s=>gk(s)===y);
     const rel=ys.filter(s=>stOf(s)==='released').length;
     const shown=ys.filter(s=>pre(s)&&fMatch(s)&&(rt!=='both'||rtOf(s)===part))
