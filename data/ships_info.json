@@ -12227,16 +12227,16 @@
         }
       ],
       "ingame": {
-        "buy": "314,213 aUEC",
+        "buy": "~49,850 aUEC",
         "rent": "No",
         "shops": [
           {
             "kind": "buy",
-            "name": "New Deal, Lorville (Stanton)",
-            "price": "314,213"
+            "name": "Teach's, Levski (Nyx)",
+            "price": "49,850"
           }
         ],
-        "updated": "UEX Corp, via scpages/ship_prices · 30 Dec 2026"
+        "updated": "starcitizen.tools · Alpha 4.10.3 · 24 Dec 2026"
       }
     },
     "mpuv-personnel": {
