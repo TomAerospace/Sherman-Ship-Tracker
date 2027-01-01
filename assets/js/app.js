@@ -172,6 +172,8 @@ let showMf=false,showVa=false;try{showMf=localStorage.getItem('sct-mf')==='1';sh
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#mftog,#vatog');if(!t)return;if(t.id==='mftog')showMf=!showMf;else showVa=!showVa;try{localStorage.setItem('sct-mf',showMf?'1':'0');localStorage.setItem('sct-va',showVa?'1':'0')}catch{}render()});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#tltog')){noTL=!noTL;try{localStorage.setItem('sct-notl',noTL?'1':'0')}catch{}render()}});
 /* Sort & filter panel, categories (career > role), Gold Standard */
+let rt='',STF=null;fetch('data/release_types.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&Array.isArray(j.straight_to_flyable)){STF=new Set(j.straight_to_flyable);render()}}).catch(()=>{});
+const rtOf=s=>!STF||stOf(s)!=='released'?'':STF.has(s.id)||(s.edition&&s.base&&STF.has(s.base))?'straight':'concept';
 let goldF=false,cat='',roles=new Set(),fpOpen=false;try{goldF=localStorage.getItem('sct-gold')==='1';fpOpen=localStorage.getItem('sct-fp')==='1';if(fpOpen)showMf=true}catch{}
 const goldOf=s=>{const g=s.gold&&s.gold.date?s.gold:(s.edition&&s.base?((ships.find(x=>x.id===s.base)||{}).gold):null);return g&&g.date?g:null};
 const goldTxt=(g,fr)=>{const [y,m,d]=String(g.date).split('-').map(Number);const mo=m?new Date(y,m-1,1).toLocaleDateString(fr?'fr-FR':'en-GB',{month:'long'}):'';
@@ -180,7 +182,7 @@ const goldTxt=(g,fr)=>{const [y,m,d]=String(g.date).split('-').map(Number);const
 const catOf=s=>String((s.specs&&s.specs.career)||'').trim()||'?';
 const RALIAS={interdictor:'Interdiction',salvaging:'Salvage'};
 const rolesOf=s=>{const r=String((s.specs&&s.specs.role)||'').trim();if(!r)return['?'];return[...new Set(r.split(/\s+\/\s+/).map(x=>{x=x.trim();return RALIAS[x.toLowerCase()]||x.charAt(0).toUpperCase()+x.slice(1)}))]};
-const fMatch=(s,noCat)=>(!goldF||!!goldOf(s))&&(noCat||((!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))));
+const fMatch=(s,noCat)=>(!goldF||!!goldOf(s))&&(!rt||rtOf(s)===rt)&&(noCat||((!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))));
 document.addEventListener('fpready',()=>render());
 let NICK=[],RNICK={};fetch('data/search_nicknames.json?t='+Date.now()).then(r=>r.ok?r.json():null).then(j=>{if(j&&j.nicknames){NICK=Object.entries(j.nicknames).map(([w,a])=>[w.toLowerCase(),[].concat(a).map(x=>String(x).toLowerCase()).filter(Boolean)]);RNICK={};Object.entries(j.roles||{}).forEach(([r,a])=>RNICK[r.toLowerCase()]=[].concat(a));if(q)render()}}).catch(()=>{});
 function qMatch(s,x){x=x.trim();const n=(s.name+' '+mfrOf(s)).toLowerCase();if(n.includes(x))return true;const a=NICK.filter(([w])=>n.includes(w)).flatMap(e=>e[1]);if(!a.length)return false;if(a.some(k=>k.includes(x)))return true;const p=x.split(/\s+/);return p.some(t=>a.includes(t))&&p.every(t=>a.includes(t)||n.includes(t))}
@@ -194,22 +196,24 @@ function renderFilters(L,pre){if(!$('fbtn'))return;const fr=lang==='fr',T=(a,b)=
   $('fcat').innerHTML=btn('data-cat','',T('All','Toutes'),F.length,!cat)+sorted(cc).map(c=>btn('data-cat',c,c==='?'?unk:frv(c),cc[c],cat===c)).join('');
   $('frole').hidden=!cat;$('froleh').textContent=cat?(cat==='?'?unk:frv(cat))+' · '+T('Roles','Rôles'):'';
   $('froles').innerHTML=cat?btn('data-role','',T('All','Tous'),cc[cat],!roles.size)+sorted(rc).map(r=>btn('data-role',r,r==='?'?unk:frv(r),rc[r],roles.has(r))).join(''):'';
-  const n=(cat?1:0)+roles.size+(goldF?1:0)+(mf?1:0)+(noSq?1:0)+(noTL?1:0);
+  {const B=L.filter(s=>pre(s)&&(!goldF||goldOf(s))&&(!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))),c=k=>B.filter(s=>rtOf(s)===k).length;$('frt').hidden=!STF;$('fh-rt').textContent=T('How it was released','Type de sortie');$('frts').innerHTML=btn('data-rt','',T('All','Tous'),null,!rt)+btn('data-rt','straight','Straight to Flyable',c('straight'),rt==='straight')+btn('data-rt','concept',T('Old concept release','Ancien concept sorti'),c('concept'),rt==='concept');[['straight','straight_to_flyable'],['concept','old_concept']].forEach(([v,k])=>{const t=ftip(FTX[k]);if(t)document.querySelector('[data-rt='+v+']').dataset.tip=t})}
+  const n=(rt?1:0)+(cat?1:0)+roles.size+(goldF?1:0)+(mf?1:0)+(noSq?1:0)+(noTL?1:0);
   $('fbtnt').textContent=T('Sort & filter','Trier et filtrer');$('fbtnn').textContent=n;$('fbtnn').hidden=!n;$('fclear').hidden=!n;$('fclear').textContent=T('Clear filters','Effacer les filtres');
   document.querySelectorAll('#fcat [data-cat]').forEach(b=>{const k=b.dataset.cat,t=ftip((FTX.categories||{})[k===''?'All':k==='?'?'Not specified':k]);if(t)b.dataset.tip=t});[['goldtog','gold_standard'],['vatog','ingame_variants']].forEach(([i,k])=>{const t=ftip(FTX[k]);if(t)$(i).dataset.tip=t;else delete $(i).dataset.tip});
   $('fbtn').setAttribute('aria-expanded',fpOpen);$('fpanel').hidden=!fpOpen;
-  $('goldtog').setAttribute('aria-pressed',goldF);$('goldn').textContent=L.filter(s=>pre(s)&&(!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))&&goldOf(s)).length;
+  $('goldtog').setAttribute('aria-pressed',goldF);$('goldn').textContent=L.filter(s=>pre(s)&&(!cat||catOf(s)===cat)&&(!roles.size||rolesOf(s).some(r=>roles.has(r)))&&(!rt||rtOf(s)===rt)&&goldOf(s)).length;
   $('fh-sort').textContent=T('Sort by','Trier par');$('fh-show').textContent=T('Show','Affichage');$('fh-cat').textContent=T('Category','Catégorie');
   document.body.classList.toggle('goldf',goldF)}
-document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#fbtn,#fclear,#goldtog,[data-cat],[data-role]');if(!t)return;
+document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#fbtn,#fclear,#goldtog,[data-rt],[data-cat],[data-role]');if(!t)return;
   if(t.id==='fbtn'){fpOpen=!fpOpen;if(fpOpen)showMf=true}
   else if(t.id==='goldtog')goldF=!goldF;
-  else if(t.id==='fclear'){cat='';roles.clear();goldF=false;mf='';noSq=false;noTL=false;try{localStorage.setItem('sct-nosq','0');localStorage.setItem('sct-notl','0')}catch{}}
+  else if(t.dataset.rt!==undefined){rt=rt===t.dataset.rt?'':t.dataset.rt;if(rt&&filter!=='all'&&filter!=='released')filter='released'}
+  else if(t.id==='fclear'){rt='';cat='';roles.clear();goldF=false;mf='';noSq=false;noTL=false;try{localStorage.setItem('sct-nosq','0');localStorage.setItem('sct-notl','0')}catch{}}
   else if(t.dataset.cat!==undefined){cat=cat===t.dataset.cat?'':t.dataset.cat;roles.clear()}
   else if(t.dataset.role)roles.has(t.dataset.role)?roles.delete(t.dataset.role):roles.add(t.dataset.role);
   else roles.clear();
   try{localStorage.setItem('sct-fp',fpOpen?'1':'0');localStorage.setItem('sct-gold',goldF?'1':'0')}catch{}
-  const a=t.dataset.cat!==undefined?['data-cat',t.dataset.cat]:t.dataset.role!==undefined?['data-role',t.dataset.role]:null;render();
+  const a=t.dataset.rt!==undefined?['data-rt',t.dataset.rt]:t.dataset.cat!==undefined?['data-cat',t.dataset.cat]:t.dataset.role!==undefined?['data-role',t.dataset.role]:null;render();
   if(a){const b=[...document.querySelectorAll('['+a[0]+']')].find(x=>x.getAttribute(a[0])===a[1]);if(b)b.focus({preventScroll:true})}});
 function render(){try{if(typeof view!=='undefined'&&view==='bl')setTimeout(renderBL,0)}catch{}
   if(noSq&&filter==='sq42')filter='all';document.body.classList.toggle('nosq',noSq);
@@ -258,7 +262,7 @@ function render(){try{if(typeof view!=='undefined'&&view==='bl')setTimeout(rende
     if(!shown.length) continue;
     const p=ys.length?Math.round(rel/ys.length*100):0;
     const lab=OFF.has(y)?tr(y):y==='sq'?tr('sqgrp'):y==='zz'?tr('notyet'):y==='?'?tr('unknownry'):y;
-    html+='<section class="year'+(noTL?' notl':'')+'">'+(noTL?'':'<div class="yh"><div class="big'+(typeof y==='number'?'':' lbl')+'">'+esc(lab)+'</div><small>'+(sortMode==='rel'||OFF.has(y)?tr('nships',ys.length):tr('yearline',ys.length,p))+'</small>'+(sortMode==='rel'||OFF.has(y)?'':'<div class="meter"><i style="width:'+p+'%;background:var(--rel)"></i></div>')+'</div>')+'<div class="grid">'+
+    html+='<section class="year'+(noTL?' notl':'')+'">'+(noTL?'':'<div class="yh"><div class="big'+(typeof y==='number'?'':' lbl')+'">'+esc(lab)+'</div><small>'+(rt?tr('nships',shown.length):sortMode==='rel'||OFF.has(y)?tr('nships',ys.length):tr('yearline',ys.length,p))+'</small>'+(rt||sortMode==='rel'||OFF.has(y)?'':'<div class="meter"><i style="width:'+p+'%;background:var(--rel)"></i></div>')+'</div>')+'<div class="grid">'+
       shown.map(s=>'<div class="card '+stOf(s)+(goldOf(s)?' gold':'')+'"'+(goldOf(s)?' title="'+esc(goldTxt(goldOf(s),lang==='fr'))+'"':'')+' tabindex="0" role="button" data-id="'+esc(s.id)+'" aria-label="'+esc(s.name)+', '+LBL[stOf(s)]+'"><i class="dot tag d-'+stOf(s)+'"></i>'+(stOf(s)==='sq42'?'<i class="sqb" title="Squadron 42"></i>':'')+'<div class="pic">'+pic(s)+'</div>'+(mfrOf(s)?'<div class="mk'+(isWk(s)?' wk':'')+'">'+mlgS(s)+'</div>':'')+'<div class="nm">'+esc(s.name)+'</div>'+(stOf(s)==='released'?(sortMode==='rel'&&!noTL?'<div class="eta ry">'+esc(tr('annyear',s.year))+'</div>':ryOf(s)?'<div class="eta ry">'+esc(tr('relyear',ryOf(s)))+'</div>':''):'')+(stOf(s)==='unreleased'?'<div class="eta un">'+esc(tr('unnote'))+'</div>':'')+(stOf(s)==='v10'?'<div class="eta v1">'+esc(tr('v10note'))+'</div>':'')+(stOf(s)==='indev'?'<div class="eta dv">'+esc(tr('devnote'))+'</div>':'')+(stOf(s)==='paused'?'<div class="eta pz">'+esc(tr('pnote'))+'</div>':'')+(stOf(s)==='sq42'?'<div class="eta sq">'+esc(tr('sqnote'))+'</div>':'')+(stOf(s)==='lore'?'<div class="eta lo">'+esc(tr('lorenote'))+'</div>':stOf(s)==='nofly'?'<div class="eta nf">'+esc(tr('noflynote'))+'</div>':'')+(stOf(s)==='anticipated'&&s.eta?'<div class="eta">'+esc(tr('expected',s.eta))+'</div>':'')+(patchOf(s)?'<div class="pt">'+esc(patchOf(s))+'</div>':'')+'</div>').join('')+
       '</div></section>';
   }
@@ -1054,7 +1058,7 @@ const bar=q('.bar'),chips=$('chips'),sortby=q('.sortby'),qrow=q('.qrow'),mfrs=q(
 if(!bar||q('.tbar'))return;
 bar.after(meter);
 const tb=document.createElement('div');tb.className='tbar';
-meter.after(tb);{const mk=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};const fb=mk('<button type="button" id="fbtn" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span id="fbtnt">Sort &amp; filter</span><span id="fbtnn" hidden></span><i class="car" aria-hidden="true">▾</i></button>'),gb=mk('<button type="button" id="goldtog" aria-pressed="false"><i aria-hidden="true">★</i>Gold Standard<b id="goldn"></b></button>'),cl=mk('<button type="button" id="fclear" hidden></button>'),fp=mk('<div id="fpanel" hidden><div class="frow"><div class="fgrp" id="fg-sort"><h3 id="fh-sort"></h3></div><div class="fgrp" id="fg-show"><h3 id="fh-show"></h3></div></div><div class="fgrp" id="fg-mf"></div><div class="fgrp"><h3 id="fh-cat"></h3><div class="fchips" id="fcat"></div></div><div class="fgrp" id="frole" hidden><h3 id="froleh"></h3><div class="fchips" id="froles"></div></div></div>');
+meter.after(tb);{const mk=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};const fb=mk('<button type="button" id="fbtn" aria-expanded="false" aria-controls="fpanel"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span id="fbtnt">Sort &amp; filter</span><span id="fbtnn" hidden></span><i class="car" aria-hidden="true">▾</i></button>'),gb=mk('<button type="button" id="goldtog" aria-pressed="false"><i aria-hidden="true">★</i>Gold Standard<b id="goldn"></b></button>'),cl=mk('<button type="button" id="fclear" hidden></button>'),fp=mk('<div id="fpanel" hidden><div class="frow"><div class="fgrp" id="fg-sort"><h3 id="fh-sort"></h3></div><div class="fgrp" id="fg-show"><h3 id="fh-show"></h3></div></div><div class="fgrp" id="fg-mf"></div><div class="fgrp" id="frt" hidden><h3 id="fh-rt"></h3><div class="fchips" id="frts"></div></div><div class="fgrp"><h3 id="fh-cat"></h3><div class="fchips" id="fcat"></div></div><div class="fgrp" id="frole" hidden><h3 id="froleh"></h3><div class="fchips" id="froles"></div></div></div>');
 tb.append(qrow,fb,cl,fp);fp.querySelector('#fg-sort').append(sortby);fp.querySelector('#fg-show').append(mtogs);mtogs.append(gb);fp.querySelector('#fg-mf').append(mfrs)}
 if(more)tb.append(more);if(add)tb.append(add);
 {const cs=[...chips.querySelectorAll(':scope > .chip')];const g1=document.createElement('div'),g2=document.createElement('div');g1.className='cg';g2.className='cg';const g3=document.createElement('div');g3.className='cg';cs.forEach((c,i)=>(i<3?g1:i<9?g2:g3).append(c));chips.append(g1,g2,g3)}
